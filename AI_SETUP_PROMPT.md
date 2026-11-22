@@ -8,7 +8,7 @@ It is deliberately strict: the assistant must run a real diagnostic, stop and ex
 missing (especially the private tunnel), and tell the user their exact phone URL. A silent
 "done" is a failure.
 
-Current stable version: **5.4.0** (`versionCode` 68); the notes features described below (area
+Current version: **5.4.0** (`versionCode` 68); the notes features described below (area
 profiles, due date, local-only notes, encrypted `notes.json`) belong to this release.
 
 ## Official agent install path (`install-agent.ps1`)

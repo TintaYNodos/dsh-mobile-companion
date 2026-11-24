@@ -3,7 +3,6 @@
  * SPDX-License-Identifier: BUSL-1.1
  * See LICENSE file in repository root for full terms.
  */
-import http from "node:http";
 import net from "node:net";
 import os from "node:os";
 import { execFile } from "node:child_process";
@@ -11,6 +10,7 @@ import { readFile } from "node:fs/promises";
 import { promisify } from "node:util";
 import { config } from "./config.mjs";
 import { log, warn } from "./log.mjs";
+import { probeDshIdentity } from "./dsh-identity.mjs";
 
 const execFileAsync = promisify(execFile);
 
@@ -89,45 +89,11 @@ const isSafeBindAddress = (address) => {
   return address.startsWith("127.") || isPrivateVpnAddress(address);
 };
 
-const DSH_MARKERS = ["dsh web authentication required", "__DSH_BOOT__"];
-const DSH_STATUSES = [200, 401, 403];
+// P22: la sonda de identidad vive en dsh-identity.mjs para mantener este
+// modulo por debajo de 400 lineas y evitar un ciclo de imports con crypto.
+export { probeDshIdentity, probePort, setIdentityCookieProvider } from "./dsh-identity.mjs";
+import { probeDshIdentity as probeIdentity } from "./dsh-identity.mjs";
 
-/** P22: identidad DSH real, no "algo responde": { port, status, identity } con
- * identity confirmed|possible|none. 200 sin marcador no es DSH; un 401/403 sin
- * marcador es solo "possible" (pudo pedir credenciales) y no confirma nada. */
-export function probeDshIdentity(port, host = config.targetHost, timeoutMs = 500) {
-  return new Promise((resolve) => {
-    let settled = false;
-    const finish = (result) => { if (!settled) { settled = true; resolve({ port, ...result }); } };
-    const identityOf = (status, body) =>
-      DSH_MARKERS.some((marker) => body.includes(marker))
-        ? { status, identity: "confirmed" }
-        : { status, identity: status === 200 ? "none" : "possible" };
-    if (!net.isIP(host)) return finish({ status: 0, identity: "none" });
-    const request = http.request(
-      { hostname: host, port, method: "GET", path: "/", timeout: timeoutMs, agent: false },
-      (response) => {
-        const status = response.statusCode || 0;
-        if (!DSH_STATUSES.includes(status)) { response.resume(); return finish({ status, identity: "none" }); }
-        let body = "";
-        response.setEncoding("utf8");
-        response.on("data", (chunk) => {
-          body += chunk;
-          if (DSH_MARKERS.some((marker) => body.includes(marker))) { request.destroy(); finish(identityOf(status, body)); }
-          else if (body.length > 65536) { request.destroy(); finish({ status, identity: "none" }); }
-        });
-        response.on("end", () => finish(identityOf(status, body)));
-      }
-    );
-    request.on("timeout", () => { request.destroy(); finish({ status: 0, identity: "none" }); });
-    request.on("error", () => finish({ status: 0, identity: "none" }));
-    request.end();
-  });
-}
-
-/** true solo con identidad DSH confirmada. */
-export const probePort = (port, host = config.targetHost, timeoutMs = 500) =>
-  probeDshIdentity(port, host, timeoutMs).then((result) => result.identity === "confirmed");
 
 /**
  * Candidatas en orden de preferencia. Funcion pura: recibe `os.networkInterfaces()`.
@@ -244,7 +210,7 @@ export function isClientAuthorized(remoteAddress, bindHost, bindPrefix = 24) {
 /** P22: el descubrimiento solo confirma puertos con identidad DSH verificada;
  * un redirect o un 200 generico ya no basta para reasignar el backend. */
 export const probeDshPort = (port, host = config.targetHost, timeoutMs = 400) =>
-  probeDshIdentity(port, host, timeoutMs).then((result) => result.identity === "confirmed");
+  probeIdentity(port, host, timeoutMs).then((result) => result.identity === "confirmed");
 
 /**
  * P11: en Linux y macOS no habia descubrimiento dinamico y era sincrono

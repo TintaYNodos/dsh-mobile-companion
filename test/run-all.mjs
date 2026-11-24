@@ -51,6 +51,7 @@ const FILES = [
   "verify_kill_switch.mjs",
   "verify_log_rotation.mjs",
   "verify_vpn_detection.mjs",
+  "verify_harness_identity.mjs",
   "verify_device_profiles.mjs",
 ];
 

@@ -11,8 +11,14 @@ import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { config } from "./src/config.mjs";
 import { log, sanitizeLogMessage, warn, rotateBridgeLog } from "./src/log.mjs";
-import { findVpnAddress, isClientAuthorized, resolveTargetPort } from "./src/network.mjs";
-import { hasValidAccessKey, loadSecret, resolveAccessKey } from "./src/crypto.mjs";
+import { findVpnAddress, isClientAuthorized, resolveTargetPort, setIdentityCookieProvider } from "./src/network.mjs";
+import { createSessionCookie, hasValidAccessKey, loadSecret, resolveAccessKey } from "./src/crypto.mjs";
+
+// P22 (revision Harness 0.2.3-alpha.2): el descubrimiento no puede depender solo
+// de textos de la pagina 401. Con la cookie firmada, la sonda confirma identidad
+// aunque upstream cambie el HTML. Se registra aqui para evitar un ciclo de
+// imports entre crypto.mjs y network.mjs.
+setIdentityCookieProvider((authority) => createSessionCookie(authority));
 import { deviceLabel, deviceSummary, findPairedDevice, isViewer, runWithRequestContext } from "./src/devices.mjs";
 import { focusPanelWindow, isPanelTabOpen, notifyPanelClients, panelUrl, startPanel } from "./src/panel.mjs";
 import { hasProxyHeaders, isSameOriginRequest, sendText } from "./src/http.mjs";

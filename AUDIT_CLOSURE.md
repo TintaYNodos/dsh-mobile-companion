@@ -50,23 +50,31 @@ Antes, `probePort` consideraba backend DSH a cualquier servicio local que respon
 302, 307, 308, 401 o 403. El propio reto de autenticación de DSH web es un 401, así que un 401 de
 cualquier otro servicio también pasaba, y `dshOnline` podía quedar en `true` sin Harness detrás.
 
-Ahora hay una sola implementación de identidad, `probeDshIdentity(port, host, timeoutMs)`, que
-devuelve `{ port, status, identity }` con `identity` en `confirmed | possible | none`:
+Ahora hay una sola implementación de identidad, `probeDshIdentity(port, host, timeoutMs)` (en
+[src/dsh-identity.mjs](src/dsh-identity.mjs), reexportada por `network.mjs`), que devuelve
+`{ port, status, identity }` con `identity` en `confirmed | possible | none`:
 
-- `confirmed`: 200/401/403 cuyo cuerpo contiene un marcador real de DSH
-  (`__DSH_BOOT__` o `dsh web authentication required`, que es lo que devuelve el Harness real en
-  `/` cuando la sesión no está abierta).
+- `confirmed`: 200/401/403 cuyo cuerpo contiene un marcador real de DSH en minúsculas:
+  `__dsh_boot__`, `dsh web authentication required` (página vieja), `connect to this host`
+  (Harness 0.2.3-alpha.2) o el prefijo de tokens `--dsw-` de la UI.
 - `possible`: 401/403 sin marcador; pudo pedir credenciales, pero no confirma identidad.
 - `none`: 200 sin marcador, redirecciones y cualquier otro estado.
+
+Además, si algo responde pero no confirma, la sonda se reintenta **con la cookie de sesión
+firmada** (HMAC del secreto de `.credentials.yaml`, registrada desde `bridge.mjs`): un Harness
+real la acepta y devuelve `__DSH_BOOT__`; una página ajena no puede falsificarla. Ese respaldo no
+depende de textos de la página 401, así que un cambio de HTML de upstream ya no deja el
+descubrimiento sin confirmar.
 
 `probePort` mantiene su firma booleana (compatibilidad con `buildStatusPayload`) y devuelve `true`
 solo con identidad `confirmed`; `probeDshPort` (descubrimiento y resolución de puerto) usa el mismo
 criterio. Se añadió tope de 64 KiB de cuerpo y cierre temprano al encontrar el marcador.
 
 Comportamiento comprobado contra el Harness real de esta máquina: el puerto en escucha (56597
-antes de reiniciar el entorno y 49211 después) responde 401 con marcador → `confirmed`; el
-descubrimiento dinámico lo localiza sin configuración y la suite de CI sigue viendo
-`dshOnline=true` con su backend de pruebas.
+antes de reiniciar el entorno, 49211 después y 50089 tras la actualización a 0.2.3-alpha.2)
+responde con marcador y/o acepta la cookie firmada → `confirmed`; el descubrimiento dinámico lo
+localiza sin configuración y la suite de CI sigue viendo `dshOnline=true` con su backend de
+pruebas.
 
 ## P2 — la prueba del registro ya no puede corromper el registro real
 

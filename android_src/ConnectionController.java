@@ -161,10 +161,10 @@ class ConnectionController {
     }
 
     /** Textos que comparten el banner (avisos menores) y la capa sin conexión. */
-    static final String MSG_NO_INTERNET = "Sin conexión a internet en el celular.";
-    static final String MSG_NO_VPN = "Red privada inactiva en el teléfono. Abre ZeroTier o Tailscale.";
+    static final String MSG_NO_INTERNET = I18n.t("Sin conexión a internet en el celular.");
+    static final String MSG_NO_VPN = I18n.t("Red privada inactiva en el teléfono. Abre ZeroTier o Tailscale.");
     static final String MSG_BRIDGE_DOWN =
-            "Computadora no responde. Revisa que la PC esté encendida y conectada a la VPN.";
+            I18n.t("Computadora no responde. Revisa que la PC esté encendida y conectada a la VPN.");
 
     static final int DIAG_NO_INTERNET = 1;
     static final int DIAG_NO_VPN = 2;
@@ -297,7 +297,7 @@ class ConnectionController {
             url = a.prefs.getString(KEY_URL_1, "");
         }
         if (url == null || url.trim().isEmpty()) {
-            BannerUi.showBanner(a, "Configura la dirección de la computadora");
+            BannerUi.showBanner(a, I18n.t("Configura la dirección de la computadora"));
             PcDialogs.openAddPcDialog(a);
             return;
         }
@@ -319,7 +319,7 @@ class ConnectionController {
      */
     static void promptAccessKey(MainActivity a) {
         if (a.isFinishing() || a.webView == null) return;
-        BannerUi.showBanner(a, "Este equipo pide clave de acceso. Escríbela en la configuración.");
+        BannerUi.showBanner(a, I18n.t("Este equipo pide clave de acceso. Escríbela en la configuración."));
         a.ui.postDelayed(() -> PcDialogs.openAddressEditor(a), 350);
     }
 }

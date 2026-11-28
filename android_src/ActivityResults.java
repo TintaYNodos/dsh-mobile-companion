@@ -56,7 +56,7 @@ class ActivityResults {
                     if (a.activeAddPcUrlField != null) {
                         a.activeAddPcUrlField.setText(url);
                         a.vibrateHaptic("confirm");
-                        Toast.makeText(a, "Dirección autocompletada desde QR", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(a, I18n.t("Dirección autocompletada desde QR"), Toast.LENGTH_SHORT).show();
                     }
                 }
             }
@@ -116,18 +116,16 @@ class ActivityResults {
                 // Sin permiso las notificaciones se descartan en silencio: es la
                 // causa tipica de "solo cuando quiere me las manda".
                 new AlertDialog.Builder(a)
-                        .setTitle("Notificaciones bloqueadas")
-                        .setMessage("Android tiene bloqueados los avisos de DSH Companion. Sin este permiso no llegarán "
-                                + "las peticiones de herramientas ni los avisos de la computadora.\n\n"
-                                + "Actívalos en Ajustes del sistema → Aplicaciones → DSH Companion → Notificaciones.")
-                        .setPositiveButton("Abrir ajustes", (d, w) -> {
+                        .setTitle(I18n.t("Notificaciones bloqueadas"))
+                        .setMessage(I18n.t("Android tiene bloqueados los avisos de DSH Companion. Sin este permiso no llegarán las peticiones de herramientas ni los avisos de la computadora.\n\nActívalos en Ajustes del sistema → Aplicaciones → DSH Companion → Notificaciones."))
+                        .setPositiveButton(I18n.t("Abrir ajustes"), (d, w) -> {
                             try {
                                 Intent intent = new Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS);
                                 intent.putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, a.getPackageName());
                                 a.startActivity(intent);
                             } catch (Throwable ignored) {}
                         })
-                        .setNegativeButton("Ahora no", null)
+                        .setNegativeButton(I18n.t("Ahora no"), null)
                         .show();
             }
             return;

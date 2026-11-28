@@ -55,11 +55,11 @@ class PcDialogs {
             }
 
             AlertDialog dialog = new AlertDialog.Builder(a)
-                    .setTitle("Seleccionar PC para editar")
+                    .setTitle(I18n.t("Seleccionar PC para editar"))
                     .setItems(names, (d, which) -> {
                         PcDialogs.openEditPcDialog(a, list.get(which));
                     })
-                    .setNegativeButton("Cancelar", null)
+                    .setNegativeButton(I18n.t("Cancelar"), null)
                     .create();
             UiKit.styleDialog(a, dialog);
             dialog.show();
@@ -77,10 +77,10 @@ class PcDialogs {
         form.setBackgroundColor(ThemePalette.surface(a));
 
         int nextNum = PcRegistryStore.getPcList(a).size() + 1;
-        final EditText nameInput = UiKit.field(a, "Nombre de la PC (ej. Laptop)", "PC " + nextNum);
-        final EditText urlInput = UiKit.field(a, "Dirección IP (ej. http://10.x.x.x:57420)", "");
+        final EditText nameInput = UiKit.field(a, I18n.t("Nombre de la PC (ej. Laptop)"), "PC " + nextNum);
+        final EditText urlInput = UiKit.field(a, I18n.t("Dirección IP (ej. http://10.x.x.x:57420)"), "");
         urlInput.setTypeface(Typeface.MONOSPACE);
-        final Button btnScanQr = UiKit.actionCompact(a, "Escanear QR de PC", false, () -> {
+        final Button btnScanQr = UiKit.actionCompact(a, I18n.t("Escanear QR de PC"), false, () -> {
             a.activeAddPcUrlField = urlInput;
             QrDialogs.startQrScanner(a, urlInput);
         });
@@ -90,26 +90,26 @@ class PcDialogs {
         qrParams.bottomMargin = ThemePalette.dp(a, 6);
         btnScanQr.setLayoutParams(qrParams);
 
-        final EditText macInput = UiKit.field(a, "Dirección MAC física (WOL)", "");
-        final EditText accessInput = UiKit.field(a, "Clave de acceso (opcional)", "");
+        final EditText macInput = UiKit.field(a, I18n.t("Dirección MAC física (WOL)"), "");
+        final EditText accessInput = UiKit.field(a, I18n.t("Clave de acceso (opcional)"), "");
         accessInput.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD);
 
-        form.addView(UiKit.sectionLabel(a, "NUEVA COMPUTADORA"));
+        form.addView(UiKit.sectionLabel(a, I18n.t("NUEVA COMPUTADORA")));
         form.addView(nameInput);
         form.addView(urlInput);
         form.addView(btnScanQr);
         form.addView(macInput);
-        form.addView(UiKit.sectionLabel(a, "SEGURIDAD"));
+        form.addView(UiKit.sectionLabel(a, I18n.t("SEGURIDAD")));
         form.addView(accessInput);
 
         ScrollView scroll = new ScrollView(a);
         scroll.addView(form);
 
         AlertDialog dialog = new AlertDialog.Builder(a)
-                .setTitle("Agregar nueva PC")
+                .setTitle(I18n.t("Agregar nueva PC"))
                 .setView(scroll)
-                .setPositiveButton("Guardar", null)
-                .setNegativeButton("Cancelar", null)
+                .setPositiveButton(I18n.t("Guardar"), null)
+                .setNegativeButton(I18n.t("Cancelar"), null)
                 .create();
 
         dialog.setOnShowListener(d -> {
@@ -136,7 +136,7 @@ class PcDialogs {
                 String targetKey = accessInput.getText().toString().trim();
 
                 if (targetUrl.isEmpty()) {
-                    Toast.makeText(a, "Ingresa la dirección IP o URL", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(a, I18n.t("Ingresa la dirección IP o URL"), Toast.LENGTH_SHORT).show();
                     return;
                 }
                 if (!targetUrl.startsWith("http://") && !targetUrl.startsWith("https://")) {
@@ -154,7 +154,7 @@ class PcDialogs {
                 dialog.dismiss();
                 ConnectionController.connectTo(a, targetUrl);
                 PillUi.refreshPillLabel(a);
-                Toast.makeText(a, "PC agregada: " + targetName, Toast.LENGTH_SHORT).show();
+                Toast.makeText(a, I18n.t("PC agregada: ") + targetName, Toast.LENGTH_SHORT).show();
             });
         });
 
@@ -168,32 +168,32 @@ class PcDialogs {
         form.setPadding(ThemePalette.dp(a, 20), ThemePalette.dp(a, 18), ThemePalette.dp(a, 20), ThemePalette.dp(a, 8));
         form.setBackgroundColor(ThemePalette.surface(a));
 
-        final EditText nameInput = UiKit.field(a, "Nombre de la PC", pc.name);
-        final EditText urlInput = UiKit.field(a, "Dirección IP (ej. http://10.x.x.x:57420)", pc.url);
+        final EditText nameInput = UiKit.field(a, I18n.t("Nombre de la PC"), pc.name);
+        final EditText urlInput = UiKit.field(a, I18n.t("Dirección IP (ej. http://10.x.x.x:57420)"), pc.url);
         urlInput.setTypeface(Typeface.MONOSPACE);
-        final EditText macInput = UiKit.field(a, "Dirección MAC física (WOL)", pc.macAddress != null ? pc.macAddress : "");
-        final EditText accessInput = UiKit.field(a, "Clave de acceso (opcional)", pc.accessKey != null ? pc.accessKey : "");
+        final EditText macInput = UiKit.field(a, I18n.t("Dirección MAC física (WOL)"), pc.macAddress != null ? pc.macAddress : "");
+        final EditText accessInput = UiKit.field(a, I18n.t("Clave de acceso (opcional)"), pc.accessKey != null ? pc.accessKey : "");
         accessInput.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD);
 
-        form.addView(UiKit.sectionLabel(a, "CONFIGURACIÓN DE " + pc.name.toUpperCase()));
+        form.addView(UiKit.sectionLabel(a, I18n.t("CONFIGURACIÓN DE ") + pc.name.toUpperCase()));
         form.addView(nameInput);
         form.addView(urlInput);
         form.addView(macInput);
-        form.addView(UiKit.sectionLabel(a, "SEGURIDAD"));
+        form.addView(UiKit.sectionLabel(a, I18n.t("SEGURIDAD")));
         form.addView(accessInput);
 
         ScrollView scroll = new ScrollView(a);
         scroll.addView(form);
 
         AlertDialog.Builder builder = new AlertDialog.Builder(a)
-                .setTitle("Editar " + pc.name)
+                .setTitle(I18n.t("Editar ") + pc.name)
                 .setView(scroll)
-                .setPositiveButton("Guardar", null)
-                .setNegativeButton("Cancelar", null);
+                .setPositiveButton(I18n.t("Guardar"), null)
+                .setNegativeButton(I18n.t("Cancelar"), null);
 
         List<PcEntry> list = PcRegistryStore.getPcList(a);
         if (list.size() > 1) {
-            builder.setNeutralButton("Eliminar PC", (d, w) -> {
+            builder.setNeutralButton(I18n.t("Eliminar PC"), (d, w) -> {
                 boolean wasActive = PcRegistryStore.getActivePcId(a, list).equals(pc.id);
                 list.removeIf(item -> item.id.equals(pc.id));
                 PcRegistryStore.savePcList(a, list);
@@ -205,7 +205,7 @@ class PcDialogs {
                     ConnectionController.connectTo(a, list.get(0).url);
                 }
                 PillUi.refreshPillLabel(a);
-                Toast.makeText(a, "PC eliminada", Toast.LENGTH_SHORT).show();
+                Toast.makeText(a, I18n.t("PC eliminada"), Toast.LENGTH_SHORT).show();
             });
         }
 
@@ -238,7 +238,7 @@ class PcDialogs {
                 String targetMac = macInput.getText().toString().trim();
 
                 if (targetUrl.isEmpty()) {
-                    Toast.makeText(a, "Ingresa la dirección IP o URL", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(a, I18n.t("Ingresa la dirección IP o URL"), Toast.LENGTH_SHORT).show();
                     return;
                 }
                 if (!targetUrl.startsWith("http://") && !targetUrl.startsWith("https://")) {
@@ -264,7 +264,7 @@ class PcDialogs {
                 }
                 PillUi.refreshPillLabel(a);
                 dialog.dismiss();
-                Toast.makeText(a, "Configuración guardada", Toast.LENGTH_SHORT).show();
+                Toast.makeText(a, I18n.t("Configuración guardada"), Toast.LENGTH_SHORT).show();
             });
         });
 

@@ -71,8 +71,8 @@ public final class NotificationHelper {
                 PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M ? PendingIntent.FLAG_IMMUTABLE : 0)
         );
 
-        String title = "Dispositivo pide acceso (Código " + code + ")";
-        String summary = address + " · " + (agent != null ? agent : "Dispositivo");
+        String title = I18n.t("Dispositivo pide acceso (Código ") + code + ")";
+        String summary = address + " · " + (agent != null ? agent : I18n.t("Dispositivo"));
 
         Notification.Builder builder;
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -85,7 +85,7 @@ public final class NotificationHelper {
         builder.setSmallIcon(R.mipmap.ic_launcher)
                 .setContentTitle(title)
                 .setContentText(summary)
-                .setStyle(new Notification.BigTextStyle().bigText("Código en pantalla: " + code + "\n" + summary + "\n\nApruébalo desde el panel de la computadora."))
+                .setStyle(new Notification.BigTextStyle().bigText(I18n.t("Código en pantalla: ") + code + "\n" + summary + I18n.t("\n\nApruébalo desde el panel de la computadora.")))
                 .setContentIntent(openPending)
                 .setAutoCancel(true)
                 // H-7: criterio único de visibilidad en pantalla bloqueada. Las
@@ -113,12 +113,12 @@ public final class NotificationHelper {
                 PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M ? PendingIntent.FLAG_IMMUTABLE : 0)
         );
 
-        String notifTitle = "DSH: Respuesta lista";
+        String notifTitle = I18n.t("DSH: Respuesta lista");
         if (title != null && !title.trim().isEmpty() && !title.equalsIgnoreCase(context.getString(R.string.app_name))) {
-            notifTitle = "Respuesta lista · " + title;
+            notifTitle = I18n.t("Respuesta lista · ") + title;
         }
 
-        String body = (preview != null && !preview.trim().isEmpty()) ? preview : "El trabajo de generación ha finalizado.";
+        String body = (preview != null && !preview.trim().isEmpty()) ? preview : I18n.t("El trabajo de generación ha finalizado.");
 
         Notification.Builder builder;
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -157,8 +157,8 @@ public final class NotificationHelper {
                 PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M ? PendingIntent.FLAG_IMMUTABLE : 0)
         );
 
-        String notifTitle = "DSH: Trabajo finalizado (" + status + ")";
-        String body = (jobName != null && !jobName.trim().isEmpty()) ? jobName : ("Trabajo ID: " + jobId);
+        String notifTitle = I18n.t("DSH: Trabajo finalizado (") + status + ")";
+        String body = (jobName != null && !jobName.trim().isEmpty()) ? jobName : (I18n.t("Trabajo ID: ") + jobId);
 
         Notification.Builder builder;
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -171,7 +171,7 @@ public final class NotificationHelper {
         builder.setSmallIcon(R.mipmap.ic_launcher)
                 .setContentTitle(notifTitle)
                 .setContentText(body)
-                .setStyle(new Notification.BigTextStyle().bigText(body + "\nEstado: " + status))
+                .setStyle(new Notification.BigTextStyle().bigText(body + I18n.t("\nEstado: ") + status))
                 .setContentIntent(openPending)
                 .setAutoCancel(true)
                 .setVisibility(Notification.VISIBILITY_PUBLIC)
@@ -198,9 +198,10 @@ public final class NotificationHelper {
                 PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M ? PendingIntent.FLAG_IMMUTABLE : 0)
         );
 
-        String target = (bunkerLabel != null && !bunkerLabel.trim().isEmpty()) ? bunkerLabel : "la computadora";
-        String title = "Conexión perdida con " + target;
-        String body = "Sin conexión con DSH desde hace más de " + disconnectedMinutes + " minutos. Verifica que la PC y la red VPN sigan encendidas.";
+        String target = (bunkerLabel != null && !bunkerLabel.trim().isEmpty()) ? bunkerLabel : I18n.t("la computadora");
+        String title = I18n.t("Conexión perdida con ") + target;
+        String body = I18n.t("Sin conexión con DSH desde hace más de ") + disconnectedMinutes
+                + I18n.t(" minutos. Verifica que la PC y la red VPN sigan encendidas.");
 
         Notification.Builder builder;
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -250,8 +251,8 @@ public final class NotificationHelper {
         }
 
         builder.setSmallIcon(R.mipmap.ic_launcher)
-                .setContentTitle("Actualización disponible (v" + newVersion + ")")
-                .setContentText("Toca para descargar e instalar la nueva versión.")
+                .setContentTitle(I18n.t("Actualización disponible (v") + newVersion + ")")
+                .setContentText(I18n.t("Toca para descargar e instalar la nueva versión."))
                 .setContentIntent(openPending)
                 .setAutoCancel(true)
                 .setColor(Color.parseColor("#1F6FEB"));
@@ -280,7 +281,7 @@ public final class NotificationHelper {
         NotificationManager nm = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
         if (nm == null) return;
 
-        String body = "Los avisos de la PC están detenidos: no se pudo reconectar. Abre la aplicación para reconectar.";
+        String body = I18n.t("Los avisos de la PC están detenidos: no se pudo reconectar. Abre la aplicación para reconectar.");
 
         Intent openIntent = new Intent(context, MainActivity.class);
         openIntent.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
@@ -299,7 +300,7 @@ public final class NotificationHelper {
         }
 
         builder.setSmallIcon(R.mipmap.ic_launcher)
-                .setContentTitle("Avisos de la PC detenidos")
+                .setContentTitle(I18n.t("Avisos de la PC detenidos"))
                 .setContentText(body)
                 .setStyle(new Notification.BigTextStyle().bigText(body))
                 .setContentIntent(openPending)

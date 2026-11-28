@@ -89,11 +89,11 @@ final class WatchdogPolicyTest {
         expect(WatchdogPolicy.Action.OK, custom.decide(customState, t0 + 59_999L), "umbral propio, aún fresco");
         expect(WatchdogPolicy.Action.RECONNECT, custom.decide(customState, t0 + 60_000L), "umbral propio, 60 s");
         long base = 1_000_000_000L;
-        expect("nunca", WatchdogPolicy.describeAge(base, 0L), "edad nunca");
-        expect("hace 35 s", WatchdogPolicy.describeAge(base, base - 35_000L), "edad segundos");
-        expect("hace 3 min", WatchdogPolicy.describeAge(base, base - 180_000L), "edad minutos");
-        expect("hace 2 h", WatchdogPolicy.describeAge(base, base - 7_200_000L), "edad horas");
-        expect("hace 4 d", WatchdogPolicy.describeAge(base, base - 4 * 86_400_000L), "edad dias");
+        expect("never", WatchdogPolicy.describeAge(base, 0L), "edad nunca");
+        expect("35 s ago", WatchdogPolicy.describeAge(base, base - 35_000L), "edad segundos");
+        expect("3 min ago", WatchdogPolicy.describeAge(base, base - 180_000L), "edad minutos");
+        expect("2 h ago", WatchdogPolicy.describeAge(base, base - 7_200_000L), "edad horas");
+        expect("4 d ago", WatchdogPolicy.describeAge(base, base - 4 * 86_400_000L), "edad dias");
 
         // 10. Ajustes: "silencio antes de reconectar" de 1 y de 5 minutos.
         WatchdogPolicy fast = WatchdogPolicy.fromValues(1, 2, true);

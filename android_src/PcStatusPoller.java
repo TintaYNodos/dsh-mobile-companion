@@ -141,11 +141,11 @@ class PcStatusPoller {
                         if (bat != null) {
                             batLevel = bat.optInt("percent", bat.optInt("level", -1));
                             batAc = bat.optBoolean("charging", bat.optBoolean("ac", bat.optBoolean("isCharging", false)));
-                            batStatus = bat.optString("status", batAc ? "Enchufado (AC)" : "En batería");
+                            batStatus = bat.optString("status", batAc ? I18n.t("Enchufado (AC)") : I18n.t("En batería"));
                         } else if (stats.has("batteryPercent")) {
                             batLevel = stats.optInt("batteryPercent", -1);
                             batAc = stats.optBoolean("batteryAc", false);
-                            batStatus = batAc ? "Enchufado (AC)" : "En batería";
+                            batStatus = batAc ? I18n.t("Enchufado (AC)") : I18n.t("En batería");
                         }
 
                         a.prefs.edit()

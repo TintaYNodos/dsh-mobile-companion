@@ -70,13 +70,13 @@ class PcCards {
         badge.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
         badge.setPadding(ThemePalette.dp(a, 6), ThemePalette.dp(a, 2), ThemePalette.dp(a, 6), ThemePalette.dp(a, 2));
         if (active) {
-            badge.setText("Activo");
+            badge.setText(I18n.t("Activo"));
             badge.setTextColor(ThemePalette.color(a, Color.parseColor("#58A6FF"), Color.parseColor("#0969DA")));
             badge.setBackground(ThemePalette.rounded(a, 
                     ThemePalette.color(a, Color.parseColor("#1C2D4A"), Color.parseColor("#DDF4FF")),
                     Color.TRANSPARENT, 4f));
         } else {
-            badge.setText("En espera");
+            badge.setText(I18n.t("En espera"));
             badge.setTextColor(ThemePalette.inkDim(a));
             badge.setBackground(ThemePalette.rounded(a, 
                     ThemePalette.color(a, Color.parseColor("#21262D"), Color.parseColor("#EAEFF5")),
@@ -95,7 +95,7 @@ class PcCards {
         card.addView(detail);
 
         if (pc.macAddress != null && !pc.macAddress.trim().isEmpty() && (a.state != STATE_ONLINE || !active)) {
-            Button btnWol = UiKit.actionCompact(a, "Encender PC (Red local)", true, () -> {
+            Button btnWol = UiKit.actionCompact(a, I18n.t("Encender PC (Red local)"), true, () -> {
                 a.sendWakeOnLan(pc.macAddress);
             });
             LinearLayout.LayoutParams wlp = new LinearLayout.LayoutParams(

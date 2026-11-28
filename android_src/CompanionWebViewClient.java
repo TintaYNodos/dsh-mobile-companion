@@ -167,7 +167,7 @@ class CompanionWebViewClient extends WebViewClient {
             // La página de espera sí cargó: se retira la capa y queda el banner.
             ConnectionScreen.hide(a);
             ConnectionController.markRetrying(a);
-            BannerUi.showBanner(a, "Esperando aprobación en la computadora.");
+            BannerUi.showBanner(a, I18n.t("Esperando aprobación en la computadora."));
             ConnectionController.scheduleReconnect(a, 1500);
             return;
         }
@@ -227,7 +227,7 @@ class CompanionWebViewClient extends WebViewClient {
         } catch (Throwable ignored) {}
         a.webView = null;
         if (crashed) {
-            Toast.makeText(a, "La vista se reinició tras un fallo interno", Toast.LENGTH_LONG).show();
+            Toast.makeText(a, I18n.t("La vista se reinició tras un fallo interno"), Toast.LENGTH_LONG).show();
         }
         // Devuelve true para indicar que ya gestionamos la caida.
         a.ui.postDelayed(() -> a.recreate(), 150);
@@ -274,7 +274,7 @@ class CompanionWebViewClient extends WebViewClient {
             if (url != null && !CleartextPolicy.allows(url, bunkerHost)) {
                 android.util.Log.w("DshWebView", "bloqueado tráfico en claro: " + url);
                 return CompanionWebViewClient.blockedResponse(
-                        "Bloqueado: tráfico en claro hacia un host no privado.");
+                        I18n.t("Bloqueado: tráfico en claro hacia un host no privado."));
             }
         } catch (Throwable error) {
             // P36: fail-closed. allows() ya devuelve false ante cualquier fallo;
@@ -284,8 +284,8 @@ class CompanionWebViewClient extends WebViewClient {
             if (CompanionWebViewClient.isCleartextUrl(url)) {
                 android.util.Log.w("DshWebView", "política no evaluable, tráfico en claro bloqueado: " + url);
                 return CompanionWebViewClient.blockedResponse(
-                        "Bloqueado: no se pudo evaluar la política de tráfico en claro; "
-                        + "la petición http se deniega por seguridad.");
+                        I18n.t("Bloqueado: no se pudo evaluar la política de tráfico en claro; ")
+                        + I18n.t("la petición http se deniega por seguridad."));
             }
         }
         return null;

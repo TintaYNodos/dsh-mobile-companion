@@ -47,7 +47,7 @@ final class NotesSearchBar {
      * (`NotesCatalog.subjectLabel`), nunca «personaje» fijo.
      */
     static String hintFor(String profile) {
-        return "Buscar por título, cuerpo, etiquetas o "
+        return I18n.t("Buscar por título, cuerpo, etiquetas o ")
                 + NotesCatalog.subjectLabel(profile).toLowerCase(java.util.Locale.ROOT);
     }
 
@@ -65,8 +65,8 @@ final class NotesSearchBar {
     static void updateResultCount(TextView status, int count) {
         if (status == null) return;
         status.setVisibility(View.VISIBLE);
-        String text = count == 0 ? "Sin resultados"
-                : (count == 1 ? "1 resultado" : count + " resultados");
+        String text = count == 0 ? I18n.t("Sin resultados")
+                : (count == 1 ? I18n.t("1 resultado") : count + I18n.t(" resultados"));
         if (text.contentEquals(status.getText())) return;
         status.setText(text);
     }
@@ -105,8 +105,8 @@ final class NotesSearchBar {
         });
         row.addView(field);
 
-        clearButton = NotesUi.actionButton(activity, "Limpiar", false, this::clear);
-        clearButton.setContentDescription("Limpiar búsqueda");
+        clearButton = NotesUi.actionButton(activity, I18n.t("Limpiar"), false, this::clear);
+        clearButton.setContentDescription(I18n.t("Limpiar búsqueda"));
         clearButton.setVisibility(View.GONE);
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);

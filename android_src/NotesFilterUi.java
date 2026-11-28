@@ -62,7 +62,7 @@ final class NotesFilterUi {
         String[] values = new String[NotesCatalog.PROFILES.length + 1];
         String[] labels = new String[values.length];
         values[0] = "";
-        labels[0] = "Todos";
+        labels[0] = I18n.t("Todos");
         for (int i = 0; i < NotesCatalog.PROFILES.length; i++) {
             values[i + 1] = NotesCatalog.PROFILES[i];
             labels[i + 1] = NotesCatalog.profileLabel(NotesCatalog.PROFILES[i]);
@@ -164,7 +164,7 @@ final class NotesFilterUi {
     }
 
     private void addChip(String key, String group, String value, boolean active, Runnable action) {
-        String label = group + ": " + value;
+        String label = I18n.t(group) + ": " + value;
         Button chip = NotesChips.chip(activity, label, active, () -> {
             focusKey = key;
             action.run();
@@ -179,14 +179,14 @@ final class NotesFilterUi {
     }
 
     private void addToggle() {
-        Button chip = NotesChips.chip(activity, "Con fecha", filter.withDueDate, () -> {
+        Button chip = NotesChips.chip(activity, I18n.t("Con fecha"), filter.withDueDate, () -> {
             focusKey = "due";
             filter.withDueDate = !filter.withDueDate;
             renderToolbar();
             listener.onFilterChanged();
         });
-        chip.setContentDescription("Con fecha, "
-                + (filter.withDueDate ? "seleccionado" : "no seleccionado"));
+        chip.setContentDescription(I18n.t("Con fecha, ")
+                + (filter.withDueDate ? I18n.t("seleccionado") : I18n.t("no seleccionado")));
         chip.setTag("due");
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
                 android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
@@ -203,15 +203,16 @@ final class NotesFilterUi {
      */
     private void addOrderChip() {
         final boolean byDue = NotesFilter.SORT_DUE_DATE.equals(filter.sort);
-        final String value = byDue ? "Vencimiento" : "Recientes";
-        Button chip = NotesChips.chip(activity, "Orden: " + value, byDue, () -> {
+        final String value = byDue ? I18n.t("Vencimiento") : I18n.t("Recientes");
+        Button chip = NotesChips.chip(activity, I18n.t("Orden: ") + value, byDue, () -> {
             focusKey = "sort";
             filter.sort = byDue ? NotesFilter.SORT_UPDATED : NotesFilter.SORT_DUE_DATE;
             renderToolbar();
             listener.onOrderChanged();
         });
-        chip.setContentDescription("Orden: " + value + (byDue ? ", seleccionado" : "")
-                + ". Toca para ordenar por " + (byDue ? "recientes" : "vencimiento"));
+        chip.setContentDescription(I18n.t("Orden: ") + value
+                + (byDue ? I18n.t(", seleccionado") : "")
+                + I18n.t(". Toca para ordenar por ") + (byDue ? I18n.t("recientes") : I18n.t("vencimiento")));
         chip.setTag("sort");
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
                 android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
@@ -248,26 +249,26 @@ final class NotesFilterUi {
     }
 
     private String typeLabel() {
-        return filter.type.isEmpty() ? "Todos" : NotesCatalog.typeLabel(filter.type);
+        return filter.type.isEmpty() ? I18n.t("Todos") : NotesCatalog.typeLabel(filter.type);
     }
 
     private String statusLabel() {
-        return filter.status.isEmpty() ? "Todos" : NotesCatalog.statusLabel(filter.status);
+        return filter.status.isEmpty() ? I18n.t("Todos") : NotesCatalog.statusLabel(filter.status);
     }
 
     private String projectLabel() {
-        return filter.project.isEmpty() ? "Todos" : filter.project;
+        return filter.project.isEmpty() ? I18n.t("Todos") : filter.project;
     }
 
     private String priorityLabel() {
-        return filter.priority.isEmpty() ? "Todos" : NotesCatalog.priorityLabel(filter.priority);
+        return filter.priority.isEmpty() ? I18n.t("Todos") : NotesCatalog.priorityLabel(filter.priority);
     }
 
     private void chooseType() {
         String[] values = typeValues();
         String[] labels = new String[values.length];
         for (int i = 0; i < values.length; i++) labels[i] = NotesCatalog.typeLabel(values[i]);
-        choose("Tipo de nota", labels, values, filter.type, value -> {
+        choose(I18n.t("Tipo de nota"), labels, values, filter.type, value -> {
             filter.type = value;
             renderToolbar();
             listener.onFilterChanged();
@@ -278,7 +279,7 @@ final class NotesFilterUi {
         String[] values = statusValues();
         String[] labels = new String[values.length];
         for (int i = 0; i < values.length; i++) labels[i] = NotesCatalog.statusLabel(values[i]);
-        choose("Estado", labels, values, filter.status, value -> {
+        choose(I18n.t("Estado"), labels, values, filter.status, value -> {
             filter.status = value;
             renderToolbar();
             listener.onFilterChanged();
@@ -287,7 +288,7 @@ final class NotesFilterUi {
 
     private void chooseProject() {
         String[] values = projects.toArray(new String[0]);
-        choose("Proyecto u obra", values, values, filter.project, value -> {
+        choose(I18n.t("Proyecto u obra"), values, values, filter.project, value -> {
             filter.project = value;
             renderToolbar();
             listener.onFilterChanged();
@@ -298,7 +299,7 @@ final class NotesFilterUi {
         String[] values = NotesCatalog.PRIORITIES.clone();
         String[] labels = new String[values.length];
         for (int i = 0; i < values.length; i++) labels[i] = NotesCatalog.priorityLabel(values[i]);
-        choose("Prioridad", labels, values, filter.priority, value -> {
+        choose(I18n.t("Prioridad"), labels, values, filter.priority, value -> {
             filter.priority = value;
             renderToolbar();
             listener.onFilterChanged();
@@ -316,7 +317,7 @@ final class NotesFilterUi {
             }
         }
         final CharSequence[] items = new CharSequence[labels.length + 1];
-        items[0] = "Todos";
+        items[0] = I18n.t("Todos");
         for (int i = 0; i < labels.length; i++) items[i + 1] = labels[i];
 
         AlertDialog dialog = new AlertDialog.Builder(activity)
@@ -325,7 +326,7 @@ final class NotesFilterUi {
                     d.dismiss();
                     onPicked.accept(which == 0 ? "" : values[which - 1]);
                 })
-                .setNegativeButton("Cancelar", null)
+                .setNegativeButton(I18n.t("Cancelar"), null)
                 .create();
         UiKit.styleDialog(activity, dialog);
         dialog.show();

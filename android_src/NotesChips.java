@@ -80,7 +80,7 @@ final class NotesChips {
 
     /** Descripción para TalkBack: grupo, valor y si está seleccionado. */
     static String description(String group, String label, boolean selected) {
-        return group + ": " + label + (selected ? ", seleccionado" : "");
+        return I18n.t(group) + ": " + label + (selected ? I18n.t(", seleccionado") : "");
     }
 
     /**

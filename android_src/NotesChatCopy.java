@@ -43,19 +43,19 @@ import java.util.List;
 final class NotesChatCopy {
 
     /** Texto exacto que se deja en el portapapeles. */
-    static final String REFERENCE_HEAD = "Revisa la nota «";
+    static final String REFERENCE_HEAD = I18n.t("Revisa la nota «");
     static final String REFERENCE_MIDDLE = "» @companion/synced_chats/notes/";
 
-    static final String COPIED_MESSAGE = "Copiado. Pégalo en el chat que quieras.";
-    static final String SEND_FAILED_MESSAGE =
-            "No se pudo enviar: no hay archivo que el agente pueda leer";
-    static final String LOCAL_ONLY_MESSAGE =
-            "Nota solo en el teléfono: no sale del teléfono y el agente no puede leerla";
-    static final String NO_FILE_MESSAGE =
-            "No se conoce el archivo de esta nota en la PC: envíala una vez con «Enviar» y vuelve a copiar";
-    static final String NO_TITLE_MESSAGE =
-            "La nota necesita un título antes de copiarla para el chat";
-    static final String COPY_FAILED_MESSAGE = "No se pudo copiar la referencia";
+    static final String COPIED_MESSAGE = I18n.t("Copiado. Pégalo en el chat que quieras.");
+    static final String SEND_FAILED_MESSAGE = I18n.t(
+            "No se pudo enviar: no hay archivo que el agente pueda leer");
+    static final String LOCAL_ONLY_MESSAGE = I18n.t(
+            "Nota solo en el teléfono: no sale del teléfono y el agente no puede leerla");
+    static final String NO_FILE_MESSAGE = I18n.t(
+            "No se conoce el archivo de esta nota en la PC: envíala una vez con «Enviar» y vuelve a copiar");
+    static final String NO_TITLE_MESSAGE = I18n.t(
+            "La nota necesita un título antes de copiarla para el chat");
+    static final String COPY_FAILED_MESSAGE = I18n.t("No se pudo copiar la referencia");
 
     /** Índice id -> archivo remoto; nombre sin extensión significativa de app. */
     private static final String INDEX_NAME = "notes_remote.dat";
@@ -268,7 +268,7 @@ final class NotesChatCopy {
                 toast(activity, COPY_FAILED_MESSAGE);
                 return;
             }
-            manager.setPrimaryClip(ClipData.newPlainText("Nota para el chat", text));
+            manager.setPrimaryClip(ClipData.newPlainText(I18n.t("Nota para el chat"), text));
             haptic(activity);
             toast(activity, COPIED_MESSAGE);
         } catch (Throwable error) {

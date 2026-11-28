@@ -45,14 +45,14 @@ final class NotificationsApproval {
                 PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M ? PendingIntent.FLAG_IMMUTABLE : 0)
         );
 
-        String title = "DSH: Aprobación requerida";
+        String title = I18n.t("DSH: Aprobación requerida");
         if (toolName != null && !toolName.trim().isEmpty() && !toolName.equalsIgnoreCase("Harness")) {
-            title = "Aprobación: " + toolName;
+            title = I18n.t("Aprobación: ") + toolName;
         }
 
-        String body = (headline != null && !headline.trim().isEmpty()) ? headline : "Una herramienta solicita confirmación";
+        String body = (headline != null && !headline.trim().isEmpty()) ? headline : I18n.t("Una herramienta solicita confirmación");
         // P3: sin botones en la notificacion; se indica donde si se puede aprobar.
-        String hint = "Abre DSH en la computadora para aprobar o rechazar.";
+        String hint = I18n.t("Abre DSH en la computadora para aprobar o rechazar.");
         String fullText = body + "\n" + hint;
         if (detail != null && !detail.trim().isEmpty()) {
             fullText = body + "\n" + detail;

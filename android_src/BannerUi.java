@@ -65,7 +65,7 @@ class BannerUi {
         a.banner.addView(a.bannerText);
 
         a.bannerWolButton = new Button(a);
-        a.bannerWolButton.setText("Encender PC (Red local)");
+        a.bannerWolButton.setText(I18n.t("Encender PC (Red local)"));
         a.bannerWolButton.setAllCaps(false);
         a.bannerWolButton.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f);
         a.bannerWolButton.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);

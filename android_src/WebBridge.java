@@ -178,7 +178,7 @@ class WebBridge {
      */
     static void captureOfflineChatNow(MainActivity a) {
         if (a.webView == null || !WebBridge.isOfflineCopyEnabled(a)) {
-            Toast.makeText(a, "Abre un chat y activa «Copia del chat para uso sin conexión».",
+            Toast.makeText(a, I18n.t("Abre un chat y activa «Copia del chat para uso sin conexión»."),
                     Toast.LENGTH_LONG).show();
             return;
         }
@@ -188,14 +188,14 @@ class WebBridge {
             // El cliente responde "ok" o el motivo; evaluateJavascript lo entrega entre comillas.
             String reason = result == null ? "" : result.trim().replace("\"", "");
             String message;
-            if ("ok".equals(reason)) message = "Copia del chat guardada y cifrada en el teléfono.";
-            else if ("no-encryption".equals(reason)) message = "No se pudo cifrar la copia en este teléfono.";
+            if ("ok".equals(reason)) message = I18n.t("Copia del chat guardada y cifrada en el teléfono.");
+            else if ("no-encryption".equals(reason)) message = I18n.t("No se pudo cifrar la copia en este teléfono.");
             else if ("no-chat".equals(reason)) message = a.isOnline()
-                    ? "No encontré texto en el chat. Abre una conversación y pulsa «Guardar ahora»."
-                    : "Sin conexión con la PC: no hay un chat abierto que copiar.";
-            else if ("too-short".equals(reason)) message = "El chat es demasiado corto para guardar una copia.";
-            else if ("disabled".equals(reason)) message = "La copia sin conexión está desactivada.";
-            else message = "No se pudo guardar la copia. Abre un chat y reintenta.";
+                    ? I18n.t("No encontré texto en el chat. Abre una conversación y pulsa «Guardar ahora».")
+                    : I18n.t("Sin conexión con la PC: no hay un chat abierto que copiar.");
+            else if ("too-short".equals(reason)) message = I18n.t("El chat es demasiado corto para guardar una copia.");
+            else if ("disabled".equals(reason)) message = I18n.t("La copia sin conexión está desactivada.");
+            else message = I18n.t("No se pudo guardar la copia. Abre un chat y reintenta.");
             Toast.makeText(a, message, Toast.LENGTH_LONG).show();
             a.vibrateHaptic("ok".equals(reason) ? "confirm" : "reject");
         });
@@ -307,7 +307,7 @@ class WebBridge {
                 a.composerInsertRetries = 0;
                 a.prefs.edit().remove("pending_outbox_draft").apply();
                 a.vibrateHaptic("confirm");
-                Toast.makeText(a, "Borrador sin conexión restaurado en el compositor", Toast.LENGTH_SHORT).show();
+                Toast.makeText(a, I18n.t("Borrador sin conexión restaurado en el compositor"), Toast.LENGTH_SHORT).show();
             } else if (a.composerInsertRetries++ < 5) {
                 // Reintentos acotados: si el compositor nunca aparece, no se queda
                 // reprogramando cada 1,2 s durante toda la sesión.
@@ -345,7 +345,7 @@ class WebBridge {
             a.prefs.edit().putString("pending_outbox_draft", draft.trim()).apply();
         }
         a.ui.post(() -> {
-            Toast.makeText(a, "Borrador guardado localmente (esperando conexión)", Toast.LENGTH_SHORT).show();
+            Toast.makeText(a, I18n.t("Borrador guardado localmente (esperando conexión)"), Toast.LENGTH_SHORT).show();
             a.vibrateHaptic("confirm");
         });
     }
@@ -355,7 +355,7 @@ class WebBridge {
         String json = org.json.JSONObject.quote(a.pendingSharedText);
         a.webView.evaluateJavascript("if (window.__DSH_INSERT_INTO_COMPOSER__) { window.__DSH_INSERT_INTO_COMPOSER__(" + json + "); }", (res) -> {
             if ("true".equals(res)) {
-                Toast.makeText(a, "Texto compartido insertado en el compositor", Toast.LENGTH_SHORT).show();
+                Toast.makeText(a, I18n.t("Texto compartido insertado en el compositor"), Toast.LENGTH_SHORT).show();
                 a.pendingSharedText = null;
             }
         });

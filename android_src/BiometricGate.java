@@ -59,9 +59,9 @@ class BiometricGate {
         a.biometricPromptActive = true;
         CancellationSignal signal = new CancellationSignal();
         BiometricPrompt prompt = new BiometricPrompt.Builder(a)
-                .setTitle("Acceso a DSH Companion")
-                .setSubtitle("Confirma tu identidad para acceder a la sesión")
-                .setNegativeButton("Cancelar", a.getMainExecutor(), (d, w) -> {
+                .setTitle(I18n.t("Acceso a DSH Companion"))
+                .setSubtitle(I18n.t("Confirma tu identidad para acceder a la sesión"))
+                .setNegativeButton(I18n.t("Cancelar"), a.getMainExecutor(), (d, w) -> {
                     a.biometricPromptActive = false;
                     a.finish();
                 })
@@ -91,7 +91,7 @@ class BiometricGate {
                         // No hay forma de verificar ahora mismo: se bloquea el acceso
                         // pero se informa, en lugar de cerrar la app en bucle.
                         Toast.makeText(a,
-                                "Verificación biométrica no disponible. Usa el bloqueo del teléfono.",
+                                I18n.t("Verificación biométrica no disponible. Usa el bloqueo del teléfono."),
                                 Toast.LENGTH_LONG).show();
                         a.finish();
                         return;
@@ -99,7 +99,7 @@ class BiometricGate {
                         // Error transitorio (hardware ocupado, cancelado por el sistema):
                         // se deja la app abierta y se reintenta en el próximo resume.
                         Toast.makeText(a,
-                                "No se pudo verificar la identidad", Toast.LENGTH_SHORT).show();
+                                I18n.t("No se pudo verificar la identidad"), Toast.LENGTH_SHORT).show();
                 }
             }
         });
@@ -117,11 +117,11 @@ class BiometricGate {
 
         CancellationSignal signal = new CancellationSignal();
         BiometricPrompt prompt = new BiometricPrompt.Builder(a)
-                .setTitle("Confirmar acción crítica")
-                .setSubtitle("Autorizar ejecución de " + (toolName != null && !toolName.isEmpty() ? toolName : "herramienta"))
-                .setNegativeButton("Cancelar", a.getMainExecutor(), (d, w) -> {
+                .setTitle(I18n.t("Confirmar acción crítica"))
+                .setSubtitle(I18n.t("Autorizar ejecución de ") + (toolName != null && !toolName.isEmpty() ? toolName : I18n.t("herramienta")))
+                .setNegativeButton(I18n.t("Cancelar"), a.getMainExecutor(), (d, w) -> {
                     a.vibrateHaptic("reject");
-                    Toast.makeText(a, "Acción cancelada por el usuario", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(a, I18n.t("Acción cancelada por el usuario"), Toast.LENGTH_SHORT).show();
                 })
                 .build();
 
@@ -135,14 +135,14 @@ class BiometricGate {
                         String safeKey = org.json.JSONObject.quote(key);
                         a.webView.evaluateJavascript("if (window.__DSH_COMPANION_ACTION__) { window.__DSH_COMPANION_ACTION__('allow', " + safeKey + "); }", null);
                     }
-                    Toast.makeText(a, "Acción autorizada biométricamente", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(a, I18n.t("Acción autorizada biométricamente"), Toast.LENGTH_SHORT).show();
                 }
 
                 @Override
                 public void onAuthenticationError(int errorCode, CharSequence errString) {
                     super.onAuthenticationError(errorCode, errString);
                     a.vibrateHaptic("reject");
-                    Toast.makeText(a, "No se autorizó la acción: " + errString, Toast.LENGTH_SHORT).show();
+                    Toast.makeText(a, I18n.t("No se autorizó la acción: ") + errString, Toast.LENGTH_SHORT).show();
                 }
             });
         } catch (Exception e) {

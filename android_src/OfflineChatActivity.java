@@ -52,6 +52,7 @@ public class OfflineChatActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         setTheme(ThemePalette.isDark(this) ? R.style.Theme_Companion : R.style.Theme_Companion_Light);
         super.onCreate(savedInstanceState);
+        I18n.init(this);
         // La copia es privada: sin capturas ni miniatura en la vista de Recientes.
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
         ThemePalette.applySystemBarsTheme(this);
@@ -64,33 +65,32 @@ public class OfflineChatActivity extends Activity {
         setContentView(root);
         root.addView(buildHeader());
 
-        TextView subtitle = smallText("Copia cifrada en este teléfono. Se lee sin la PC y sin\n"
-                + "conexión; no se envía a ningún sitio.", 11.5f, ThemePalette.inkDim(this));
+        TextView subtitle = smallText(I18n.t("Copia cifrada en este teléfono. Se lee sin la PC y sin\nconexión; no se envía a ningún sitio."), 11.5f, ThemePalette.inkDim(this));
         subtitle.setPadding(0, dp(2), 0, dp(12));
         root.addView(subtitle);
 
         OfflineChatStore.Load loaded = OfflineChatStore.load(this);
         if (!OfflineChatStore.isEnabled(this)) {
-            showMessage(root, "Copia desactivada",
-                    "La copia del chat para uso sin conexión está apagada en Ajustes. "
-                            + "Actívala y pulsa «Guardar ahora» para guardar el chat cifrado en el teléfono.");
+            showMessage(root, I18n.t("Copia desactivada"),
+                    I18n.t("La copia del chat para uso sin conexión está apagada en Ajustes. ")
+                            + I18n.t("Actívala y pulsa «Guardar ahora» para guardar el chat cifrado en el teléfono."));
         } else if (loaded.status == OfflineChatStore.Load.STATUS_OK && loaded.chat != null) {
             showChat(root, loaded.chat);
         } else if (loaded.status == OfflineChatStore.Load.STATUS_UNAVAILABLE) {
-            showMessage(root, "Copia no disponible",
-                    "El cifrado de este teléfono no está disponible o la copia no se puede "
-                            + "descifrar. Por privacidad el chat nunca se guarda en claro: no hay "
-                            + "nada que mostrar.");
+            showMessage(root, I18n.t("Copia no disponible"),
+                    I18n.t("El cifrado de este teléfono no está disponible o la copia no se puede ")
+                            + I18n.t("descifrar. Por privacidad el chat nunca se guarda en claro: no hay ")
+                            + I18n.t("nada que mostrar."));
         } else if (!conectadoAPc()) {
-            showMessage(root, "Sin conexión con la PC",
-                    "La copia se toma del chat abierto en el búnker. Conéctate a la PC, "
-                            + "abre un chat y pulsa «Guardar ahora» en Ajustes; después podrás leerlo "
-                            + "aunque la PC esté apagada.");
+            showMessage(root, I18n.t("Sin conexión con la PC"),
+                    I18n.t("La copia se toma del chat abierto en el búnker. Conéctate a la PC, ")
+                            + I18n.t("abre un chat y pulsa «Guardar ahora» en Ajustes; después podrás leerlo ")
+                            + I18n.t("aunque la PC esté apagada."));
         } else {
-            showMessage(root, "Todavía no hay copia",
-                    "Abre un chat y pulsa «Guardar ahora» en Ajustes (o activa «Copia del chat "
-                            + "para uso sin conexión» y oculta la app). El último chat se guardará "
-                            + "cifrado en el teléfono para leerlo sin la PC.");
+            showMessage(root, I18n.t("Todavía no hay copia"),
+                    I18n.t("Abre un chat y pulsa «Guardar ahora» en Ajustes (o activa «Copia del chat ")
+                            + I18n.t("para uso sin conexión» y oculta la app). El último chat se guardará ")
+                            + I18n.t("cifrado en el teléfono para leerlo sin la PC."));
         }
     }
 
@@ -109,13 +109,13 @@ public class OfflineChatActivity extends Activity {
         LinearLayout header = new LinearLayout(this);
         header.setOrientation(LinearLayout.HORIZONTAL);
         header.setGravity(Gravity.CENTER_VERTICAL);
-        TextView heading = smallText("Último chat guardado", 20f, ThemePalette.ink(this));
+        TextView heading = smallText(I18n.t("Último chat guardado"), 20f, ThemePalette.ink(this));
         heading.setTypeface(Typeface.DEFAULT_BOLD);
         heading.setLayoutParams(new LinearLayout.LayoutParams(
                 0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         header.addView(heading);
-        Button back = UiKit.actionCompact(this, "Volver", false, this::finish);
-        back.setContentDescription("Volver");
+        Button back = UiKit.actionCompact(this, I18n.t("Volver"), false, this::finish);
+        back.setContentDescription(I18n.t("Volver"));
         header.addView(back);
         return header;
     }
@@ -145,7 +145,8 @@ public class OfflineChatActivity extends Activity {
         if (!messages.isEmpty()) {
             int first = Math.max(0, messages.size() - MAX_MESSAGES);
             if (first > 0) {
-                list.addView(smallText("Se muestran los últimos " + MAX_MESSAGES + " mensajes.",
+                list.addView(smallText(I18n.t("Se muestran los últimos ") + MAX_MESSAGES
+                                + I18n.t(" mensajes."),
                         11.5f, ThemePalette.inkDim(this)));
             }
             for (int i = first; i < messages.size(); i++) list.addView(messageView(messages.get(i)));
@@ -160,8 +161,8 @@ public class OfflineChatActivity extends Activity {
             list.addView(body);
         }
         root.addView(scroll);
-        Button copy = UiKit.action(this, "Copiar", 1, this::copyChat);
-        copy.setContentDescription("Copiar el chat al portapapeles");
+        Button copy = UiKit.action(this, I18n.t("Copiar"), 1, this::copyChat);
+        copy.setContentDescription(I18n.t("Copiar el chat al portapapeles"));
         root.addView(copy);
     }
 
@@ -176,7 +177,7 @@ public class OfflineChatActivity extends Activity {
         card.setLayoutParams(params);
         card.setBackground(ThemePalette.rounded(this, ThemePalette.raised(this),
                 ThemePalette.outline(this), 9f));
-        String label = message.isUser() ? "Tú" : "Agente";
+        String label = message.isUser() ? I18n.t("Tú") : I18n.t("Agente");
         if (!message.time.isEmpty()) label += "  ·  " + message.time;
         TextView header = smallText(label, 11.5f, message.isUser()
                 ? ThemePalette.accentInk(this) : ThemePalette.inkDim(this));
@@ -251,25 +252,25 @@ public class OfflineChatActivity extends Activity {
             ClipboardManager manager =
                     (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
             if (manager == null) return;
-            manager.setPrimaryClip(ClipData.newPlainText("Copia del chat", body));
-            Toast.makeText(this, "Chat copiado al portapapeles", Toast.LENGTH_SHORT).show();
+            manager.setPrimaryClip(ClipData.newPlainText(I18n.t("Copia del chat"), body));
+            Toast.makeText(this, I18n.t("Chat copiado al portapapeles"), Toast.LENGTH_SHORT).show();
         } catch (Throwable ignored) {
-            Toast.makeText(this, "No se pudo copiar el chat", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, I18n.t("No se pudo copiar el chat"), Toast.LENGTH_SHORT).show();
         }
     }
 
     /** Fecha local del guardado; si no se puede interpretar, se muestra tal cual. */
     private static String dateLabel(String updatedAt) {
-        if (updatedAt == null || updatedAt.trim().isEmpty()) return "Guardado sin fecha";
+        if (updatedAt == null || updatedAt.trim().isEmpty()) return I18n.t("Guardado sin fecha");
         String raw = updatedAt.trim();
         try {
             Instant instant = Instant.parse(raw);
             DateTimeFormatter format = DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM)
-                    .withLocale(Locale.getDefault())
+                    .withLocale(I18n.isEnglish() ? Locale.US : Locale.getDefault())
                     .withZone(ZoneId.systemDefault());
-            return "Guardado el " + format.format(instant);
+            return I18n.t("Guardado el ") + format.format(instant);
         } catch (Throwable ignored) {
-            return "Guardado: " + raw;
+            return I18n.t("Guardado: ") + raw;
         }
     }
 

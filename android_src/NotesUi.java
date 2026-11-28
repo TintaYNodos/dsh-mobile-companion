@@ -42,8 +42,10 @@ final class NotesUi {
     private static final int DANGER_DARK = 0xFFFF7B72;
     private static final int HIGH_BADGE_BG = 0xFFB42318;
 
-    private static final SimpleDateFormat DATE_FORMAT =
+    private static final SimpleDateFormat DATE_FORMAT_ES =
             new SimpleDateFormat("d MMM yyyy, HH:mm", new Locale("es", "ES"));
+    private static final SimpleDateFormat DATE_FORMAT_EN =
+            new SimpleDateFormat("MMM d, yyyy, h:mm a", Locale.US);
 
     private NotesUi() {
     }
@@ -103,7 +105,7 @@ final class NotesUi {
         card.addView(decorative(badgesRow(activity, note)));
 
         TextView title = new TextView(activity);
-        title.setText(note.title.trim().isEmpty() ? "Nota sin título" : note.title);
+        title.setText(note.title.trim().isEmpty() ? I18n.t("Nota sin título") : note.title);
         title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f);
         title.setTypeface(Typeface.DEFAULT_BOLD);
         title.setTextColor(ThemePalette.ink(activity));
@@ -165,15 +167,15 @@ final class NotesUi {
                 ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         footer.addView(decorative(meta));
 
-        Button send = actionButton(activity, "Enviar", false, onSend);
-        String titleText = note.title.trim().isEmpty() ? "nota sin título" : note.title.trim();
+        Button send = actionButton(activity, I18n.t("Enviar"), false, onSend);
+        String titleText = note.title.trim().isEmpty() ? I18n.t("nota sin título") : note.title.trim();
         if (note.localOnly) {
             send.setEnabled(false);
             send.setAlpha(0.5f);
-            send.setContentDescription("Enviar a la PC: no disponible, la nota " + titleText
-                    + " es solo del teléfono");
+            send.setContentDescription(I18n.t("Enviar a la PC: no disponible, la nota ") + titleText
+                    + I18n.t(" es solo del teléfono"));
         } else {
-            send.setContentDescription("Enviar a la PC: " + titleText);
+            send.setContentDescription(I18n.t("Enviar a la PC: ") + titleText);
         }
         // H-03: mientras dura un envío el botón se deshabilita desde NotesSync.
         NotesSendGuard.watch(send);
@@ -213,31 +215,31 @@ final class NotesUi {
 
     /** Descripción de TalkBack de la tarjeta completa. */
     static String cardDescription(NotesStore.Note note) {
-        String title = note.title.trim().isEmpty() ? "Nota sin título" : note.title.trim();
-        StringBuilder out = new StringBuilder("Abrir nota: ").append(title);
+        String title = note.title.trim().isEmpty() ? I18n.t("Nota sin título") : note.title.trim();
+        StringBuilder out = new StringBuilder(I18n.t("Abrir nota: ")).append(title);
         out.append(", ").append(NotesCatalog.typeLabel(note.type));
         if (!note.status.isEmpty()) {
             out.append(", ").append(NotesCatalog.statusLabel(note.status));
         }
-        out.append(", prioridad ").append(NotesCatalog.priorityLabel(note.priority));
+        out.append(I18n.t(", prioridad ")).append(NotesCatalog.priorityLabel(note.priority));
         String where = projectSubject(note);
         if (!where.isEmpty()) out.append(", ").append(where);
         String tags = tagsLine(note.tags);
-        if (!tags.isEmpty()) out.append(", etiquetas ").append(tags);
+        if (!tags.isEmpty()) out.append(I18n.t(", etiquetas ")).append(tags);
         if (note.hasDueDate()) {
-            out.append(", vence ").append(NotesDates.shortDisplay(note.dueDate));
+            out.append(I18n.t(", vence ")).append(NotesDates.shortDisplay(note.dueDate));
         } else {
-            out.append(", sin fecha límite");
+            out.append(I18n.t(", sin fecha límite"));
         }
         if (note.localOnly) {
-            out.append(", solo en el teléfono");
+            out.append(I18n.t(", solo en el teléfono"));
         } else if (note.synced) {
-            out.append(", enviada a la PC");
+            out.append(I18n.t(", enviada a la PC"));
         } else {
-            out.append(", pendiente de enviar");
+            out.append(I18n.t(", pendiente de enviar"));
         }
         String updated = formatDate(note.updatedAt);
-        if (!updated.isEmpty()) out.append(", actualizada el ").append(updated);
+        if (!updated.isEmpty()) out.append(I18n.t(", actualizada el ")).append(updated);
         return out.toString();
     }
 
@@ -267,9 +269,9 @@ final class NotesUi {
         if (note.localOnly) {
             out.append("  ·  ").append(NotesStore.localOnlyLabel());
         } else if (note.synced) {
-            out.append("  ·  Enviada");
+            out.append(I18n.t("  ·  Enviada"));
         } else {
-            out.append("  ·  Pendiente de enviar");
+            out.append(I18n.t("  ·  Pendiente de enviar"));
         }
         return out.toString();
     }
@@ -314,7 +316,7 @@ final class NotesUi {
 
     /** Etiqueta visible encima de un campo (no solo el placeholder). */
     static TextView fieldLabel(Activity activity, String text) {
-        TextView label = smallText(activity, text, 11.5f, ThemePalette.ink(activity));
+        TextView label = smallText(activity, I18n.t(text), 11.5f, ThemePalette.ink(activity));
         label.setTypeface(Typeface.DEFAULT_BOLD);
         label.setPadding(0, dp(activity, 8), 0, dp(activity, 4));
         return label;
@@ -351,7 +353,8 @@ final class NotesUi {
 
     static String formatDate(long millis) {
         if (millis <= 0L) return "";
-        return DATE_FORMAT.format(new Date(millis));
+        SimpleDateFormat format = I18n.isEnglish() ? DATE_FORMAT_EN : DATE_FORMAT_ES;
+        return format.format(new Date(millis));
     }
 
     /** Vista previa de una línea: el cuerpo sin saltos de línea. */

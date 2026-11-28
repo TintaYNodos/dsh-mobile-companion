@@ -29,12 +29,11 @@ final class NotesSender {
 
     /** Aviso cuando no hay ninguna PC configurada o alcanzable. */
     static final String NO_PC_MESSAGE =
-            "PC no disponible: las notas se quedan en el teléfono";
+            I18n.t("PC no disponible: las notas se quedan en el teléfono");
 
     /** Aviso cuando el AndroidKeyStore no está disponible y se guarda en claro. */
     static final String PLAINTEXT_WARNING =
-            "Aviso: el almacenamiento seguro no está disponible; "
-                    + "las notas se guardan sin cifrar en este teléfono.";
+            I18n.t("Aviso: el almacenamiento seguro no está disponible; las notas se guardan sin cifrar en este teléfono.");
 
     private NotesSender() {
     }
@@ -84,7 +83,7 @@ final class NotesSender {
                         Runnable onDone) {
         List<NotesStore.Note> pending = pending(notes);
         if (pending.isEmpty()) {
-            toast(activity, "No hay notas pendientes de enviar");
+            toast(activity, I18n.t("No hay notas pendientes de enviar"));
             return;
         }
         NotesSync.sendAll(activity, store, pending, report -> onDone.run());
@@ -95,7 +94,7 @@ final class NotesSender {
                         Runnable onDone) {
         if (note == null) return;
         if (NotesStore.isLocalOnly(note)) {
-            toast(activity, "Solo en el teléfono: esta nota no se envía a la PC");
+            toast(activity, I18n.t("Solo en el teléfono: esta nota no se envía a la PC"));
             return;
         }
         if (!hasPc(activity)) {
@@ -143,13 +142,13 @@ final class NotesSender {
         }
         button.setVisibility(android.view.View.VISIBLE);
         String text = pending == 1
-                ? "Enviar la nota pendiente a la PC"
-                : "Enviar las " + pending + " notas pendientes a la PC";
+                ? I18n.t("Enviar la nota pendiente a la PC")
+                : I18n.t("Enviar las ") + pending + I18n.t(" notas pendientes a la PC");
         button.setText(text);
         int localOnly = localOnlyCount(notes);
         String excluded = localOnly == 0 ? ""
-                : (localOnly == 1 ? "; no incluye la nota solo del teléfono"
-                : "; no incluye las notas solo del teléfono");
+                : (localOnly == 1 ? I18n.t("; no incluye la nota solo del teléfono")
+                : I18n.t("; no incluye las notas solo del teléfono"));
         button.setContentDescription(text + excluded);
     }
 
@@ -161,7 +160,7 @@ final class NotesSender {
                                boolean hasPc, Runnable onSend) {
         List<NotesStore.Note> pending = pending(notes);
         if (pending.isEmpty()) {
-            Toast.makeText(activity, "No hay notas pendientes de enviar",
+            Toast.makeText(activity, I18n.t("No hay notas pendientes de enviar"),
                     Toast.LENGTH_SHORT).show();
             return;
         }
@@ -169,25 +168,25 @@ final class NotesSender {
 
         StringBuilder message = new StringBuilder();
         message.append(pending.size() == 1
-                ? "Se enviará 1 nota pendiente a la PC."
-                : "Se enviarán " + pending.size() + " notas pendientes a la PC.");
+                ? I18n.t("Se enviará 1 nota pendiente a la PC.")
+                : I18n.t("Se enviarán ") + pending.size() + I18n.t(" notas pendientes a la PC."));
         if (localOnly > 0) {
-            message.append("\nNo se incluye ")
-                    .append(localOnly == 1 ? "1 nota" : localOnly + " notas")
-                    .append(localOnly == 1 ? " marcada" : " marcadas")
-                    .append(" como «Solo en el teléfono».");
+            message.append(I18n.t("\nNo se incluye "))
+                    .append(localOnly == 1 ? I18n.t("1 nota") : localOnly + I18n.t(" notas"))
+                    .append(localOnly == 1 ? I18n.t(" marcada") : I18n.t(" marcadas"))
+                    .append(I18n.t(" como «Solo en el teléfono»."));
         }
-        message.append("\nTampoco las que ya se enviaron.");
+        message.append(I18n.t("\nTampoco las que ya se enviaron."));
         if (!hasPc) message.append("\n\n").append(NO_PC_MESSAGE).append('.');
 
         AlertDialog.Builder builder = new AlertDialog.Builder(activity)
-                .setTitle("Enviar todas las notas")
+                .setTitle(I18n.t("Enviar todas las notas"))
                 .setMessage(message.toString());
         if (hasPc) {
-            builder.setPositiveButton("Enviar", (dialog, which) -> onSend.run());
-            builder.setNegativeButton("Cancelar", null);
+            builder.setPositiveButton(I18n.t("Enviar"), (dialog, which) -> onSend.run());
+            builder.setNegativeButton(I18n.t("Cancelar"), null);
         } else {
-            builder.setPositiveButton("Entendido", null);
+            builder.setPositiveButton(I18n.t("Entendido"), null);
         }
         AlertDialog dialog = builder.create();
         UiKit.styleDialog(activity, dialog);

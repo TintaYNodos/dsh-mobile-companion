@@ -64,14 +64,14 @@ class NotificationGate {
     static void sendPcEventTest(MainActivity a) {
         String base = MainActivity.getActiveBunkerUrl(a);
         if (base == null || base.trim().isEmpty()) {
-            Toast.makeText(a, "Configura primero la dirección de la computadora", Toast.LENGTH_LONG).show();
+            Toast.makeText(a, I18n.t("Configura primero la dirección de la computadora"), Toast.LENGTH_LONG).show();
             return;
         }
         if (!base.startsWith("http://") && !base.startsWith("https://")) base = "http://" + base;
         final String endpoint = base.replaceAll("/+$", "") + "/dsh-companion/pc-events/test";
 
         if (!PcEventsService.isEnabled(a)) {
-            Toast.makeText(a, "Activa «Notificaciones de la PC» y reintenta", Toast.LENGTH_LONG).show();
+            Toast.makeText(a, I18n.t("Activa «Notificaciones de la PC» y reintenta"), Toast.LENGTH_LONG).show();
             return;
         }
         if (!PcEventsService.isRunning()) {
@@ -110,17 +110,17 @@ class NotificationGate {
                 conn.disconnect();
 
                 if (code != 200) {
-                    result = "El puente respondió " + code;
+                    result = I18n.t("El puente respondió ") + code;
                 } else {
                     java.util.regex.Matcher m = java.util.regex.Pattern
                             .compile("\"listeners\"\\s*:\\s*(\\d+)").matcher(body);
                     int listeners = m.find() ? Integer.parseInt(m.group(1)) : 0;
                     result = listeners > 0
-                            ? "Prueba enviada: el teléfono debería avisar en unos segundos"
-                            : "El puente no tiene ningún teléfono escuchando: activa el interruptor y reintenta";
+                            ? I18n.t("Prueba enviada: el teléfono debería avisar en unos segundos")
+                            : I18n.t("El puente no tiene ningún teléfono escuchando: activa el interruptor y reintenta");
                 }
             } catch (Throwable error) {
-                result = "No se pudo hablar con el puente: " + error.getClass().getSimpleName();
+                result = I18n.t("No se pudo hablar con el puente: ") + error.getClass().getSimpleName();
             }
 
             final String message = result;

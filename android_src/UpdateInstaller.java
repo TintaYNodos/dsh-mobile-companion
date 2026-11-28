@@ -51,7 +51,7 @@ class UpdateInstaller {
                                      String expected, String actual) {
         if (a == null || targetFile == null) return;
         if (ApkDigest.DECISION_OK.equals(decision)) {
-            Toast.makeText(a, "SHA-256 del APK verificado", Toast.LENGTH_SHORT).show();
+            Toast.makeText(a, I18n.t("SHA-256 del APK verificado"), Toast.LENGTH_SHORT).show();
             UpdateInstaller.installDownloadedApk(a, targetFile);
             return;
         }
@@ -73,23 +73,23 @@ class UpdateInstaller {
         String title;
         String message;
         if (ApkDigest.DECISION_MISSING.equals(decision)) {
-            title = "Sin verificación de integridad";
-            message = "No hay un SHA-256 publicado con el que verificar el APK "
-                    + "(ni el release de GitHub ni /dsh-companion/status lo publican). "
-                    + "Por seguridad no se instalará. Actualiza la copia del puente o "
-                    + "instálala manualmente desde el release que incluya el digest.";
+            title = I18n.t("Sin verificación de integridad");
+            message = I18n.t("No hay un SHA-256 publicado con el que verificar el APK ")
+                    + I18n.t("(ni el release de GitHub ni /dsh-companion/status lo publican). ")
+                    + I18n.t("Por seguridad no se instalará. Actualiza la copia del puente o ")
+                    + I18n.t("instálala manualmente desde el release que incluya el digest.");
         } else {
-            title = "APK no verificado";
-            message = "El SHA-256 del APK descargado no coincide con el ancla publicada "
-                    + "(digest del release de GitHub o sha256 de /status). "
-                    + "La descarga pudo alterarse o corromperse; no se instalará.\n\n"
-                    + "Esperado: " + (expected == null ? "?" : expected) + "\n"
-                    + "Obtenido: " + (actual == null || actual.isEmpty() ? "?" : actual);
+            title = I18n.t("APK no verificado");
+            message = I18n.t("El SHA-256 del APK descargado no coincide con el ancla publicada ")
+                    + I18n.t("(digest del release de GitHub o sha256 de /status). ")
+                    + I18n.t("La descarga pudo alterarse o corromperse; no se instalará.\n\n")
+                    + I18n.t("Esperado: ") + (expected == null ? "?" : expected) + "\n"
+                    + I18n.t("Obtenido: ") + (actual == null || actual.isEmpty() ? "?" : actual);
         }
         AlertDialog dialog = new AlertDialog.Builder(a)
                 .setTitle(title)
                 .setMessage(message)
-                .setPositiveButton("Entendido", null)
+                .setPositiveButton(I18n.t("Entendido"), null)
                 .create();
         UiKit.styleDialog(a, dialog);
         try {
@@ -191,7 +191,7 @@ class UpdateInstaller {
                         // a la ruta nativa (o al revés).
                         .putString("pending_apk_route", route)
                         .apply();
-                Toast.makeText(a, "Permite a DSH Companion instalar actualizaciones", Toast.LENGTH_LONG).show();
+                Toast.makeText(a, I18n.t("Permite a DSH Companion instalar actualizaciones"), Toast.LENGTH_LONG).show();
                 try {
                     Intent permIntent = new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + a.getPackageName()));
                     a.startActivityForResult(permIntent, REQUEST_INSTALL_PERMISSION);
@@ -242,14 +242,14 @@ class UpdateInstaller {
         layout.setBackground(ThemePalette.rounded(a, ThemePalette.surface(a), ThemePalette.outline(a), 12f));
 
         TextView txtTitle = new TextView(a);
-        txtTitle.setText(titleText != null ? titleText : "Actualización de binario");
+        txtTitle.setText(titleText != null ? titleText : I18n.t("Actualización de binario"));
         txtTitle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f);
         txtTitle.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
         txtTitle.setTextColor(ThemePalette.ink(a));
         layout.addView(txtTitle);
 
         final TextView txtStatus = new TextView(a);
-        txtStatus.setText("Descargando " + fileName + "...");
+        txtStatus.setText(I18n.t("Descargando ") + fileName + "...");
         txtStatus.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
         txtStatus.setTextColor(ThemePalette.inkDim(a));
         txtStatus.setPadding(0, ThemePalette.dp(a, 4), 0, ThemePalette.dp(a, 12));
@@ -320,7 +320,7 @@ class UpdateInstaller {
                             final long kb = total / 1024;
                             a.ui.post(() -> {
                                 pBar.setProgress(percent);
-                                txtStatus.setText("Descargando: " + percent + "% (" + kb + " KB)");
+                                txtStatus.setText(I18n.t("Descargando: ") + percent + "% (" + kb + " KB)");
                             });
                         }
                         output.write(data, 0, count);
@@ -355,7 +355,7 @@ class UpdateInstaller {
             } catch (Exception e) {
                 a.ui.post(() -> {
                     progressDialog.dismiss();
-                    Toast.makeText(a, "Error al descargar: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                    Toast.makeText(a, I18n.t("Error al descargar: ") + e.getMessage(), Toast.LENGTH_SHORT).show();
                 });
             } finally {
                 if (conn != null) conn.disconnect();
@@ -372,7 +372,7 @@ class UpdateInstaller {
             intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
             a.startActivity(intent);
         } catch (Exception e) {
-            Toast.makeText(a, "No se pudo abrir el instalador: " + e.getMessage(), Toast.LENGTH_LONG).show();
+            Toast.makeText(a, I18n.t("No se pudo abrir el instalador: ") + e.getMessage(), Toast.LENGTH_LONG).show();
         }
     }
 

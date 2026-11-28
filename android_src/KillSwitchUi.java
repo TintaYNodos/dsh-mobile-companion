@@ -62,20 +62,20 @@ class KillSwitchUi {
         killCard.setBackground(ThemePalette.rounded(a, ThemePalette.raised(a), ThemePalette.outline(a), 8f));
 
         TextView killTitle = new TextView(a);
-        killTitle.setText("Kill Switch (Revocar accesos)");
+        killTitle.setText(I18n.t("Kill Switch (Revocar accesos)"));
         killTitle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
         killTitle.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
         killTitle.setTextColor(ThemePalette.danger(a));
         killCard.addView(killTitle);
 
         TextView killDesc = new TextView(a);
-        killDesc.setText("Revoca los dispositivos de ESTA computadora (las demás PCs no se tocan) y, solo si esta computadora confirma la revocación, cierra la sesión local y borra la copia sin conexión del chat.");
+        killDesc.setText(I18n.t("Revoca los dispositivos de ESTA computadora (las demás PCs no se tocan) y, solo si esta computadora confirma la revocación, cierra la sesión local y borra la copia sin conexión del chat."));
         killDesc.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f);
         killDesc.setTextColor(ThemePalette.inkDim(a));
         killDesc.setPadding(0, ThemePalette.dp(a, 2), 0, ThemePalette.dp(a, 10));
         killCard.addView(killDesc);
 
-        Button btnKill = UiKit.actionCompact(a, "Activar Kill Switch", false, () -> {
+        Button btnKill = UiKit.actionCompact(a, I18n.t("Activar Kill Switch"), false, () -> {
             if (settingsDialogRef[0] != null) settingsDialogRef[0].dismiss();
             KillSwitchUi.confirmKillSwitch(a);
         });
@@ -92,10 +92,10 @@ class KillSwitchUi {
 
     static void confirmKillSwitch(MainActivity a) {
         AlertDialog dialog = new AlertDialog.Builder(a)
-                .setTitle("Kill Switch de Emergencia")
-                .setMessage("¿Revocar los dispositivos autorizados de ESTA computadora? Las demás PCs no se tocan. Si esta computadora confirma la revocación, se cerrará la sesión local y se borrará la copia sin conexión del chat.")
-                .setPositiveButton("Revocar esta PC", (d, w) -> KillSwitchUi.executeKillSwitch(a))
-                .setNegativeButton("Cancelar", null)
+                .setTitle(I18n.t("Kill Switch de Emergencia"))
+                .setMessage(I18n.t("¿Revocar los dispositivos autorizados de ESTA computadora? Las demás PCs no se tocan. Si esta computadora confirma la revocación, se cerrará la sesión local y se borrará la copia sin conexión del chat."))
+                .setPositiveButton(I18n.t("Revocar esta PC"), (d, w) -> KillSwitchUi.executeKillSwitch(a))
+                .setNegativeButton(I18n.t("Cancelar"), null)
                 .create();
         UiKit.styleDialog(a, dialog);
         dialog.show();
@@ -115,7 +115,8 @@ class KillSwitchUi {
 
         // Aviso critico: aunque la app este abierta, el usuario debe ver que la
         // orden se autorizo y que esta en curso (y luego el resultado real).
-        NotificationHelper.notifyCritical(a, "Kill switch autorizado", "Procediendo: revocando los accesos de esta PC y cerrando su sesión en la computadora…");
+        NotificationHelper.notifyCritical(a, I18n.t("Kill switch autorizado"),
+                I18n.t("Procediendo: revocando los accesos de esta PC y cerrando su sesión en la computadora…"));
 
         new Thread(() -> {
             boolean revoked = false;
@@ -163,18 +164,18 @@ class KillSwitchUi {
                     CookieManager.getInstance().flush();
                     if (a.webView != null) a.webView.loadUrl("about:blank");
                     ConnectionController.boot(a);
-                    NotificationHelper.notifyCritical(a, "Kill switch ejecutado",
-                            "Accesos de esta PC revocados; sesión local cerrada y copia sin conexión borrada.");
-                    Toast.makeText(a, "Kill Switch ejecutado: accesos de esta PC revocados", Toast.LENGTH_LONG).show();
+                    NotificationHelper.notifyCritical(a, I18n.t("Kill switch ejecutado"),
+                            I18n.t("Accesos de esta PC revocados; sesión local cerrada y copia sin conexión borrada."));
+                    Toast.makeText(a, I18n.t("Kill Switch ejecutado: accesos de esta PC revocados"), Toast.LENGTH_LONG).show();
                 } else {
                     // Sin confirmación no se toca la sesión local ni la copia
                     // offline: se conserva el acceso que el usuario ya tenía y
                     // se avisa del fallo.
-                    NotificationHelper.notifyCritical(a, "Kill switch sin confirmar",
-                            "La computadora no confirmó la revocación" + (failure.isEmpty() ? "" : " (" + failure + ")")
-                                    + ". No se cerró la sesión local ni se borró la copia sin conexión; revisa la conexión y reintenta en Ajustes.");
+                    NotificationHelper.notifyCritical(a, I18n.t("Kill switch sin confirmar"),
+                            I18n.t("La computadora no confirmó la revocación") + (failure.isEmpty() ? "" : " (" + failure + ")")
+                                    + I18n.t(". No se cerró la sesión local ni se borró la copia sin conexión; revisa la conexión y reintenta en Ajustes."));
                     Toast.makeText(a,
-                            "No se pudo confirmar la revocación en la computadora. No se cerró la sesión local ni se borró la copia sin conexión; revisa la conexión y reintenta en Ajustes",
+                            I18n.t("No se pudo confirmar la revocación en la computadora. No se cerró la sesión local ni se borró la copia sin conexión; revisa la conexión y reintenta en Ajustes"),
                             Toast.LENGTH_LONG).show();
                 }
             });

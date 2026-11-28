@@ -78,6 +78,7 @@ public class NotesActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        I18n.init(this);
         setTheme(ThemePalette.isDark(this) ? R.style.Theme_Companion : R.style.Theme_Companion_Light);
 
         // Las notas son personales: sin capturas de pantalla ni miniatura en la
@@ -167,19 +168,19 @@ public class NotesActivity extends Activity {
         LinearLayout header = NotesUi.row(this);
         header.setPadding(dp(18), dp(12), dp(18), dp(2));
 
-        TextView heading = NotesUi.smallText(this, "Notas", 20f, ThemePalette.ink(this));
+        TextView heading = NotesUi.smallText(this, I18n.t("Notas"), 20f, ThemePalette.ink(this));
         heading.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
         heading.setLayoutParams(new LinearLayout.LayoutParams(0,
                 ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         header.addView(heading);
 
-        Button newNote = NotesUi.actionButton(this, "+ Nueva", true, this::openNewNote);
-        newNote.setContentDescription("Nueva nota");
+        Button newNote = NotesUi.actionButton(this, I18n.t("+ Nueva"), true, this::openNewNote);
+        newNote.setContentDescription(I18n.t("Nueva nota"));
         header.addView(newNote);
         root.addView(header);
 
         subtitle = NotesUi.smallText(this,
-                "Se guardan en el teléfono: funcionan sin la PC y sin conexión.",
+                I18n.t("Se guardan en el teléfono: funcionan sin la PC y sin conexión."),
                 11.5f, ThemePalette.inkDim(this));
         subtitle.setPadding(dp(18), 0, dp(18), dp(4));
         root.addView(subtitle);
@@ -224,7 +225,7 @@ public class NotesActivity extends Activity {
         listScroll.addView(listColumn);
         root.addView(listScroll);
 
-        sendAllButton = NotesUi.actionButton(this, "Enviar todas a la PC", false,
+        sendAllButton = NotesUi.actionButton(this, I18n.t("Enviar todas a la PC"), false,
                 () -> NotesSender.confirmSendAll(this, notesCache, NotesSender.hasPc(this),
                         this::sendAll));
         LinearLayout.LayoutParams footer = new LinearLayout.LayoutParams(
@@ -269,8 +270,8 @@ public class NotesActivity extends Activity {
 
         if (notesCache.isEmpty()) {
             TextView empty = NotesUi.smallText(this, filter.isEmpty()
-                    ? "Todavía no hay notas. Pulsa «+ Nueva» para crear la primera."
-                    : "Ninguna nota coincide con la búsqueda o los filtros.",
+                    ? I18n.t("Todavía no hay notas. Pulsa «+ Nueva» para crear la primera.")
+                    : I18n.t("Ninguna nota coincide con la búsqueda o los filtros."),
                     12.5f, ThemePalette.inkDim(this));
             empty.setGravity(Gravity.CENTER);
             empty.setPadding(dp(12), dp(24), dp(12), dp(24));

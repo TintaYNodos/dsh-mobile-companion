@@ -39,7 +39,7 @@ final class NotesChatCopyTest {
     /** Texto copiado: una línea, exacta, con título y archivo del puente. */
     private static void reference() {
         String title = "Informe \"Q3\" — café";
-        String expected = "Revisa la nota «" + title
+        String expected = "Review the note «" + title
                 + "» @companion/synced_chats/notes/" + FILE;
         String text = NotesChatCopy.reference(title, FILE);
         expect(expected, text, "el texto copiado es exacto");
@@ -54,13 +54,13 @@ final class NotesChatCopyTest {
         expect(true, !text.endsWith("\n"), "no hay salto de línea final");
 
         expect(NotesChatCopy.reference("  Título con espacios  ", FILE),
-                "Revisa la nota «Título con espacios» @companion/synced_chats/notes/" + FILE,
+                "Review the note «Título con espacios» @companion/synced_chats/notes/" + FILE,
                 "el título se recorta sin tocar las palabras");
         expect(NotesChatCopy.reference("Con\nsalto\ty tabulador", FILE),
-                "Revisa la nota «Con salto y tabulador» @companion/synced_chats/notes/" + FILE,
+                "Review the note «Con salto y tabulador» @companion/synced_chats/notes/" + FILE,
                 "el título se aplana a una línea");
         expect(NotesChatCopy.reference("  Acentos: García, Muñoz  ", FILE),
-                "Revisa la nota «Acentos: García, Muñoz» @companion/synced_chats/notes/" + FILE,
+                "Review the note «Acentos: García, Muñoz» @companion/synced_chats/notes/" + FILE,
                 "los acentos y las comillas se conservan");
         expect("", NotesChatCopy.reference("", FILE), "sin título no hay texto");
         expect("", NotesChatCopy.reference(null, FILE), "título nulo no hay texto");
@@ -97,18 +97,18 @@ final class NotesChatCopyTest {
 
     /** Los avisos son los textos acordados y explican el caso. */
     private static void messages() {
-        expect("Copiado. Pégalo en el chat que quieras.", NotesChatCopy.COPIED_MESSAGE,
+        expect("Copied. Paste it into any chat you like.", NotesChatCopy.COPIED_MESSAGE,
                 "el aviso de copiado es el acordado");
-        expect("No se pudo enviar: no hay archivo que el agente pueda leer",
+        expect("Couldn't send: there's no file the agent can read",
                 NotesChatCopy.SEND_FAILED_MESSAGE,
                 "el aviso de envío fallido es el acordado");
-        expect(true, NotesChatCopy.LOCAL_ONLY_MESSAGE.contains("teléfono"),
+        expect(true, NotesChatCopy.LOCAL_ONLY_MESSAGE.contains("phone"),
                 "el aviso localOnly dice que no sale del teléfono");
-        expect(true, NotesChatCopy.SEND_FAILED_MESSAGE.contains("archivo"),
+        expect(true, NotesChatCopy.SEND_FAILED_MESSAGE.contains("file"),
                 "el aviso de fallo dice que no hay archivo");
-        expect(true, NotesChatCopy.NO_FILE_MESSAGE.contains("archivo"),
+        expect(true, NotesChatCopy.NO_FILE_MESSAGE.contains("file"),
                 "el aviso sin archivo conocido menciona el archivo");
-        expect(true, NotesChatCopy.NO_TITLE_MESSAGE.contains("título"),
+        expect(true, NotesChatCopy.NO_TITLE_MESSAGE.contains("title"),
                 "el aviso sin título lo explica");
     }
 
@@ -141,7 +141,7 @@ final class NotesChatCopyTest {
         NotesChatCopy.remember(null, null, "nota-1", FILE);
         expect("", NotesChatCopy.known(null, null, "nota-1"),
                 "sin directorio el índice no falla y no inventa archivos");
-        expect("Revisa la nota «Título» @companion/synced_chats/notes/"
+        expect("Review the note «Título» @companion/synced_chats/notes/"
                         + "2026-11-18-090000-otra.md",
                 NotesChatCopy.reference("Título", NotesChatCopy.known(root, null, "nota-1")),
                 "la referencia usa el archivo recordado");

@@ -45,10 +45,10 @@ public final class NotificationChannels {
 
         NotificationChannel approvals = new NotificationChannel(
                 NotificationHelper.CHANNEL_APPROVALS,
-                "Peticiones y Aprobaciones",
+                I18n.t("Peticiones y Aprobaciones"),
                 NotificationManager.IMPORTANCE_HIGH
         );
-        approvals.setDescription("Peticiones de herramientas y permisos: el aviso indica donde aprobar en la computadora");
+        approvals.setDescription(I18n.t("Peticiones de herramientas y permisos: el aviso indica donde aprobar en la computadora"));
         approvals.enableVibration(true);
         approvals.setVibrationPattern(VIBRATE_APPROVAL);
         approvals.enableLights(true);
@@ -60,30 +60,30 @@ public final class NotificationChannels {
 
         NotificationChannel tasks = new NotificationChannel(
                 NotificationHelper.CHANNEL_TASKS,
-                "Tareas y Respuestas",
+                I18n.t("Tareas y Respuestas"),
                 NotificationManager.IMPORTANCE_DEFAULT
         );
-        tasks.setDescription("Avisos cuando Harness finaliza una respuesta o un trabajo");
+        tasks.setDescription(I18n.t("Avisos cuando Harness finaliza una respuesta o un trabajo"));
         tasks.enableVibration(true);
         tasks.setVibrationPattern(new long[]{0, 180});
         nm.createNotificationChannel(tasks);
 
         NotificationChannel connection = new NotificationChannel(
                 NotificationHelper.CHANNEL_CONNECTION,
-                "Estado de Conexión",
+                I18n.t("Estado de Conexión"),
                 NotificationManager.IMPORTANCE_HIGH
         );
-        connection.setDescription("Avisos si se pierde la conexion con la computadora por mas de 10 minutos");
+        connection.setDescription(I18n.t("Avisos si se pierde la conexion con la computadora por mas de 10 minutos"));
         connection.enableVibration(true);
         connection.setVibrationPattern(VIBRATE_DISCONNECT);
         nm.createNotificationChannel(connection);
 
         NotificationChannel pc = new NotificationChannel(
                 NotificationHelper.CHANNEL_PC,
-                "Respuestas de la PC",
+                I18n.t("Respuestas de la PC"),
                 NotificationManager.IMPORTANCE_HIGH
         );
-        pc.setDescription("Avisa cuando Harness termina de responder en la computadora");
+        pc.setDescription(I18n.t("Avisa cuando Harness termina de responder en la computadora"));
         pc.enableVibration(true);
         pc.setVibrationPattern(new long[]{0, 220, 120, 220});
         pc.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC);
@@ -91,19 +91,19 @@ public final class NotificationChannels {
 
         NotificationChannel service = new NotificationChannel(
                 NotificationHelper.CHANNEL_SERVICE,
-                "Escucha activa",
+                I18n.t("Escucha activa"),
                 NotificationManager.IMPORTANCE_LOW
         );
-        service.setDescription("Mantiene la escucha de la computadora con la aplicacion cerrada");
+        service.setDescription(I18n.t("Mantiene la escucha de la computadora con la aplicacion cerrada"));
         service.setShowBadge(false);
         nm.createNotificationChannel(service);
 
         NotificationChannel critical = new NotificationChannel(
                 NotificationHelper.CHANNEL_CRITICAL,
-                "Avisos críticos",
+                I18n.t("Avisos críticos"),
                 NotificationManager.IMPORTANCE_HIGH
         );
-        critical.setDescription("Kill switch, revocaciones y acciones de seguridad");
+        critical.setDescription(I18n.t("Kill switch, revocaciones y acciones de seguridad"));
         critical.enableVibration(true);
         critical.setVibrationPattern(VIBRATE_APPROVAL);
         critical.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC);

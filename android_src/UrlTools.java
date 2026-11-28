@@ -93,10 +93,10 @@ class UrlTools {
             // Share-sheet: oculta la píldora mientras el selector del sistema
             // está encima; MainActivity.onResume la restaura al volver.
             PillUi.hideForSystemSheet();
-            a.startActivity(Intent.createChooser(intent, "Abrir enlace"));
+            a.startActivity(Intent.createChooser(intent, I18n.t("Abrir enlace")));
         } catch (ActivityNotFoundException missing) {
             PillUi.restoreAfterSystemSheet();
-            Toast.makeText(a, "No hay ninguna aplicación para abrir este enlace", Toast.LENGTH_SHORT).show();
+            Toast.makeText(a, I18n.t("No hay ninguna aplicación para abrir este enlace"), Toast.LENGTH_SHORT).show();
         }
     }
 

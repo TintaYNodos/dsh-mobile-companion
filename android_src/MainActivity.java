@@ -153,6 +153,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
+        I18n.init(this);
         // P3: la notificacion de aprobacion ya no guarda decisiones pendientes.
         // Se borran las que pudo dejar una version anterior para que no se
         // apliquen solas al actualizar (el receptor que las usaba ya no existe).
@@ -227,12 +228,8 @@ public class MainActivity extends Activity {
         webView.setBackgroundColor(ThemePalette.isDark(this) ? Color.parseColor("#151517") : Color.parseColor("#FFFFFF"));
         webView.setOnScrollChangeListener((v, scrollX, scrollY, oldX, oldY) -> {
             if (Math.abs(scrollY - oldY) > 6) {
-                if (pill != null && pill.getVisibility() == View.VISIBLE) {
-                    pill.animate().cancel();
-                    pill.animate().alpha(0.20f).setDuration(150).start();
-                }
-                ui.removeCallbacks(restorePillAlpha);
-                ui.postDelayed(restorePillAlpha, 800);
+                // La pildora ya no se desvanece al hacer scroll: debe verse siempre.
+                if (pill != null) pill.setAlpha(0.94f);
             }
         });
         root.addView(webView);

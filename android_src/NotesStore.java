@@ -30,7 +30,7 @@ import java.util.UUID;
 public final class NotesStore {
 
     /** Texto que la interfaz muestra en las notas que no salen del teléfono. */
-    public static final String LOCAL_ONLY_LABEL = "Solo en el teléfono";
+    public static final String LOCAL_ONLY_LABEL = I18n.t("Solo en el teléfono");
 
     private final NotesFile file;
 

@@ -75,7 +75,7 @@ final class NotesEditor implements NotesEditorView.Actions {
         parts = NotesEditorView.build(activity, root, draft, noteId, this);
         wireFields();
         saveStateText = "Autoguardado";
-        parts.saveState.setText("Autoguardado");
+        parts.saveState.setText(I18n.t("Autoguardado"));
         parts.saveState.setTextColor(ThemePalette.inkDim(activity));
         updateStatusVisibility();
         updateDueRow();
@@ -204,8 +204,8 @@ final class NotesEditor implements NotesEditorView.Actions {
         draft.type = NotesCatalog.defaultType(profile);
         draft.status = NotesCatalog.defaultStatus(profile);
 
-        String projectLabel = NotesCatalog.projectLabel(profile);
-        String subjectLabel = NotesCatalog.subjectLabel(profile);
+        String projectLabel = I18n.t(NotesCatalog.projectLabel(profile));
+        String subjectLabel = I18n.t(NotesCatalog.subjectLabel(profile));
         parts.projectLabelView.setText(projectLabel);
         parts.subjectLabelView.setText(subjectLabel);
         parts.projectField.setHint(projectLabel);
@@ -228,14 +228,14 @@ final class NotesEditor implements NotesEditorView.Actions {
         String iso = NotesText.dateOr(draft.dueDate);
         draft.dueDate = iso;
         if (iso.isEmpty()) {
-            parts.dueButton.setText("Sin fecha");
+            parts.dueButton.setText(I18n.t("Sin fecha"));
             parts.dueButton.setContentDescription(
-                    "Fecha límite: sin fecha. Abre el selector de fecha");
+                    I18n.t("Fecha límite: sin fecha. Abre el selector de fecha"));
             parts.clearDueButton.setVisibility(View.GONE);
         } else {
             parts.dueButton.setText(NotesDates.display(iso));
-            parts.dueButton.setContentDescription("Fecha límite: "
-                    + NotesDates.longDisplay(iso) + ". Abre el selector de fecha");
+            parts.dueButton.setContentDescription(I18n.t("Fecha límite: ")
+                    + NotesDates.longDisplay(iso) + I18n.t(". Abre el selector de fecha"));
             parts.clearDueButton.setVisibility(View.VISIBLE);
         }
     }
@@ -245,16 +245,16 @@ final class NotesEditor implements NotesEditorView.Actions {
         parts.sendButton.setEnabled(!localOnly);
         parts.sendButton.setAlpha(localOnly ? 0.5f : 1f);
         parts.sendButton.setContentDescription(localOnly
-                ? "Enviar a la PC, deshabilitado: esta nota es solo del teléfono"
-                : "Enviar a la PC");
+                ? I18n.t("Enviar a la PC, deshabilitado: esta nota es solo del teléfono")
+                : I18n.t("Enviar a la PC"));
         parts.shareButton.setContentDescription(localOnly
-                ? "Compartir nota; pedirá confirmación porque es solo del teléfono"
-                : "Compartir nota");
+                ? I18n.t("Compartir nota; pedirá confirmación porque es solo del teléfono")
+                : I18n.t("Compartir nota"));
         parts.localOnlyHint.setVisibility(localOnly ? View.VISIBLE : View.GONE);
         if (announce) {
             parts.sendButton.announceForAccessibility(localOnly
-                    ? "Enviar a la PC deshabilitado. La nota solo se queda en el teléfono."
-                    : "Enviar a la PC habilitado. La nota puede enviarse a la PC.");
+                    ? I18n.t("Enviar a la PC deshabilitado. La nota solo se queda en el teléfono.")
+                    : I18n.t("Enviar a la PC habilitado. La nota puede enviarse a la PC."));
         }
     }
 
@@ -280,7 +280,7 @@ final class NotesEditor implements NotesEditorView.Actions {
 
     private void scheduleAutoSave() {
         if (loading) return;
-        setSaveState("Guardando…", ThemePalette.inkDim(activity));
+        setSaveState(I18n.t("Guardando…"), ThemePalette.inkDim(activity));
         ui.removeCallbacks(autoSave);
         ui.postDelayed(autoSave, AUTO_SAVE_MS);
     }
@@ -304,21 +304,21 @@ final class NotesEditor implements NotesEditorView.Actions {
         if (noteId == null && !draft.hasContent()) return;
         if (draft.title.trim().isEmpty()) {
             // El título es obligatorio: no se guarda ni se pisa la nota guardada.
-            setSaveState("Falta el título", NotesUi.dangerInk(activity));
+            setSaveState(I18n.t("Falta el título"), NotesUi.dangerInk(activity));
             return;
         }
 
         NotesStore.Note saved = noteId == null ? store.add(draft) : store.update(noteId, draft);
         if (saved == null) {
-            setSaveState("No se pudo guardar", NotesUi.dangerInk(activity));
+            setSaveState(I18n.t("No se pudo guardar"), NotesUi.dangerInk(activity));
             return;
         }
         noteId = saved.id;
-        if (parts.deleteButton != null && "Descartar".equals(parts.deleteButton.getText().toString())) {
-            parts.deleteButton.setText("Borrar");
-            parts.deleteButton.setContentDescription("Borrar la nota");
+        if (parts.deleteButton != null && I18n.t("Descartar").equals(parts.deleteButton.getText().toString())) {
+            parts.deleteButton.setText(I18n.t("Borrar"));
+            parts.deleteButton.setContentDescription(I18n.t("Borrar la nota"));
         }
-        setSaveState("Guardado", ThemePalette.accentInk(activity));
+        setSaveState(I18n.t("Guardado"), ThemePalette.accentInk(activity));
     }
 
     // ------------------------------------------------------------------
@@ -327,13 +327,13 @@ final class NotesEditor implements NotesEditorView.Actions {
 
     private void send() {
         if (draft.localOnly) {
-            toast("Nota solo en el teléfono: no se envía a la PC");
+            toast(I18n.t("Nota solo en el teléfono: no se envía a la PC"));
             return;
         }
         ui.removeCallbacks(autoSave);
         saveNow();
         if (noteId == null) {
-            toast("La nota está vacía: escribe algo antes de enviarla");
+            toast(I18n.t("La nota está vacía: escribe algo antes de enviarla"));
             return;
         }
         NotesStore.Note note = store.get(noteId);
@@ -343,11 +343,11 @@ final class NotesEditor implements NotesEditorView.Actions {
             // por si el usuario cambió «solo en el teléfono» durante el envío.
             updateLocalOnlyState(false);
             if (report.outcome == NotesSync.Outcome.BUSY) {
-                setSaveState("Envío en curso", ThemePalette.inkDim(activity));
+                setSaveState(I18n.t("Envío en curso"), ThemePalette.inkDim(activity));
             } else if (report.allSent()) {
-                setSaveState("Enviada a la PC", ThemePalette.accentInk(activity));
+                setSaveState(I18n.t("Enviada a la PC"), ThemePalette.accentInk(activity));
             } else if (report.sent == 0) {
-                setSaveState("Se queda en el teléfono", NotesUi.dangerInk(activity));
+                setSaveState(I18n.t("Se queda en el teléfono"), NotesUi.dangerInk(activity));
             }
         });
     }
@@ -356,7 +356,7 @@ final class NotesEditor implements NotesEditorView.Actions {
         ui.removeCallbacks(autoSave);
         saveNow();
         if (draft.title.trim().isEmpty() && !draft.hasContent()) {
-            toast("La nota está vacía: escribe algo antes de compartirla");
+            toast(I18n.t("La nota está vacía: escribe algo antes de compartirla"));
             return;
         }
         NotesEditorShare.share(activity, draft);
@@ -373,7 +373,7 @@ final class NotesEditor implements NotesEditorView.Actions {
             noteId = null;
             if (!store.remove(target)) {
                 noteId = target;
-                toast("No se pudo borrar la nota");
+                toast(I18n.t("No se pudo borrar la nota"));
                 return;
             }
             finish(null);

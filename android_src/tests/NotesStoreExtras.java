@@ -79,8 +79,8 @@ final class NotesStoreExtras {
         expect(NotesCatalog.PROFILE_JOURNALIST, journalistNote.profile, "perfil periodista");
         expect(NotesCatalog.TYPE_INTERVIEW, journalistNote.type, "tipo entrevista");
         expect(NotesCatalog.STATUS_IN_PROGRESS, journalistNote.status, "estado en curso");
-        expect("Caso o tema", NotesCatalog.projectLabel(journalistNote.profile), "rótulo Caso o tema");
-        expect("Fuente", NotesCatalog.subjectLabel(journalistNote.profile), "rótulo Fuente");
+        expect("Case or topic", NotesCatalog.projectLabel(journalistNote.profile), "rótulo Caso o tema");
+        expect("Source", NotesCatalog.subjectLabel(journalistNote.profile), "rótulo Fuente");
 
         NotesStore.Draft legal = new NotesStore.Draft(NotesCatalog.PROFILE_LEGAL);
         legal.title = "Demanda 42";
@@ -92,8 +92,8 @@ final class NotesStoreExtras {
         expect(NotesCatalog.PROFILE_LEGAL, legalNote.profile, "perfil abogado");
         expect(NotesCatalog.TYPE_PLEADING, legalNote.type, "tipo escrito");
         expect(NotesCatalog.STATUS_FILED, legalNote.status, "estado presentado");
-        expect("Expediente", NotesCatalog.projectLabel(legalNote.profile), "rótulo Expediente");
-        expect("Cliente", NotesCatalog.subjectLabel(legalNote.profile), "rótulo Cliente");
+        expect("File", NotesCatalog.projectLabel(legalNote.profile), "rótulo Expediente");
+        expect("Client", NotesCatalog.subjectLabel(legalNote.profile), "rótulo Cliente");
 
         NotesStore.Draft designer = new NotesStore.Draft(NotesCatalog.PROFILE_DESIGNER);
         designer.title = "Pantalla de turnos";
@@ -105,8 +105,8 @@ final class NotesStoreExtras {
         expect(NotesCatalog.PROFILE_DESIGNER, designerNote.profile, "perfil diseñador");
         expect(NotesCatalog.TYPE_WIREFRAME, designerNote.type, "tipo wireframe");
         expect(NotesCatalog.STATUS_APPROVED, designerNote.status, "estado aprobado");
-        expect("Cliente", NotesCatalog.projectLabel(designerNote.profile), "rótulo Cliente del diseño");
-        expect("Proyecto", NotesCatalog.subjectLabel(designerNote.profile), "rótulo Proyecto del diseño");
+        expect("Client", NotesCatalog.projectLabel(designerNote.profile), "rótulo Cliente del diseño");
+        expect("Project", NotesCatalog.subjectLabel(designerNote.profile), "rótulo Proyecto del diseño");
 
         NotesStore.Draft writer = new NotesStore.Draft(NotesCatalog.PROFILE_WRITER);
         writer.title = "Ana en el puerto";
@@ -348,11 +348,11 @@ final class NotesStoreExtras {
         NotesShare.Plan plan = NotesShare.plan(draft);
         expect(false, plan.requiresConfirmation, "una nota normal no pide confirmación");
         expect("Ana", plan.subject, "el asunto es el título");
-        expect(true, plan.text.contains("Escritor"), "el texto lleva el perfil");
-        expect(true, plan.text.contains("Personaje"), "el texto lleva el tipo");
-        expect(true, plan.text.contains("Obra: Novela"), "el texto lleva el rótulo del proyecto");
-        expect(true, plan.text.contains("Vence: 2026-12-31"), "el texto lleva el vencimiento");
-        expect(true, plan.text.contains("Etiquetas: faro"), "el texto lleva las etiquetas");
+        expect(true, plan.text.contains("Writer"), "el texto lleva el perfil");
+        expect(true, plan.text.contains("Character"), "el texto lleva el tipo");
+        expect(true, plan.text.contains("Work: Novela"), "el texto lleva el rótulo del proyecto");
+        expect(true, plan.text.contains("Due: 2026-12-31"), "el texto lleva el vencimiento");
+        expect(true, plan.text.contains("Tags: faro"), "el texto lleva las etiquetas");
         expect(plan.text, NotesShare.text(draft), "text() coincide con el plan");
 
         draft.localOnly = true;
@@ -367,6 +367,6 @@ final class NotesStoreExtras {
         expect(true, NotesShare.requiresConfirmation(draft), "requiresConfirmation con localOnly");
         expect(false, NotesShare.requiresConfirmation(null), "requiresConfirmation tolera null");
         expect("", NotesShare.text(null), "text(null) devuelve vacío");
-        expect("Nota", NotesShare.subject(new NotesStore.Draft()), "asunto por defecto Nota");
+        expect("Note", NotesShare.subject(new NotesStore.Draft()), "asunto por defecto Nota");
     }
 }

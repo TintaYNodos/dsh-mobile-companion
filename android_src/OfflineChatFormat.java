@@ -165,7 +165,7 @@ final class OfflineChatFormat {
         for (Message message : messages) {
             if (message == null || message.text.isEmpty()) continue;
             if (out.length() > 0) out.append("\n\n");
-            out.append(message.isUser() ? "Tú: " : "Agente: ").append(message.text);
+            out.append(message.isUser() ? I18n.t("Tú: ") : I18n.t("Agente: ")).append(message.text);
         }
         return out.toString();
     }

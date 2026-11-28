@@ -34,7 +34,7 @@ class SettingsNotifications {
     private static WeakReference<Switch> batterySwitch;
 
     static void addSection(MainActivity a, LinearLayout form) {
-        form.addView(UiKit.sectionHeader(a, "NOTIFICACIONES"));
+        form.addView(UiKit.sectionHeader(a, I18n.t("NOTIFICACIONES")));
         LinearLayout notifCard = new LinearLayout(a);
         notifCard.setOrientation(LinearLayout.HORIZONTAL);
         notifCard.setGravity(Gravity.CENTER_VERTICAL);
@@ -47,14 +47,14 @@ class SettingsNotifications {
         notifText.setLayoutParams(ntParams);
 
         TextView notifTitle = new TextView(a);
-        notifTitle.setText("Notificaciones del sistema");
+        notifTitle.setText(I18n.t("Notificaciones del sistema"));
         notifTitle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
         notifTitle.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
         notifTitle.setTextColor(ThemePalette.ink(a));
         notifText.addView(notifTitle);
 
         TextView notifDesc = new TextView(a);
-        notifDesc.setText("Avisos de herramientas, pausas y estado");
+        notifDesc.setText(I18n.t("Avisos de herramientas, pausas y estado"));
         notifDesc.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f);
         notifDesc.setTextColor(ThemePalette.inkDim(a));
         notifText.addView(notifDesc);
@@ -73,20 +73,20 @@ class SettingsNotifications {
         form.addView(notifCard);
 
         form.addView(UiKit.settingSwitchCard(a,
-                "Notificaciones de la PC",
-                "Avisa al terminar una respuesta en la computadora, aunque la aplicación esté cerrada.",
+                I18n.t("Notificaciones de la PC"),
+                I18n.t("Avisa al terminar una respuesta en la computadora, aunque la aplicación esté cerrada."),
                 a.prefs.getBoolean(PcEventsService.PREF_ENABLED, false),
                 (view, checked) -> {
                     a.prefs.edit().putBoolean(PcEventsService.PREF_ENABLED, checked).apply();
                     if (checked) {
                         if (!NotificationGate.canPostNotifications(a)) NotificationGate.requestNotificationPermission(a);
                         PcEventsService.start(a);
-                        Toast.makeText(a, "Avisos de la PC activados", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(a, I18n.t("Avisos de la PC activados"), Toast.LENGTH_SHORT).show();
                     } else {
                         // Con los avisos apagados, el arranque tras reiniciar el
                         // telefono tampoco vuelve a levantar el servicio.
                         PcEventsService.stop(a);
-                        Toast.makeText(a, "Avisos de la PC desactivados", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(a, I18n.t("Avisos de la PC desactivados"), Toast.LENGTH_SHORT).show();
                     }
                 }));
 
@@ -109,8 +109,8 @@ class SettingsNotifications {
         };
 
         form.addView(UiKit.settingSwitchCard(a,
-                "Reiniciar el servicio si se cuelga",
-                "Si la conexión se queda colgada, reconecta sola y avisa cuando no puede.",
+                I18n.t("Reiniciar el servicio si se cuelga"),
+                I18n.t("Si la conexión se queda colgada, reconecta sola y avisa cuando no puede."),
                 a.prefs.getBoolean(PrefKeys.KEY_PC_EVENTS_WATCHDOG, true),
                 (view, checked) -> {
                     a.prefs.edit().putBoolean(PrefKeys.KEY_PC_EVENTS_WATCHDOG, checked).apply();
@@ -118,27 +118,27 @@ class SettingsNotifications {
                 }));
 
         addChoiceCard(a, form, PrefKeys.KEY_PC_EVENTS_WATCHDOG_STALE_MIN,
-                "Silencio antes de reconectar",
-                "Minutos sin ninguna señal del puente antes de cerrar y reabrir la conexión (3 por defecto).",
+                I18n.t("Silencio antes de reconectar"),
+                I18n.t("Minutos sin ninguna señal del puente antes de cerrar y reabrir la conexión (3 por defecto)."),
                 new int[]{1, 3, 5}, new String[]{"1 min", "3 min", "5 min"},
                 PrefKeys.PC_EVENTS_WATCHDOG_STALE_MIN_DEFAULT);
 
         addChoiceCard(a, form, PrefKeys.KEY_PC_EVENTS_WATCHDOG_RETRIES,
-                "Reintentos antes de reiniciar",
-                "Reconexiones seguidas que se dan por fallidas antes de reiniciar la escucha (2 por defecto).",
+                I18n.t("Reintentos antes de reiniciar"),
+                I18n.t("Reconexiones seguidas que se dan por fallidas antes de reiniciar la escucha (2 por defecto)."),
                 new int[]{1, 2, 3}, new String[]{"1", "2", "3"},
                 PrefKeys.PC_EVENTS_WATCHDOG_RETRIES_DEFAULT);
 
         form.addView(UiKit.settingSwitchCard(a,
-                "Avisar si no recupera",
-                "Si el reinicio tampoco recupera la conexión, muestra un aviso. Apagado sigue reintentando, en silencio.",
+                I18n.t("Avisar si no recupera"),
+                I18n.t("Si el reinicio tampoco recupera la conexión, muestra un aviso. Apagado sigue reintentando, en silencio."),
                 a.prefs.getBoolean(PrefKeys.KEY_PC_EVENTS_WATCHDOG_ALERT, true),
                 (view, checked) -> {
                     a.prefs.edit().putBoolean(PrefKeys.KEY_PC_EVENTS_WATCHDOG_ALERT, checked).apply();
                     watchdogLine.setText(watchdogStatus(a));
                 }));
 
-        Button btnProbeWatchdog = UiKit.actionCompact(a, "Probar ahora", false, () -> {
+        Button btnProbeWatchdog = UiKit.actionCompact(a, I18n.t("Probar ahora"), false, () -> {
             Toast.makeText(a, probeWatchdogText(a), Toast.LENGTH_LONG).show();
             watchdogLine.setText(watchdogStatus(a));
         });
@@ -161,16 +161,16 @@ class SettingsNotifications {
         ntLp.bottomMargin = ThemePalette.dp(a, 10);
         notifyTests.setLayoutParams(ntLp);
 
-        Button btnTestLocal = UiKit.actionCompact(a, "Probar aviso local", false, () -> {
+        Button btnTestLocal = UiKit.actionCompact(a, I18n.t("Probar aviso local"), false, () -> {
             if (!NotificationGate.canPostNotifications(a)) {
                 NotificationGate.requestNotificationPermission(a);
-                Toast.makeText(a, "Concede el permiso de notificaciones y reintenta", Toast.LENGTH_LONG).show();
+                Toast.makeText(a, I18n.t("Concede el permiso de notificaciones y reintenta"), Toast.LENGTH_LONG).show();
                 return;
             }
-            NotificationsPc.notifyPcResponse(a, "Prueba local");
-            Toast.makeText(a, "Aviso enviado: revisa la barra de notificaciones", Toast.LENGTH_SHORT).show();
+            NotificationsPc.notifyPcResponse(a, I18n.t("Prueba local"));
+            Toast.makeText(a, I18n.t("Aviso enviado: revisa la barra de notificaciones"), Toast.LENGTH_SHORT).show();
         });
-        Button btnTestPc = UiKit.actionCompact(a, "Probar desde la PC", false, () -> {
+        Button btnTestPc = UiKit.actionCompact(a, I18n.t("Probar desde la PC"), false, () -> {
             NotificationGate.sendPcEventTest(a);
         });
         LinearLayout.LayoutParams t1 = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
@@ -185,12 +185,12 @@ class SettingsNotifications {
         // la optimizacion de bateria, y entonces el aviso deja de llegar sin que
         // nada lo indique. Aqui se pide la exencion con un toque.
         LinearLayout batteryCard = UiKit.settingSwitchCard(a,
-                "Permitir en segundo plano",
-                "Evita que el telefono mate el servicio de avisos cuando la app esta cerrada.",
+                I18n.t("Permitir en segundo plano"),
+                I18n.t("Evita que el telefono mate el servicio de avisos cuando la app esta cerrada."),
                 isBatteryExempt(a),
                 (view, checked) -> {
                     if (checked && !isBatteryExempt(a)) requestBatteryExemption(a);
-                    else if (checked) Toast.makeText(a, "Ya esta exento de la optimizacion de bateria", Toast.LENGTH_SHORT).show();
+                    else if (checked) Toast.makeText(a, I18n.t("Ya esta exento de la optimizacion de bateria"), Toast.LENGTH_SHORT).show();
                 });
         // H-10: se guarda el interruptor para re-sincronizarlo en onResume.
         batterySwitch = new WeakReference<>(firstSwitch(batteryCard));
@@ -291,26 +291,26 @@ class SettingsNotifications {
     static String probeWatchdogText(MainActivity a) {
         WatchdogPolicy.Action action = PcEventsService.probeNow(a);
         if (action == null) {
-            if (!PcEventsService.isEnabled(a)) return "Activa «Notificaciones de la PC» para probar el vigilante.";
-            if (!PcEventsService.isWatchdogEnabled(a)) return "El vigilante está desactivado: activa «Reiniciar el servicio si se cuelga».";
+            if (!PcEventsService.isEnabled(a)) return I18n.t("Activa «Notificaciones de la PC» para probar el vigilante.");
+            if (!PcEventsService.isWatchdogEnabled(a)) return I18n.t("El vigilante está desactivado: activa «Reiniciar el servicio si se cuelga».");
             // Habilitado pero sin escucha (el sistema lo mató, por ejemplo): no
             // hay nada sano que reiniciar, así que se arranca desde aquí mismo.
             try {
                 PcEventsService.start(a);
-                return "El servicio de avisos no estaba escuchando; se arrancó de nuevo.";
+                return I18n.t("El servicio de avisos no estaba escuchando; se arrancó de nuevo.");
             } catch (Throwable error) {
-                return "El servicio de avisos no está escuchando: abre la app y reintenta.";
+                return I18n.t("El servicio de avisos no está escuchando: abre la app y reintenta.");
             }
         }
         switch (action) {
             case OK:
-                return "Vigilante: la escucha está sana, sin cambios.";
+                return I18n.t("Vigilante: la escucha está sana, sin cambios.");
             case RECONNECT:
-                return "Vigilante: la escucha estaba callada; se reconectó el flujo.";
+                return I18n.t("Vigilante: la escucha estaba callada; se reconectó el flujo.");
             case RESTART:
-                return "Vigilante: no recuperaba; se reinició la escucha.";
+                return I18n.t("Vigilante: no recuperaba; se reinició la escucha.");
             default:
-                return "Vigilante: no se pudo recuperar; se avisó de que los avisos están detenidos.";
+                return I18n.t("Vigilante: no se pudo recuperar; se avisó de que los avisos están detenidos.");
         }
     }
 
@@ -323,26 +323,26 @@ class SettingsNotifications {
         long now = System.currentTimeMillis();
         long lastOk = a.prefs.getLong(PrefKeys.KEY_PC_EVENTS_LAST_OK, 0L);
         String lastConnection = lastOk > 0L
-                ? "Última conexión: " + WatchdogPolicy.describeAge(now, lastOk)
-                : "Última conexión: ninguna todavía";
+                ? I18n.t("Última conexión: ") + WatchdogPolicy.describeAge(now, lastOk)
+                : I18n.t("Última conexión: ninguna todavía");
         WatchdogPolicy configured = PrefKeys.watchdogPolicy(a.prefs);
-        String config = "silencio " + (configured.staleMs() / 60_000L) + " min · "
-                + configured.maxFailedReconnects() + " reintentos · "
-                + (configured.alertEnabled() ? "avisa" : "sin aviso");
+        String config = I18n.t("silencio ") + (configured.staleMs() / 60_000L) + " min · "
+                + configured.maxFailedReconnects() + I18n.t(" reintentos · ")
+                + (configured.alertEnabled() ? I18n.t("avisa") : I18n.t("sin aviso"));
 
         String watchdogText;
         if (!PcEventsService.isEnabled(a)) {
-            watchdogText = "watchdog inactivo (avisos de la PC apagados)";
+            watchdogText = I18n.t("watchdog inactivo (avisos de la PC apagados)");
         } else if (!a.prefs.getBoolean(PrefKeys.KEY_PC_EVENTS_WATCHDOG, true)) {
-            watchdogText = "watchdog desactivado";
+            watchdogText = I18n.t("watchdog desactivado");
         } else if (!PcEventsService.isRunning()) {
-            watchdogText = "watchdog detenido (escucha apagada)";
+            watchdogText = I18n.t("watchdog detenido (escucha apagada)");
         } else {
             String note = a.prefs.getString(PrefKeys.KEY_PC_EVENTS_WATCHDOG_NOTE, "");
             long noteAt = a.prefs.getLong(PrefKeys.KEY_PC_EVENTS_WATCHDOG_NOTE_AT, 0L);
             watchdogText = note != null && !note.isEmpty() && noteAt > 0L
-                    ? "watchdog: " + note + " " + WatchdogPolicy.describeAge(now, noteAt)
-                    : "watchdog vigilando, sin incidencias";
+                    ? "watchdog: " + I18n.t(note) + " " + WatchdogPolicy.describeAge(now, noteAt)
+                    : I18n.t("watchdog vigilando, sin incidencias");
         }
         return lastConnection + " · " + config + " · " + watchdogText;
     }
@@ -361,12 +361,12 @@ class SettingsNotifications {
             Intent intent = new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS);
             intent.setData(Uri.parse("package:" + a.getPackageName()));
             a.startActivity(intent);
-            Toast.makeText(a, "Acepta la exencion para que los avisos no se corten", Toast.LENGTH_LONG).show();
+            Toast.makeText(a, I18n.t("Acepta la exencion para que los avisos no se corten"), Toast.LENGTH_LONG).show();
         } catch (Throwable error) {
             try {
                 a.startActivity(new Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS));
             } catch (Throwable ignored) {
-                Toast.makeText(a, "Abre Ajustes del sistema y exime esta app de la bateria", Toast.LENGTH_LONG).show();
+                Toast.makeText(a, I18n.t("Abre Ajustes del sistema y exime esta app de la bateria"), Toast.LENGTH_LONG).show();
             }
         }
     }

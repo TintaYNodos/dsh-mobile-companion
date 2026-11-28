@@ -321,9 +321,9 @@ final class OfflineChatStoreTest {
         expect(iso, stored == null ? null : stored.updatedAt, "la fecha estructurada sobrevive");
         expect(2, stored == null ? -1 : stored.messages.size(), "los mensajes estructurados sobreviven");
         expect(true, stored == null ? false : stored.messages.get(0).isUser(), "el rol sobrevive");
-        expect(true, stored == null ? false : stored.text.contains("Tú: hola"),
+        expect(true, stored == null ? false : stored.text.contains("You: hola"),
                 "el texto de respaldo usa las etiquetas del lector");
-        expect(true, stored == null ? false : stored.text.contains("Agente: respuesta"),
+        expect(true, stored == null ? false : stored.text.contains("Agent: respuesta"),
                 "el texto de respaldo separa los mensajes");
 
         String bad = "{\"v\":2,\"title\":\"t\",\"messages\":[],\"text\":\"\"}";

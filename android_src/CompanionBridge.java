@@ -91,7 +91,7 @@ public class CompanionBridge {
                 if (cm != null) {
                     ClipData clip = ClipData.newPlainText("DSH Link", text != null ? text : "");
                     cm.setPrimaryClip(clip);
-                    Toast.makeText(context, "Enlace copiado al portapapeles", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(context, I18n.t("Enlace copiado al portapapeles"), Toast.LENGTH_SHORT).show();
                 }
             } catch (Throwable ignored) {
             }

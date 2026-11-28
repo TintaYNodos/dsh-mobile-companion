@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">DSH Companion</string>
+    <string name="widget_title_default">DSH - Connected</string>
+    <string name="widget_subtitle_default">Temperature: --</string>
+    <string name="widget_new_chat">New chat</string>
 </resources>

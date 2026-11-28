@@ -122,7 +122,7 @@ final class NotesEditorView {
         fields.addView(parts.typeRow.view());
 
         // Título.
-        parts.titleField = touch(activity, UiKit.field(activity, "Título de la nota…", draft.title));
+        parts.titleField = touch(activity, UiKit.field(activity, I18n.t("Título de la nota…"), draft.title));
         parts.titleField.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f);
         parts.titleField.setTypeface(Typeface.DEFAULT_BOLD);
         addLabelledField(activity, fields, "Título", parts.titleField);
@@ -130,17 +130,17 @@ final class NotesEditorView {
         // Proyecto y personaje/módulo/fuente, cada uno con su etiqueta visible
         // (el texto cambia con el perfil y vive en Parts).
         parts.projectField = touch(activity,
-                UiKit.field(activity, NotesCatalog.projectLabel(draft.profile), draft.project));
+                UiKit.field(activity, I18n.t(NotesCatalog.projectLabel(draft.profile)), draft.project));
         parts.projectLabelView = addLabelledField(activity, fields,
-                NotesCatalog.projectLabel(draft.profile), parts.projectField);
+                I18n.t(NotesCatalog.projectLabel(draft.profile)), parts.projectField);
 
         parts.subjectField = touch(activity,
-                UiKit.field(activity, NotesCatalog.subjectLabel(draft.profile), draft.subject));
+                UiKit.field(activity, I18n.t(NotesCatalog.subjectLabel(draft.profile)), draft.subject));
         parts.subjectLabelView = addLabelledField(activity, fields,
-                NotesCatalog.subjectLabel(draft.profile), parts.subjectField);
+                I18n.t(NotesCatalog.subjectLabel(draft.profile)), parts.subjectField);
 
         parts.tagsField = touch(activity,
-                UiKit.field(activity, "Etiquetas separadas por comas", draft.tagsText()));
+                UiKit.field(activity, I18n.t("Etiquetas separadas por comas"), draft.tagsText()));
         addLabelledField(activity, fields, "Etiquetas", parts.tagsField);
 
         // Estado (solo si el perfil los tiene).
@@ -168,15 +168,15 @@ final class NotesEditorView {
 
         // Privacidad: nota que no sale del teléfono, con interruptor de 48 dp.
         LinearLayout localCard = UiKit.settingSwitchCard(activity,
-                "Solo en el teléfono (no se envía a la PC)",
-                "Se queda en el teléfono. «Enviar a la PC» se deshabilita y, al compartir, "
-                        + "se pedirá confirmación.",
+                I18n.t("Solo en el teléfono (no se envía a la PC)"),
+                I18n.t("Se queda en el teléfono. «Enviar a la PC» se deshabilita y, al compartir, ")
+                        + I18n.t("se pedirá confirmación."),
                 draft.localOnly,
                 (button, checked) -> actions.onLocalOnly(checked));
         switchTouchTarget(activity, localCard);
         fields.addView(localCard);
         parts.localOnlyHint = NotesUi.smallText(activity,
-                "«Enviar a la PC» está deshabilitado: esta nota solo se queda en el teléfono.",
+                I18n.t("«Enviar a la PC» está deshabilitado: esta nota solo se queda en el teléfono."),
                 11.5f, NotesUi.dangerInk(activity));
         parts.localOnlyHint.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         parts.localOnlyHint.setPadding(0, dp(activity, 2), 0, dp(activity, 4));
@@ -196,13 +196,13 @@ final class NotesEditorView {
         header.setPadding(dp(activity, 14), dp(activity, 4), dp(activity, 12), dp(activity, 4));
 
         Button back = NotesUi.actionButton(activity, "←", false, actions::onClose);
-        back.setContentDescription("Volver");
+        back.setContentDescription(I18n.t("Volver"));
         back.setSingleLine(true);
         back.setMinWidth(dp(activity, NotesChips.MIN_TOUCH_DP));
         back.setMinimumWidth(dp(activity, NotesChips.MIN_TOUCH_DP));
         header.addView(back);
 
-        TextView heading = NotesUi.smallText(activity, noteId == null ? "Nueva nota" : "Editar nota",
+        TextView heading = NotesUi.smallText(activity, noteId == null ? I18n.t("Nueva nota") : I18n.t("Editar nota"),
                 15f, ThemePalette.ink(activity));
         heading.setTypeface(Typeface.DEFAULT_BOLD);
         heading.setSingleLine(true);
@@ -223,15 +223,15 @@ final class NotesEditorView {
 
     private static View dueRow(Activity activity, Parts parts, Actions actions) {
         LinearLayout row = NotesUi.row(activity);
-        parts.dueButton = NotesUi.actionButton(activity, "Sin fecha", false, actions::onPickDueDate);
-        parts.dueButton.setContentDescription("Fecha límite: sin fecha. Abre el selector de fecha");
+        parts.dueButton = NotesUi.actionButton(activity, I18n.t("Sin fecha"), false, actions::onPickDueDate);
+        parts.dueButton.setContentDescription(I18n.t("Fecha límite: sin fecha. Abre el selector de fecha"));
         parts.dueButton.setLayoutParams(new LinearLayout.LayoutParams(0,
                 ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         row.addView(parts.dueButton);
 
-        parts.clearDueButton = NotesUi.actionButton(activity, "Quitar fecha", false,
+        parts.clearDueButton = NotesUi.actionButton(activity, I18n.t("Quitar fecha"), false,
                 actions::onClearDueDate);
-        parts.clearDueButton.setContentDescription("Quitar la fecha límite");
+        parts.clearDueButton.setContentDescription(I18n.t("Quitar la fecha límite"));
         LinearLayout.LayoutParams clearParams = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         clearParams.setMarginStart(dp(activity, NotesChips.GAP_DP));
@@ -257,21 +257,21 @@ final class NotesEditorView {
         scroller.setLayoutParams(params);
 
         LinearLayout row = NotesUi.row(activity);
-        parts.sendButton = action(activity, "Enviar", true, "Enviar a la PC", actions::onSend);
+        parts.sendButton = action(activity, I18n.t("Enviar"), true, I18n.t("Enviar a la PC"), actions::onSend);
         NotesSendGuard.watch(parts.sendButton);
         row.addView(parts.sendButton);
-        parts.copyButton = action(activity, "Copiar para el chat", false,
-                "Copiar para el chat: deja una referencia para pegar en el chat",
+        parts.copyButton = action(activity, I18n.t("Copiar para el chat"), false,
+                I18n.t("Copiar para el chat: deja una referencia para pegar en el chat"),
                 actions::onCopyForChat);
         // La copia puede enviar la nota: comparte el candado de H-03 con «Enviar».
         NotesSendGuard.watch(parts.copyButton);
         row.addView(parts.copyButton);
-        parts.shareButton = action(activity, "Compartir", false, "Compartir nota",
+        parts.shareButton = action(activity, I18n.t("Compartir"), false, I18n.t("Compartir nota"),
                 actions::onShare);
         row.addView(parts.shareButton);
-        String deleteLabel = noteId == null ? "Descartar" : "Borrar";
+        String deleteLabel = noteId == null ? I18n.t("Descartar") : I18n.t("Borrar");
         parts.deleteButton = action(activity, deleteLabel, false,
-                noteId == null ? "Descartar la nota nueva" : "Borrar la nota", actions::onDelete);
+                noteId == null ? I18n.t("Descartar la nota nueva") : I18n.t("Borrar la nota"), actions::onDelete);
         row.addView(parts.deleteButton);
         scroller.addView(row);
         return scroller;
@@ -293,7 +293,7 @@ final class NotesEditorView {
     private static EditText body(Activity activity, String value) {
         EditText body = new EditText(activity);
         body.setId(View.generateViewId());
-        body.setHint("Escribe aquí…");
+        body.setHint(I18n.t("Escribe aquí…"));
         body.setGravity(Gravity.TOP | Gravity.START);
         body.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f);
         body.setTextColor(ThemePalette.ink(activity));

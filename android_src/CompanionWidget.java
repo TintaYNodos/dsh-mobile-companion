@@ -33,6 +33,7 @@ public class CompanionWidget extends AppWidgetProvider {
 
     public static void updateAppWidget(Context context, AppWidgetManager appWidgetManager, int appWidgetId) {
         if (context == null || appWidgetManager == null) return;
+        I18n.init(context);
         SharedPreferences prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
 
         int slot = prefs.getInt("active_slot", 1);
@@ -44,11 +45,11 @@ public class CompanionWidget extends AppWidgetProvider {
         int connState = prefs.getInt("connection_state", 1);
         String statusText;
         if (connState == 0) {
-            statusText = "Conectado";
+            statusText = I18n.t("Conectado");
         } else if (connState == 1) {
-            statusText = "Reconectando";
+            statusText = I18n.t("Reconectando");
         } else {
-            statusText = "Desconectado";
+            statusText = I18n.t("Desconectado");
         }
 
         String titleLine = pcName + " - " + statusText;
@@ -60,11 +61,11 @@ public class CompanionWidget extends AppWidgetProvider {
         if (tempC > 0 && cpuPercent >= 0) {
             tempLine = "CPU: " + cpuPercent + "% · Temp: " + tempC + "°C";
         } else if (tempC > 0) {
-            tempLine = "Temperatura: " + tempC + "°C";
+            tempLine = I18n.t("Temperatura: ") + tempC + "°C";
         } else if (cpuPercent >= 0) {
             tempLine = "CPU: " + cpuPercent + "%";
         } else {
-            tempLine = "Temperatura: sin datos";
+            tempLine = I18n.t("Temperatura: sin datos");
         }
 
         String pkg = context.getPackageName();
@@ -83,6 +84,9 @@ public class CompanionWidget extends AppWidgetProvider {
         }
         if (subtitleId != 0) {
             views.setTextViewText(subtitleId, tempLine);
+        }
+        if (btnId != 0) {
+            views.setTextViewText(btnId, I18n.t("Nuevo chat"));
         }
 
         int flags = PendingIntent.FLAG_UPDATE_CURRENT;

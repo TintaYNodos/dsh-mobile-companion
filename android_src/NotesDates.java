@@ -29,6 +29,12 @@ final class NotesDates {
     private static final String[] LONG_MONTHS = {
             "enero", "febrero", "marzo", "abril", "mayo", "junio",
             "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"};
+    private static final String[] SHORT_MONTHS_EN = {
+            "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+            "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"};
+    private static final String[] LONG_MONTHS_EN = {
+            "January", "February", "March", "April", "May", "June",
+            "July", "August", "September", "October", "November", "December"};
 
     private NotesDates() {
     }
@@ -43,30 +49,42 @@ final class NotesDates {
         }
     }
 
-    /** «20 nov 2026», o "" si no hay fecha válida. */
+    /** «20 nov 2026» en espanol, «Nov 20, 2026» en ingles. */
     static String display(String iso) {
         LocalDate date = parse(iso);
-        return date == null ? "" : day(date) + " " + SHORT_MONTHS[date.getMonthValue() - 1]
+        if (date == null) return "";
+        if (I18n.isEnglish()) {
+            return SHORT_MONTHS_EN[date.getMonthValue() - 1] + " " + day(date) + ", " + date.getYear();
+        }
+        return day(date) + " " + SHORT_MONTHS[date.getMonthValue() - 1]
                 + " " + date.getYear();
     }
 
-    /** «20 nov», o "" si no hay fecha válida. */
+    /** «20 nov» o «Nov 20», segun el idioma. */
     static String shortDisplay(String iso) {
         LocalDate date = parse(iso);
-        return date == null ? "" : day(date) + " " + SHORT_MONTHS[date.getMonthValue() - 1];
+        if (date == null) return "";
+        if (I18n.isEnglish()) {
+            return SHORT_MONTHS_EN[date.getMonthValue() - 1] + " " + day(date);
+        }
+        return day(date) + " " + SHORT_MONTHS[date.getMonthValue() - 1];
     }
 
-    /** «20 de noviembre de 2026» para descripciones de TalkBack. */
+    /** «20 de noviembre de 2026» o «November 20, 2026» para TalkBack. */
     static String longDisplay(String iso) {
         LocalDate date = parse(iso);
-        return date == null ? "" : day(date) + " de " + LONG_MONTHS[date.getMonthValue() - 1]
+        if (date == null) return "";
+        if (I18n.isEnglish()) {
+            return LONG_MONTHS_EN[date.getMonthValue() - 1] + " " + day(date) + ", " + date.getYear();
+        }
+        return day(date) + " de " + LONG_MONTHS[date.getMonthValue() - 1]
                 + " de " + date.getYear();
     }
 
-    /** Texto de la tarjeta: «Vence 20 nov» o "". */
+    /** Texto de la tarjeta: «Vence 20 nov» / «Due Nov 20», o "". */
     static String cardLabel(String iso) {
         String shortDate = shortDisplay(iso);
-        return shortDate.isEmpty() ? "" : "Vence " + shortDate;
+        return shortDate.isEmpty() ? "" : I18n.t("Vence ") + shortDate;
     }
 
     /** true si la fecha ya pasó o es hoy o mañana (se pinta en rojo). */

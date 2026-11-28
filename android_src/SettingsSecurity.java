@@ -22,7 +22,7 @@ import static com.tintaynodos.dshcompanion.PrefKeys.*;
 class SettingsSecurity {
 
     static void addSection(MainActivity a, LinearLayout form) {
-        form.addView(UiKit.sectionHeader(a, "SEGURIDAD BIOMÉTRICA"));
+        form.addView(UiKit.sectionHeader(a, I18n.t("SEGURIDAD BIOMÉTRICA")));
         LinearLayout bioCard = new LinearLayout(a);
         bioCard.setOrientation(LinearLayout.HORIZONTAL);
         bioCard.setGravity(Gravity.CENTER_VERTICAL);
@@ -35,14 +35,14 @@ class SettingsSecurity {
         bioText.setLayoutParams(btParams);
 
         TextView bioTitle = new TextView(a);
-        bioTitle.setText("Bloquear con huella digital");
+        bioTitle.setText(I18n.t("Bloquear con huella digital"));
         bioTitle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
         bioTitle.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
         bioTitle.setTextColor(ThemePalette.ink(a));
         bioText.addView(bioTitle);
 
         TextView bioDesc = new TextView(a);
-        bioDesc.setText("Pide confirmación biométrica al abrir la app");
+        bioDesc.setText(I18n.t("Pide confirmación biométrica al abrir la app"));
         bioDesc.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f);
         bioDesc.setTextColor(ThemePalette.inkDim(a));
         bioText.addView(bioDesc);
@@ -69,14 +69,14 @@ class SettingsSecurity {
         bioCritText.setLayoutParams(bctParams);
 
         TextView bioCritTitle = new TextView(a);
-        bioCritTitle.setText("Doble biometría en acciones críticas");
+        bioCritTitle.setText(I18n.t("Doble biometría en acciones críticas"));
         bioCritTitle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
         bioCritTitle.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
         bioCritTitle.setTextColor(ThemePalette.ink(a));
         bioCritText.addView(bioCritTitle);
 
         TextView bioCritDesc = new TextView(a);
-        bioCritDesc.setText("Pide huella para autorizar herramientas de riesgo en la PC");
+        bioCritDesc.setText(I18n.t("Pide huella para autorizar herramientas de riesgo en la PC"));
         bioCritDesc.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f);
         bioCritDesc.setTextColor(ThemePalette.inkDim(a));
         bioCritText.addView(bioCritDesc);
@@ -86,7 +86,7 @@ class SettingsSecurity {
         swBioCrit.setChecked(a.prefs.getBoolean("biometric_critical_actions_enabled", true));
         swBioCrit.setOnCheckedChangeListener((bv, checked) -> {
             a.prefs.edit().putBoolean("biometric_critical_actions_enabled", checked).apply();
-            Toast.makeText(a, checked ? "Doble biometría activada" : "Doble biometría desactivada", Toast.LENGTH_SHORT).show();
+            Toast.makeText(a, checked ? I18n.t("Doble biometría activada") : I18n.t("Doble biometría desactivada"), Toast.LENGTH_SHORT).show();
         });
         bioCritCard.addView(swBioCrit);
         LinearLayout.LayoutParams bccParams = new LinearLayout.LayoutParams(
@@ -108,14 +108,14 @@ class SettingsSecurity {
         secureText.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
         TextView secureTitle = new TextView(a);
-        secureTitle.setText("Bloquear capturas de pantalla");
+        secureTitle.setText(I18n.t("Bloquear capturas de pantalla"));
         secureTitle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
         secureTitle.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
         secureTitle.setTextColor(ThemePalette.ink(a));
         secureText.addView(secureTitle);
 
         TextView secureDesc = new TextView(a);
-        secureDesc.setText("Impide capturas y oculta la vista previa en Recientes. Activado por defecto con el bloqueo biométrico.");
+        secureDesc.setText(I18n.t("Impide capturas y oculta la vista previa en Recientes. Activado por defecto con el bloqueo biométrico."));
         secureDesc.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f);
         secureDesc.setTextColor(ThemePalette.inkDim(a));
         secureText.addView(secureDesc);
@@ -125,7 +125,7 @@ class SettingsSecurity {
         final android.widget.CompoundButton.OnCheckedChangeListener secureListener = (bv, checked) -> {
             a.prefs.edit().putBoolean(KEY_SECURE_SCREEN, checked).apply();
             ScreenSecurity.apply(a);
-            Toast.makeText(a, checked ? "Capturas bloqueadas" : "Capturas permitidas", Toast.LENGTH_SHORT).show();
+            Toast.makeText(a, checked ? I18n.t("Capturas bloqueadas") : I18n.t("Capturas permitidas"), Toast.LENGTH_SHORT).show();
         };
         swSecure.setChecked(ScreenSecurity.isEnabled(a));
         swSecure.setOnCheckedChangeListener(secureListener);
@@ -139,7 +139,7 @@ class SettingsSecurity {
         swBio.setOnCheckedChangeListener((bv, checked) -> {
             a.prefs.edit().putBoolean(KEY_BIOMETRIC_LOCK, checked).apply();
             if (checked) {
-                Toast.makeText(a, "Bloqueo por huella activado", Toast.LENGTH_SHORT).show();
+                Toast.makeText(a, I18n.t("Bloqueo por huella activado"), Toast.LENGTH_SHORT).show();
             }
             if (!a.prefs.contains(KEY_SECURE_SCREEN)) {
                 // El valor efectivo de FLAG_SECURE sigue al biométrico: se

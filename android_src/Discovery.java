@@ -65,7 +65,7 @@ class Discovery {
 
     static void discover(MainActivity a, boolean silent) {
         ConnectionController.markRetrying(a);
-        if (!silent) BannerUi.showBanner(a, "Buscando computadoras en la red privada...");
+        if (!silent) BannerUi.showBanner(a, I18n.t("Buscando computadoras en la red privada..."));
 
         // Cada sondeo lleva su PROPIO testigo de cancelacion. Antes se ponia el
         // testigo compartido a true y se devolvia a false en la linea siguiente:
@@ -93,11 +93,11 @@ class Discovery {
         if (a.isFinishing() || a.isDestroyed() || a.webView == null || found == null) return;
 
         if (found.isEmpty()) {
-            BannerUi.showBanner(a, "No se encontró ninguna computadora activa.");
+            BannerUi.showBanner(a, I18n.t("No se encontró ninguna computadora activa."));
             // El banner vive en la ventana de la Activity y la hoja del Hub es
             // otra ventana encima: sin este aviso el usuario solo ve reaparecer
             // las opciones y concluye que «Explorar red» no hace nada.
-            Toast.makeText(a, "No se encontró ninguna computadora activa. Revisa la PC y la VPN.",
+            Toast.makeText(a, I18n.t("No se encontró ninguna computadora activa. Revisa la PC y la VPN."),
                     Toast.LENGTH_LONG).show();
             HubSheet.openHub(a);
             return;
@@ -117,7 +117,7 @@ class Discovery {
 
         BannerUi.hideBanner(a);
         ConnectionController.connectTo(a, found.get(0));
-        Toast.makeText(a, "Conectado a " + found.get(0), Toast.LENGTH_SHORT).show();
+        Toast.makeText(a, I18n.t("Conectado a ") + found.get(0), Toast.LENGTH_SHORT).show();
     }
 
     static Set<String> candidates(MainActivity a) {

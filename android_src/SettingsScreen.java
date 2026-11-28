@@ -33,7 +33,7 @@ class SettingsScreen {
         form.setPadding(ThemePalette.dp(a, 20), ThemePalette.dp(a, 18), ThemePalette.dp(a, 20), ThemePalette.dp(a, 16));
         form.setBackgroundColor(ThemePalette.surface(a));
 
-        form.addView(UiKit.sectionHeader(a, "TEMA VISUAL"));
+        form.addView(UiKit.sectionHeader(a, I18n.t("TEMA VISUAL")));
 
         LinearLayout themeRow = new LinearLayout(a);
         themeRow.setOrientation(LinearLayout.HORIZONTAL);
@@ -44,9 +44,9 @@ class SettingsScreen {
 
         int curTheme = a.prefs.getInt("theme_mode", 0);
 
-        Button btnSys = UiKit.actionCompact(a, "Sistema", curTheme == 0, () -> {});
-        Button btnDark = UiKit.actionCompact(a, "Oscuro", curTheme == 1, () -> {});
-        Button btnLight = UiKit.actionCompact(a, "Claro", curTheme == 2, () -> {});
+        Button btnSys = UiKit.actionCompact(a, I18n.t("Sistema"), curTheme == 0, () -> {});
+        Button btnDark = UiKit.actionCompact(a, I18n.t("Oscuro"), curTheme == 1, () -> {});
+        Button btnLight = UiKit.actionCompact(a, I18n.t("Claro"), curTheme == 2, () -> {});
 
         LinearLayout.LayoutParams p1 = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
         p1.setMarginEnd(ThemePalette.dp(a, 4));
@@ -66,10 +66,12 @@ class SettingsScreen {
         themeRow.addView(btnLight);
         form.addView(themeRow);
 
+        SettingsLanguage.addSection(a, form);
+
         SettingsNotifications.addSection(a, form);
         SettingsSecurity.addSection(a, form);
 
-        form.addView(UiKit.sectionHeader(a, "COMPOSITOR Y TECLADO"));
+        form.addView(UiKit.sectionHeader(a, I18n.t("COMPOSITOR Y TECLADO")));
         LinearLayout enterCard = new LinearLayout(a);
         enterCard.setOrientation(LinearLayout.HORIZONTAL);
         enterCard.setGravity(Gravity.CENTER_VERTICAL);
@@ -82,14 +84,14 @@ class SettingsScreen {
         enterText.setLayoutParams(etParams);
 
         TextView enterTitle = new TextView(a);
-        enterTitle.setText("Enter para enviar (↵)");
+        enterTitle.setText(I18n.t("Enter para enviar (↵)"));
         enterTitle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
         enterTitle.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
         enterTitle.setTextColor(ThemePalette.ink(a));
         enterText.addView(enterTitle);
 
         TextView enterDesc = new TextView(a);
-        enterDesc.setText("Al presionar Enter se envía el mensaje. Si está desactivado, inserta un salto de línea.");
+        enterDesc.setText(I18n.t("Al presionar Enter se envía el mensaje. Si está desactivado, inserta un salto de línea."));
         enterDesc.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f);
         enterDesc.setTextColor(ThemePalette.inkDim(a));
         enterText.addView(enterDesc);
@@ -100,7 +102,7 @@ class SettingsScreen {
         swEnter.setOnCheckedChangeListener((bv, checked) -> {
             a.prefs.edit().putBoolean(KEY_ENTER_SEND, checked).putBoolean(KEY_ENTER_NEWLINE, !checked).apply();
             WebBridge.applyEnterBehaviorToWeb(a);
-            Toast.makeText(a, checked ? "Enter envía el mensaje" : "Enter inserta salto de línea (↵)", Toast.LENGTH_SHORT).show();
+            Toast.makeText(a, checked ? I18n.t("Enter envía el mensaje") : I18n.t("Enter inserta salto de línea (↵)"), Toast.LENGTH_SHORT).show();
         });
         enterCard.addView(swEnter);
         LinearLayout.LayoutParams ecParams = new LinearLayout.LayoutParams(
@@ -110,8 +112,8 @@ class SettingsScreen {
         form.addView(enterCard);
 
         form.addView(UiKit.settingSwitchCard(a,
-                "Mostrar comandos rápidos",
-                "Muestra los comandos del perfil activo sobre el compositor mientras escribes.",
+                I18n.t("Mostrar comandos rápidos"),
+                I18n.t("Muestra los comandos del perfil activo sobre el compositor mientras escribes."),
                 WebBridge.isQuickActionsEnabled(a),
                 (view, checked) -> {
                     a.prefs.edit().putBoolean(KEY_SHOW_QUICK_ACTIONS, checked).apply();
@@ -119,8 +121,8 @@ class SettingsScreen {
                 }));
 
         form.addView(UiKit.settingSwitchCard(a,
-                "Mostrar teclas de código",
-                "Muestra las teclas del perfil activo sobre el compositor mientras escribes.",
+                I18n.t("Mostrar teclas de código"),
+                I18n.t("Muestra las teclas del perfil activo sobre el compositor mientras escribes."),
                 WebBridge.isCodeKeysEnabled(a),
                 (view, checked) -> {
                     a.prefs.edit().putBoolean(KEY_SHOW_CODE_KEYS, checked).apply();
@@ -128,17 +130,27 @@ class SettingsScreen {
                 }));
 
         form.addView(UiKit.settingSwitchCard(a,
-                "Píldora de conexión en horizontal",
-                "Muestra la píldora flotante de estado también en apaisado. Se puede arrastrar a cualquier borde de la pantalla.",
-                a.prefs.getBoolean(KEY_PILL_LANDSCAPE, false),
+                I18n.t("Píldora de conexión en horizontal"),
+                I18n.t("Muestra la píldora flotante de estado también en apaisado. Se puede arrastrar a cualquier borde de la pantalla."),
+                a.prefs.getBoolean(KEY_PILL_LANDSCAPE, true),
                 (view, checked) -> {
                     a.prefs.edit().putBoolean(KEY_PILL_LANDSCAPE, checked).apply();
                     PillUi.refreshVisibility(a);
                 }));
 
         form.addView(UiKit.settingSwitchCard(a,
-                "Ocultar comandos y símbolos en vertical",
-                "En vertical el dock arranca plegado: solo queda la lengueta «Más» hasta que la abras.",
+                I18n.t("Píldora fija"),
+                I18n.t("La píldora se queda anclada abajo a la derecha y no se puede arrastrar. Siempre visible, sin desvanecerse."),
+                a.prefs.getBoolean(KEY_PILL_FIXED, false),
+                (view, checked) -> {
+                    a.prefs.edit().putBoolean(KEY_PILL_FIXED, checked).apply();
+                    PillUi.refreshVisibility(a);
+                    if (a.pill != null) a.pill.post(() -> PillUi.reclampPill(a));
+                }));
+
+        form.addView(UiKit.settingSwitchCard(a,
+                I18n.t("Ocultar comandos y símbolos en vertical"),
+                I18n.t("En vertical el dock arranca plegado: solo queda la lengueta «Más» hasta que la abras."),
                 a.prefs.getBoolean(KEY_DOCK_HIDDEN_PORTRAIT, false),
                 (view, checked) -> {
                     a.prefs.edit().putBoolean(KEY_DOCK_HIDDEN_PORTRAIT, checked).apply();
@@ -146,8 +158,8 @@ class SettingsScreen {
                 }));
 
         form.addView(UiKit.settingSwitchCard(a,
-                "Mostrar el botón «Ocultar» del dock",
-                "Muestra el botón para plegar comandos y símbolos. Si lo apagas, el dock se queda abierto.",
+                I18n.t("Mostrar el botón «Ocultar» del dock"),
+                I18n.t("Muestra el botón para plegar comandos y símbolos. Si lo apagas, el dock se queda abierto."),
                 a.prefs.getBoolean(KEY_DOCK_HIDE_BUTTON, true),
                 (view, checked) -> {
                     a.prefs.edit().putBoolean(KEY_DOCK_HIDE_BUTTON, checked).apply();
@@ -161,24 +173,24 @@ class SettingsScreen {
         // P56: al apagarla se borra también la copia nativa cifrada, y el botón
         // de debajo abre el lector nativo que funciona con la PC apagada.
         form.addView(UiKit.settingSwitchCard(a,
-                "Copia del chat para uso sin conexión",
-                "Guarda una copia cifrada del último chat en el teléfono para poder leerlo aunque se pierda la conexión.",
+                I18n.t("Copia del chat para uso sin conexión"),
+                I18n.t("Guarda una copia cifrada del último chat en el teléfono para poder leerlo aunque se pierda la conexión."),
                 WebBridge.isOfflineCopyEnabled(a),
                 (view, checked) -> {
                     a.prefs.edit().putBoolean(KEY_OFFLINE_COPY, checked).apply();
                     if (!checked) OfflineChatStore.clear(a);
                     WebBridge.applyOfflineCopyToWeb(a);
                     Toast.makeText(a,
-                            checked ? "Copia sin conexión activada" : "Copia sin conexión desactivada",
+                            checked ? I18n.t("Copia sin conexión activada") : I18n.t("Copia sin conexión desactivada"),
                             Toast.LENGTH_SHORT).show();
                 }));
 
         // «Guardar ahora» fuerza la captura del chat abierto (no espera al
         // pagehide) y explica el motivo si no hay copia; «Leer el último chat»
         // abre el lector nativo cifrado.
-        Button btnSaveOfflineChat = UiKit.actionCompact(a, "Guardar ahora", true,
+        Button btnSaveOfflineChat = UiKit.actionCompact(a, I18n.t("Guardar ahora"), true,
                 () -> WebBridge.captureOfflineChatNow(a));
-        Button btnReadOfflineChat = UiKit.actionCompact(a, "Leer el último chat", false, () -> {
+        Button btnReadOfflineChat = UiKit.actionCompact(a, I18n.t("Leer el último chat"), false, () -> {
             if (a.settingsDialog != null) a.settingsDialog.dismiss();
             a.startActivity(new Intent(a, OfflineChatActivity.class));
         });
@@ -200,7 +212,7 @@ class SettingsScreen {
         offlineRow.setLayoutParams(offlineRowParams);
         form.addView(offlineRow);
 
-        form.addView(UiKit.sectionHeader(a, "MODO PÁNICO / EMERGENCIA"));
+        form.addView(UiKit.sectionHeader(a, I18n.t("MODO PÁNICO / EMERGENCIA")));
         final AlertDialog[] settingsDialogRef = new AlertDialog[1];
         form.addView(KillSwitchUi.buildCard(a, settingsDialogRef));
 
@@ -216,7 +228,7 @@ class SettingsScreen {
         header.setBackgroundColor(ThemePalette.surface(a));
 
         TextView headerTitle = new TextView(a);
-        headerTitle.setText("Ajustes");
+        headerTitle.setText(I18n.t("Ajustes"));
         headerTitle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f);
         headerTitle.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
         headerTitle.setTextColor(ThemePalette.ink(a));
@@ -238,7 +250,7 @@ class SettingsScreen {
 
         AlertDialog dialog = new AlertDialog.Builder(a)
                 .setView(dialogCustomLayout)
-                .setPositiveButton("Listo", null)
+                .setPositiveButton(I18n.t("Listo"), null)
                 .create();
         a.settingsDialog = dialog;
         settingsDialogRef[0] = dialog;
@@ -269,13 +281,13 @@ class SettingsScreen {
      * deshabilitado con la nota de que siempre esta.
      */
     private static void addQuickCommandsSection(MainActivity a, LinearLayout form) {
-        form.addView(UiKit.sectionHeader(a, "COMANDOS RÁPIDOS"));
+        form.addView(UiKit.sectionHeader(a, I18n.t("COMANDOS RÁPIDOS")));
         final String raw = a.prefs.getString(KEY_QUICK_COMMANDS, null);
         final String perfil = PrefKeys.quickProfileOf(raw);
         String[] activos = PrefKeys.quickActiveOf(raw);
 
         TextView hint = new TextView(a);
-        hint.setText("Se muestran 4 comandos en el dock y el resto detrás de «+». «Notas» está siempre visible; Auto usa el perfil con el que más trabajas.");
+        hint.setText(I18n.t("Se muestran 4 comandos en el dock y el resto detrás de «+». «Notas» está siempre visible; Auto usa el perfil con el que más trabajas."));
         hint.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f);
         hint.setTextColor(ThemePalette.inkDim(a));
         hint.setPadding(ThemePalette.dp(a, 4), 0, ThemePalette.dp(a, 4), ThemePalette.dp(a, 8));
@@ -284,7 +296,7 @@ class SettingsScreen {
         LinearLayout profileRow = new LinearLayout(a);
         profileRow.setOrientation(LinearLayout.HORIZONTAL);
         final String[] values = {PROFILE_AUTO, PROFILE_ESCRITURA, PROFILE_CODIGO};
-        final String[] names = {"Auto", "Escritura", "Código"};
+        final String[] names = {I18n.t("Auto"), I18n.t("Escritura"), I18n.t("Código")};
         for (int index = 0; index < values.length; index++) {
             final String value = values[index];
             final String name = names[index];
@@ -293,7 +305,7 @@ class SettingsScreen {
                 WebBridge.applyDockPreferencesToWeb(a);
                 if (a.settingsDialog != null) a.settingsDialog.dismiss();
                 SettingsScreen.openSettingsDialog(a);
-                Toast.makeText(a, "Perfil de comandos: " + name, Toast.LENGTH_SHORT).show();
+                Toast.makeText(a, I18n.t("Perfil de comandos: ") + name, Toast.LENGTH_SHORT).show();
             });
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                     0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
@@ -309,7 +321,7 @@ class SettingsScreen {
 
         for (int group = 0; group < QUICK_GROUPS.length; group++) {
             TextView label = new TextView(a);
-            label.setText(QUICK_GROUP_LABELS[group]);
+            label.setText(I18n.t(QUICK_GROUP_LABELS[group]));
             label.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f);
             label.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
             label.setTextColor(ThemePalette.ink(a));
@@ -319,7 +331,7 @@ class SettingsScreen {
                 if (!QUICK_GROUPS[group].equals(command[3])) continue;
                 final String id = command[0];
                 boolean siempre = PrefKeys.quickAlwaysOn(id);
-                LinearLayout card = UiKit.settingSwitchCard(a, command[1], command[2],
+                LinearLayout card = UiKit.settingSwitchCard(a, I18n.t(command[1]), I18n.t(command[2]),
                         siempre || containsId(activos, id),
                         (view, checked) -> {
                             String next = PrefKeys.quickToggle(

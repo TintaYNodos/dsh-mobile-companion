@@ -55,16 +55,13 @@ class QrDialogs {
         body.setPadding(ThemePalette.dp(a, 18), ThemePalette.dp(a, 4), ThemePalette.dp(a, 18), 0);
 
         TextView message = new TextView(a);
-        message.setText("Este teléfono no tiene una app que lea códigos QR, así que la cámara "
-                + "no puede leerlo. No hace falta para conectar: el QR solo lleva la dirección "
-                + "de la computadora, y puedes llegar a ella igual de rápido.");
+        message.setText(I18n.t("Este teléfono no tiene una app que lea códigos QR, así que la cámara no puede leerlo. No hace falta para conectar: el QR solo lleva la dirección de la computadora, y puedes llegar a ella igual de rápido."));
         message.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
         message.setTextColor(ThemePalette.ink(a));
         body.addView(message);
 
         TextView hint = new TextView(a);
-        hint.setText("1) «Explorar red» busca tu PC en la red privada.\n"
-                + "2) O escribe/pega la dirección a mano.");
+        hint.setText(I18n.t("1) «Explorar red» busca tu PC en la red privada.\n2) O escribe/pega la dirección a mano."));
         hint.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f);
         hint.setTextColor(ThemePalette.inkDim(a));
         hint.setPadding(0, ThemePalette.dp(a, 10), 0, 0);
@@ -72,7 +69,7 @@ class QrDialogs {
 
         if (!finalSuggested.isEmpty()) {
             TextView label = new TextView(a);
-            label.setText("Última dirección usada (seleccionable):");
+            label.setText(I18n.t("Última dirección usada (seleccionable):"));
             label.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f);
             label.setTextColor(ThemePalette.inkDim(a));
             label.setPadding(0, ThemePalette.dp(a, 10), 0, ThemePalette.dp(a, 2));
@@ -89,26 +86,25 @@ class QrDialogs {
         }
 
         TextView optional = new TextView(a);
-        optional.setText("Opcional: si instalas un lector de QR, la app lo usará automáticamente "
-                + "la próxima vez.");
+        optional.setText(I18n.t("Opcional: si instalas un lector de QR, la app lo usará automáticamente la próxima vez."));
         optional.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f);
         optional.setTextColor(ThemePalette.inkDim(a));
         optional.setPadding(0, ThemePalette.dp(a, 12), 0, 0);
         body.addView(optional);
 
         AlertDialog.Builder builder = new AlertDialog.Builder(a)
-                .setTitle("Conectar con la computadora")
+                .setTitle(I18n.t("Conectar con la computadora"))
                 .setView(body)
-                .setNegativeButton("Escribir a mano", (d, w) -> {
+                .setNegativeButton(I18n.t("Escribir a mano"), (d, w) -> {
                     if (targetField != null) {
                         targetField.requestFocus();
                         targetField.setSelection(targetField.getText().length());
                     }
                 })
-                .setPositiveButton("Explorar red", (d, w) -> Discovery.discover(a, false));
+                .setPositiveButton(I18n.t("Explorar red"), (d, w) -> Discovery.discover(a, false));
 
         if (!finalSuggested.isEmpty()) {
-            builder.setNeutralButton("Usar esta dirección", (d, w) -> {
+            builder.setNeutralButton(I18n.t("Usar esta dirección"), (d, w) -> {
                 if (targetField != null) targetField.setText(finalSuggested);
             });
         }

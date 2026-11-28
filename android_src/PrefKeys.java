@@ -56,6 +56,8 @@ class PrefKeys {
     static final String KEY_PILL_Y = "pill_fraction_y";
     static final String KEY_PILL_X = "pill_fraction_x";
     static final String KEY_PILL_LANDSCAPE = "pill_show_landscape";
+    static final String KEY_PILL_FIXED = "pill_fixed_position";
+    static final String KEY_LANG = "app_language";
     static final String KEY_DOCK_HIDDEN_PORTRAIT = "dock_hidden_portrait";
     static final String KEY_DOCK_HIDE_BUTTON = "dock_hide_button";
     static final String KEY_PILL_EXPANDED_ONCE = "pill_expanded_once";

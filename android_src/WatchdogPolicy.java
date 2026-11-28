@@ -243,15 +243,20 @@ final class WatchdogPolicy {
         return Action.RECONNECT;
     }
 
-    /** "hace 35 s", "hace 3 min", "hace 2 h", "hace 4 d" o "nunca". */
+    /** "hace 35 s" / "35 s ago", "hace 3 min", "hace 2 h", "hace 4 d" o "nunca". */
     static String describeAge(long now, long then) {
-        if (then <= 0L) return "nunca";
+        if (then <= 0L) return I18n.t("nunca");
         long seconds = Math.max(0L, (now - then) / 1000L);
-        if (seconds < 60L) return "hace " + seconds + " s";
+        if (seconds < 60L) return age(seconds, "s");
         long minutes = seconds / 60L;
-        if (minutes < 60L) return "hace " + minutes + " min";
+        if (minutes < 60L) return age(minutes, "min");
         long hours = minutes / 60L;
-        if (hours < 24L) return "hace " + hours + " h";
-        return "hace " + (hours / 24L) + " d";
+        if (hours < 24L) return age(hours, "h");
+        return age(hours / 24L, "d");
+    }
+
+    /** Edad con la unidad; en ingles el "ago" va detras del numero. */
+    private static String age(long value, String unit) {
+        return I18n.isEnglish() ? value + " " + unit + " ago" : "hace " + value + " " + unit;
     }
 }

@@ -45,7 +45,7 @@ final class OfflineChatStore {
     /** Por debajo de esto no merece la pena guardar copia (igual que el web). */
     static final int MIN_TEXT = 30;
     /** Título cuando el documento no tiene uno útil. */
-    static final String DEFAULT_TITLE = "Conversacion reciente";
+    static final String DEFAULT_TITLE = I18n.t("Conversacion reciente");
     static final String FILE_NAME = "offline_chat.enc";
     static final String TEMP_FILE_NAME = "offline_chat.enc.tmp";
     private static final String TAG = "DshOfflineChat";

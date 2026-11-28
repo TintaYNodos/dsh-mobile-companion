@@ -46,8 +46,8 @@ public final class NotificationsPc {
         }
 
         return builder.setSmallIcon(R.mipmap.ic_launcher)
-                .setContentTitle("Avisos de la PC activos")
-                .setContentText("Recibirás aquí cuando Harness termine una respuesta")
+                .setContentTitle(I18n.t("Avisos de la PC activos"))
+                .setContentText(I18n.t("Recibirás aquí cuando Harness termine una respuesta"))
                 .setContentIntent(openPending)
                 .setOngoing(true)
                 .setShowWhen(false)
@@ -69,8 +69,8 @@ public final class NotificationsPc {
 
         String where = space == null ? "" : space.replace("--", "").replace("-", " ").trim();
         String text = where.isEmpty()
-                ? "Harness terminó de responder. Toca para abrir la conversación."
-                : "Harness terminó de responder en " + where + ". Toca para abrir la conversación.";
+                ? I18n.t("Harness terminó de responder. Toca para abrir la conversación.")
+                : I18n.t("Harness terminó de responder en ") + where + I18n.t(". Toca para abrir la conversación.");
 
         Intent openIntent = new Intent(context, MainActivity.class);
         openIntent.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
@@ -88,7 +88,7 @@ public final class NotificationsPc {
         }
 
         builder.setSmallIcon(R.mipmap.ic_launcher)
-                .setContentTitle("Respuesta terminada en la PC")
+                .setContentTitle(I18n.t("Respuesta terminada en la PC"))
                 .setContentText(text)
                 .setStyle(new Notification.BigTextStyle().bigText(text))
                 .setContentIntent(openPending)

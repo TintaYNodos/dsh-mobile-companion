@@ -121,14 +121,14 @@ class WebViewSetup {
                 DownloadManager dm = (DownloadManager) a.getSystemService(Context.DOWNLOAD_SERVICE);
                 if (dm != null) {
                     dm.enqueue(request);
-                    Toast.makeText(a, "Descargando: " + filename, Toast.LENGTH_SHORT).show();
+                    Toast.makeText(a, I18n.t("Descargando: ") + filename, Toast.LENGTH_SHORT).show();
                 }
             } catch (Exception e) {
                 try {
                     Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
                     a.startActivity(i);
                 } catch (Exception ignored) {
-                    Toast.makeText(a, "Error al descargar: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                    Toast.makeText(a, I18n.t("Error al descargar: ") + e.getMessage(), Toast.LENGTH_SHORT).show();
                 }
             }
         });

@@ -34,14 +34,14 @@ final class CacheMaintenance {
     static void confirm(MainActivity a) {
         if (a == null) return;
         AlertDialog dialog = new AlertDialog.Builder(a)
-                .setTitle("Limpiar caché")
-                .setMessage("Se borran: caché de páginas, historial de navegación, "
-                        + "almacenamiento web y las demás cookies.\n\n"
-                        + "NO se borra el emparejamiento del teléfono (cookie "
-                        + DEVICE_COOKIE + "): seguirás dentro sin volver a aprobarlo "
-                        + "en la computadora.")
-                .setPositiveButton("Limpiar", (d, w) -> CacheMaintenance.clearAndReload(a))
-                .setNegativeButton("Cancelar", null)
+                .setTitle(I18n.t("Limpiar caché"))
+                .setMessage(I18n.t("Se borran: caché de páginas, historial de navegación, ")
+                        + I18n.t("almacenamiento web y las demás cookies.\n\n")
+                        + I18n.t("NO se borra el emparejamiento del teléfono (cookie ")
+                        + DEVICE_COOKIE + I18n.t("): seguirás dentro sin volver a aprobarlo ")
+                        + I18n.t("en la computadora."))
+                .setPositiveButton(I18n.t("Limpiar"), (d, w) -> CacheMaintenance.clearAndReload(a))
+                .setNegativeButton(I18n.t("Cancelar"), null)
                 .create();
         UiKit.styleDialog(a, dialog);
         dialog.show();
@@ -65,7 +65,7 @@ final class CacheMaintenance {
                     a.webView.clearHistory();
                     a.webView.reload();
                 }
-                Toast.makeText(a, "Caché limpiada; el emparejamiento se conserva",
+                Toast.makeText(a, I18n.t("Caché limpiada; el emparejamiento se conserva"),
                         Toast.LENGTH_SHORT).show();
             }));
         } catch (Throwable ignored) {

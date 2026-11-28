@@ -83,7 +83,7 @@ class CompanionChromeClient extends WebChromeClient {
             fallback.addCategory(Intent.CATEGORY_OPENABLE);
             fallback.setType("*/*");
             try {
-                a.startActivityForResult(Intent.createChooser(fallback, "Seleccionar archivo"), REQUEST_FILE);
+                a.startActivityForResult(Intent.createChooser(fallback, I18n.t("Seleccionar archivo")), REQUEST_FILE);
             } catch (Throwable unavailable) {
                 view.evaluateJavascript(
                         "window.__DSH_SET_FILE_PICKER__ && window.__DSH_SET_FILE_PICKER__(false);", null);

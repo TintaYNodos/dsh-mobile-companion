@@ -46,12 +46,12 @@ final class NotesStoreCatalogTest {
                 NotesCatalog.PROFILE_PROGRAMMER, NotesCatalog.PROFILE_TEACHER,
                 NotesCatalog.PROFILE_JOURNALIST, NotesCatalog.PROFILE_LEGAL,
                 NotesCatalog.PROFILE_DESIGNER};
-        String[] labels = {"General", "Escritor", "Programador", "Docente", "Periodista",
-                "Jurídico", "Diseño"};
-        String[] projects = {"Proyecto", "Obra", "Proyecto", "Materia", "Caso o tema",
-                "Expediente", "Cliente"};
-        String[] subjects = {"Detalle", "Personaje", "Módulo o archivo", "Grupo o alumno",
-                "Fuente", "Cliente", "Proyecto"};
+        String[] labels = {"General", "Writer", "Programmer", "Teacher", "Journalist",
+                "Legal", "Design"};
+        String[] projects = {"Project", "Work", "Project", "Subject", "Case or topic",
+                "File", "Client"};
+        String[] subjects = {"Detail", "Character", "Module or file", "Group or student",
+                "Source", "Client", "Project"};
         int[] statusCounts = {0, 4, 3, 5, 6, 5, 5};
         for (int i = 0; i < ids.length; i++) {
             expect(ids[i], NotesCatalog.PROFILES[i], "perfil en el orden del catálogo");
@@ -64,16 +64,16 @@ final class NotesStoreCatalogTest {
         }
         expect(37, NotesCatalog.allTypes().length, "allTypes sin repetir");
         expect(17, NotesCatalog.allStatuses().length, "allStatuses sin repetir");
-        expect("Lección", NotesCatalog.typeLabel(NotesCatalog.TYPE_LESSON), "etiqueta Lección");
-        expect("Entrevista", NotesCatalog.typeLabel(NotesCatalog.TYPE_INTERVIEW), "etiqueta Entrevista");
-        expect("Prueba", NotesCatalog.typeLabel(NotesCatalog.TYPE_EVIDENCE), "etiqueta Prueba");
-        expect("Maqueta", NotesCatalog.typeLabel(NotesCatalog.TYPE_MOCKUP), "etiqueta Maqueta");
+        expect("Lesson", NotesCatalog.typeLabel(NotesCatalog.TYPE_LESSON), "etiqueta Lección");
+        expect("Interview", NotesCatalog.typeLabel(NotesCatalog.TYPE_INTERVIEW), "etiqueta Entrevista");
+        expect("Evidence", NotesCatalog.typeLabel(NotesCatalog.TYPE_EVIDENCE), "etiqueta Prueba");
+        expect("Mockup", NotesCatalog.typeLabel(NotesCatalog.TYPE_MOCKUP), "etiqueta Maqueta");
         expect("Wireframe", NotesCatalog.typeLabel(NotesCatalog.TYPE_WIREFRAME), "etiqueta Wireframe");
-        expect("Listo", NotesCatalog.statusLabel(NotesCatalog.STATUS_READY), "etiqueta Listo");
-        expect("Publicado", NotesCatalog.statusLabel(NotesCatalog.STATUS_PUBLISHED), "etiqueta Publicado");
-        expect("Presentado", NotesCatalog.statusLabel(NotesCatalog.STATUS_FILED), "etiqueta Presentado");
-        expect("Entregado", NotesCatalog.statusLabel(NotesCatalog.STATUS_DELIVERED), "etiqueta Entregado");
-        expect("Nota", NotesCatalog.typeLabel("inventado"), "tipo desconocido cae en Nota");
+        expect("Done", NotesCatalog.statusLabel(NotesCatalog.STATUS_READY), "etiqueta Listo");
+        expect("Published", NotesCatalog.statusLabel(NotesCatalog.STATUS_PUBLISHED), "etiqueta Publicado");
+        expect("Filed", NotesCatalog.statusLabel(NotesCatalog.STATUS_FILED), "etiqueta Presentado");
+        expect("Delivered", NotesCatalog.statusLabel(NotesCatalog.STATUS_DELIVERED), "etiqueta Entregado");
+        expect("Note", NotesCatalog.typeLabel("inventado"), "tipo desconocido cae en Nota");
         expect("", NotesCatalog.statusLabel("inventado"), "estado desconocido sin etiqueta");
 
         String[] legacyProfiles = {"escritor", NotesCatalog.PROFILE_WRITER,
@@ -205,15 +205,15 @@ final class NotesStoreCatalogTest {
                 "el programador no acepta desmentido");
         expect("", NotesCatalog.statusOr(NotesCatalog.PROFILE_PROGRAMMER, "en_curso"),
                 "el programador no acepta en curso");
-        expect("Fuente", NotesCatalog.typeLabel(NotesCatalog.TYPE_SOURCE), "etiqueta Fuente");
-        expect("Verificación", NotesCatalog.typeLabel("verificacion"), "etiqueta Verificación");
-        expect("Dato", NotesCatalog.typeLabel(NotesCatalog.TYPE_DATA), "etiqueta Dato");
-        expect("Documento", NotesCatalog.typeLabel(NotesCatalog.TYPE_DOCUMENT), "etiqueta Documento");
-        expect("Desmentido", NotesCatalog.statusLabel(NotesCatalog.STATUS_DEBUNKED),
+        expect("Source", NotesCatalog.typeLabel(NotesCatalog.TYPE_SOURCE), "etiqueta Fuente");
+        expect("Verification", NotesCatalog.typeLabel("verificacion"), "etiqueta Verificación");
+        expect("Data", NotesCatalog.typeLabel(NotesCatalog.TYPE_DATA), "etiqueta Dato");
+        expect("Document", NotesCatalog.typeLabel(NotesCatalog.TYPE_DOCUMENT), "etiqueta Documento");
+        expect("Debunked", NotesCatalog.statusLabel(NotesCatalog.STATUS_DEBUNKED),
                 "etiqueta Desmentido");
-        expect("Jurídico", NotesCatalog.profileLabel(NotesCatalog.PROFILE_LEGAL), "etiqueta Jurídico");
-        expect("Diseño", NotesCatalog.profileLabel(NotesCatalog.PROFILE_DESIGNER), "etiqueta Diseño");
-        expect("Diseño", NotesCatalog.profileLabel("diseñador"), "perfil antiguo con tilde");
+        expect("Legal", NotesCatalog.profileLabel(NotesCatalog.PROFILE_LEGAL), "etiqueta Jurídico");
+        expect("Design", NotesCatalog.profileLabel(NotesCatalog.PROFILE_DESIGNER), "etiqueta Diseño");
+        expect("Design", NotesCatalog.profileLabel("diseñador"), "perfil antiguo con tilde");
     }
 
     // ------------------------------------------------------------------
@@ -258,7 +258,7 @@ final class NotesStoreCatalogTest {
         expect(true, migrated.contains("\"profile\":\"writer\""), "el archivo migrado usa writer");
         expect(true, migrated.contains("\"type\":\"character\""), "el archivo migrado usa character");
         expect(true, migrated.contains("\"dueDate\":\"\""), "el archivo migrado guarda dueDate vacío");
-        expect("Borrador", NotesCatalog.statusLabel(writer.status), "etiqueta del estado migrado");
+        expect("Draft", NotesCatalog.statusLabel(writer.status), "etiqueta del estado migrado");
     }
 
     private static void journalistMigration(File dir) throws Exception {
@@ -290,9 +290,9 @@ final class NotesStoreCatalogTest {
         expect(NotesCatalog.STATUS_DEBUNKED, store.get("j2").status, "migración: estado desmentido");
         expect(NotesCatalog.TYPE_DOCUMENT, store.get("j3").type, "migración: tipo documento");
         expect(NotesCatalog.STATUS_PUBLISHED, store.get("j3").status, "migración: estado publicado");
-        expect("Desmentido", NotesCatalog.statusLabel(store.get("j2").status),
+        expect("Debunked", NotesCatalog.statusLabel(store.get("j2").status),
                 "etiqueta del estado migrado");
-        expect("Fuente", NotesCatalog.typeLabel(source.type), "etiqueta del tipo migrado");
+        expect("Source", NotesCatalog.typeLabel(source.type), "etiqueta del tipo migrado");
         expect(true, NotesFile.isEncrypted(NotesTestCipher.raw(jdir)),
                 "la migración de periodista deja el archivo cifrado");
         String migrated = CIPHER.readJson(jdir);

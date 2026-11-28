@@ -33,7 +33,7 @@ import android.widget.TextView;
  */
 class ConnectionScreen {
 
-    static final String TITLE = "Sin conexión con la computadora";
+    static final String TITLE = I18n.t("Sin conexión con la computadora");
 
     private static MainActivity sOwner;
     private static FrameLayout sLayer;
@@ -87,7 +87,7 @@ class ConnectionScreen {
         oval.setShape(GradientDrawable.OVAL);
         oval.setColor(ThemePalette.color(a, Color.parseColor("#B45309"), Color.parseColor("#D97706")));
         badge.setBackground(oval);
-        badge.setContentDescription("Aviso: sin conexión con la computadora");
+        badge.setContentDescription(I18n.t("Aviso: sin conexión con la computadora"));
         LinearLayout.LayoutParams badgeParams = new LinearLayout.LayoutParams(dp(a, 64), dp(a, 64));
         badgeParams.gravity = Gravity.CENTER_HORIZONTAL;
         badge.setLayoutParams(badgeParams);
@@ -128,16 +128,16 @@ class ConnectionScreen {
         sUrl.setPadding(0, dp(a, 10), 0, dp(a, 18));
         column.addView(sUrl);
 
-        Button retry = UiKit.action(a, "Reintentar", 1, () -> retry(a));
+        Button retry = UiKit.action(a, I18n.t("Reintentar"), 1, () -> retry(a));
         retry.setMinHeight(dp(a, 48));
         retry.setMinimumHeight(dp(a, 48));
-        retry.setContentDescription("Reintentar la conexión con la computadora");
+        retry.setContentDescription(I18n.t("Reintentar la conexión con la computadora"));
         column.addView(retry);
 
-        Button settings = UiKit.action(a, "Ajustes", 0, () -> SettingsScreen.openSettingsDialog(a));
+        Button settings = UiKit.action(a, I18n.t("Ajustes"), 0, () -> SettingsScreen.openSettingsDialog(a));
         settings.setMinHeight(dp(a, 48));
         settings.setMinimumHeight(dp(a, 48));
-        settings.setContentDescription("Abrir los ajustes de la aplicación");
+        settings.setContentDescription(I18n.t("Abrir los ajustes de la aplicación"));
         column.addView(settings);
 
         layer.addView(scroll);
@@ -175,21 +175,21 @@ class ConnectionScreen {
         int code = error == null ? -1 : error.getErrorCode();
         int diagnosis = ConnectionController.diagnoseCase(a);
         if (diagnosis == ConnectionController.DIAG_NO_INTERNET) {
-            show(a, "SIN INTERNET", ConnectionController.MSG_NO_INTERNET, url);
+            show(a, I18n.t("SIN INTERNET"), ConnectionController.MSG_NO_INTERNET, url);
         } else if (diagnosis == ConnectionController.DIAG_NO_VPN) {
             // Mismo texto que el banner usaba para red privada inactiva.
-            show(a, "RED PRIVADA INACTIVA", ConnectionController.diagnoseConnectionFailure(a), url);
+            show(a, I18n.t("RED PRIVADA INACTIVA"), ConnectionController.diagnoseConnectionFailure(a), url);
         } else if (ConnectionScreen.isUnreachable(code)) {
-            show(a, "PC SIN RESPUESTA", "La PC está apagada o el puente no está levantado", url);
+            show(a, I18n.t("PC SIN RESPUESTA"), I18n.t("La PC está apagada o el puente no está levantado"), url);
         } else {
-            show(a, "ERROR DE RED", "No se pudo cargar la página (" + errorName(code) + ")", url);
+            show(a, I18n.t("ERROR DE RED"), I18n.t("No se pudo cargar la página (") + errorName(code) + ")", url);
         }
     }
 
     /** Muestra la capa cuando el puente responde 5xx sin una página HTML. */
     static void showHttpFailure(MainActivity a, int statusCode, String url) {
-        show(a, "ERROR DEL PUENTE",
-                "El puente respondió con un error HTTP " + statusCode + ".", url);
+        show(a, I18n.t("ERROR DEL PUENTE"),
+                I18n.t("El puente respondió con un error HTTP ") + statusCode + ".", url);
     }
 
     private static void show(MainActivity a, String state, String detail, String url) {
@@ -201,8 +201,8 @@ class ConnectionScreen {
         sDetail.setText(detail);
         String shownUrl = url != null && !url.trim().isEmpty() ? url.trim()
                 : (a.activeUrl == null ? "" : a.activeUrl.trim());
-        sUrl.setText(shownUrl.isEmpty() ? "Dirección desconocida" : shownUrl);
-        sUrl.setContentDescription(shownUrl.isEmpty() ? "Dirección desconocida" : "Dirección: " + shownUrl);
+        sUrl.setText(shownUrl.isEmpty() ? I18n.t("Dirección desconocida") : shownUrl);
+        sUrl.setContentDescription(shownUrl.isEmpty() ? I18n.t("Dirección desconocida") : I18n.t("Dirección: ") + shownUrl);
 
         boolean wasHidden = sLayer.getVisibility() != View.VISIBLE;
         sLayer.setVisibility(View.VISIBLE);
@@ -254,7 +254,7 @@ class ConnectionScreen {
             ConnectionController.boot(a);
             return;
         }
-        show(a, "RECONECTANDO", "Comprobando otra vez la conexión con la computadora…", target);
+        show(a, I18n.t("RECONECTANDO"), I18n.t("Comprobando otra vez la conexión con la computadora…"), target);
         sAnnounced = "";
         ConnectionController.startLoad(a, target);
     }

@@ -96,6 +96,9 @@ public class PcEventsService extends Service {
     public void onCreate() {
         super.onCreate();
         active = this;
+        // Idioma de los canales y avisos tambien cuando el servicio arranca solo
+        // (por ejemplo, tras reiniciar el telefono sin abrir la app).
+        I18n.init(this);
         // Canales: si el servicio arranca antes que la app (o tras reiniciar el
         // telefono), un canal inexistente descarta el aviso en silencio.
         NotificationHelper.initChannels(this);

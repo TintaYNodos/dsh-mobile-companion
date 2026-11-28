@@ -60,7 +60,7 @@ class SystemCards {
         top.setGravity(Gravity.CENTER_VERTICAL);
 
         TextView label = new TextView(a);
-        label.setText("TELEMETRÍA " + PcRegistryStore.activeLabel(a) + (uptime.isEmpty() ? "" : " · " + uptime));
+        label.setText(I18n.t("TELEMETRÍA ") + PcRegistryStore.activeLabel(a) + (uptime.isEmpty() ? "" : " · " + uptime));
         label.setTextSize(TypedValue.COMPLEX_UNIT_SP, 10.5f);
         label.setLetterSpacing(0.06f);
         label.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
@@ -91,7 +91,7 @@ class SystemCards {
 
         if (diskFree > 0) {
             TextView row2 = new TextView(a);
-            row2.setText("Disco C: " + String.format(Locale.US, "%.0f", diskFree) + " GB libres");
+            row2.setText(I18n.t("Disco C: ") + String.format(Locale.US, "%.0f", diskFree) + I18n.t(" GB libres"));
             row2.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f);
             row2.setTypeface(android.graphics.Typeface.MONOSPACE);
             row2.setTextColor(ThemePalette.inkDim(a));
@@ -103,7 +103,7 @@ class SystemCards {
         card.setFocusable(true);
 
         final TextView hint = new TextView(a);
-        hint.setText("Toca para ver datos crudos de hardware");
+        hint.setText(I18n.t("Toca para ver datos crudos de hardware"));
         hint.setTextSize(TypedValue.COMPLEX_UNIT_SP, 10f);
         hint.setTextColor(ThemePalette.accentInk(a));
         hint.setPadding(0, ThemePalette.dp(a, 4), 0, 0);
@@ -129,14 +129,14 @@ class SystemCards {
             boolean showing = chartContainer.getVisibility() == View.VISIBLE;
             if (showing) {
                 chartContainer.setVisibility(View.GONE);
-                hint.setText("Toca para ver datos crudos de hardware");
+                hint.setText(I18n.t("Toca para ver datos crudos de hardware"));
             } else {
                 int bLevel = a.prefs != null ? a.prefs.getInt("stat_battery_level", -1) : -1;
                 boolean bAc = a.prefs != null && a.prefs.getBoolean("stat_battery_ac", false);
                 chartView.setBatteryInfo(bLevel, bAc);
                 chartView.setData(TelemetryStore.getTelemetryHistory(a.prefs));
                 chartContainer.setVisibility(View.VISIBLE);
-                hint.setText("Toca para ocultar desglose");
+                hint.setText(I18n.t("Toca para ocultar desglose"));
             }
         });
 
@@ -170,33 +170,37 @@ class SystemCards {
 
         int batLevel = a.prefs.getInt("stat_battery_level", -1);
         boolean batAc = a.prefs.getBoolean("stat_battery_ac", false);
-        String batStatus = a.prefs.getString("stat_battery_status", batAc ? "Enchufado (AC)" : "En batería");
+        String batStatus = a.prefs.getString("stat_battery_status",
+                batAc ? I18n.t("Enchufado (AC)") : I18n.t("En batería"));
 
         String uptime = a.prefs.getString("stat_uptime", "");
         String activeHost = a.activeUrl.isEmpty() ? PcRegistryStore.urlForSlot(a, 1) : a.activeUrl;
 
         console.addView(SystemCards.rawSectionHeader(a, "PROCESADOR"));
         console.addView(SystemCards.rawItem(a, "Modelo", model));
-        console.addView(SystemCards.rawItem(a, "Núcleos", cores > 0 ? cores + " hilos de ejecución" : "Multi-core"));
-        console.addView(SystemCards.rawItem(a, "Carga / Temp", cpu + "% en uso · " + (temp > 0 ? temp + "°C ACPI" : "Sin sensor")));
+        console.addView(SystemCards.rawItem(a, "Núcleos",
+                cores > 0 ? cores + I18n.t(" hilos de ejecución") : "Multi-core"));
+        console.addView(SystemCards.rawItem(a, "Carga / Temp",
+                cpu + I18n.t("% en uso · ") + (temp > 0 ? temp + "°C ACPI" : I18n.t("Sin sensor"))));
 
         console.addView(SystemCards.rawSectionHeader(a, "MEMORIA RAM"));
-        console.addView(SystemCards.rawItem(a, "Uso actual", String.format(Locale.US, "%.1f GB de %.1f GB (%d%%)", ramUsed, ramTotal, ramPercent)));
-        console.addView(SystemCards.rawItem(a, "Disponible", String.format(Locale.US, "%.1f GB libres para DSH", ramFree)));
+        console.addView(SystemCards.rawItem(a, "Uso actual", String.format(Locale.US, I18n.t("%.1f GB de %.1f GB (%d%%)"), ramUsed, ramTotal, ramPercent)));
+        console.addView(SystemCards.rawItem(a, "Disponible", String.format(Locale.US, I18n.t("%.1f GB libres para DSH"), ramFree)));
 
         if (diskTotal > 0 || diskFree > 0) {
             console.addView(SystemCards.rawSectionHeader(a, "ALMACENAMIENTO C"));
-            console.addView(SystemCards.rawItem(a, "Capacidad", String.format(Locale.US, "%.1f GB totales · %d%% en uso", diskTotal, diskPercent)));
-            console.addView(SystemCards.rawItem(a, "Espacio libre", String.format(Locale.US, "%.1f GB libres (NTFS)", diskFree)));
+            console.addView(SystemCards.rawItem(a, "Capacidad", String.format(Locale.US, I18n.t("%.1f GB totales · %d%% en uso"), diskTotal, diskPercent)));
+            console.addView(SystemCards.rawItem(a, "Espacio libre", String.format(Locale.US, I18n.t("%.1f GB libres (NTFS)"), diskFree)));
         }
 
         if (batLevel >= 0) {
             console.addView(SystemCards.rawSectionHeader(a, "ENERGÍA"));
-            console.addView(SystemCards.rawItem(a, "Batería", batLevel + "% · " + (batAc ? "Corriente alterna (AC)" : "En batería")));
+            console.addView(SystemCards.rawItem(a, "Batería",
+                    batLevel + "% · " + (batAc ? I18n.t("Corriente alterna (AC)") : I18n.t("En batería"))));
         }
 
         console.addView(SystemCards.rawSectionHeader(a, "SISTEMA & ENLACE"));
-        if (!uptime.isEmpty()) console.addView(SystemCards.rawItem(a, "Encendido", uptime + " ininterrumpido"));
+        if (!uptime.isEmpty()) console.addView(SystemCards.rawItem(a, "Encendido", uptime + I18n.t(" ininterrumpido")));
         console.addView(SystemCards.rawItem(a, "Dirección", activeHost));
 
         return console;
@@ -204,7 +208,7 @@ class SystemCards {
 
     static TextView rawSectionHeader(MainActivity a, String title) {
         TextView tv = new TextView(a);
-        tv.setText(title);
+        tv.setText(I18n.t(title));
         tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 9.5f);
         tv.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
         tv.setLetterSpacing(0.08f);
@@ -218,7 +222,7 @@ class SystemCards {
 
     static TextView rawItem(MainActivity a, String label, String value) {
         TextView tv = new TextView(a);
-        tv.setText("• " + label + ": " + value);
+        tv.setText("• " + I18n.t(label) + ": " + I18n.t(value));
         tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f);
         tv.setTypeface(android.graphics.Typeface.MONOSPACE);
         tv.setTextColor(Color.parseColor("#D6DEEB"));
@@ -239,14 +243,14 @@ class SystemCards {
         textCol.setLayoutParams(tParams);
 
         TextView title = new TextView(a);
-        title.setText("Prevenir suspensión");
+        title.setText(I18n.t("Prevenir suspensión"));
         title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
         title.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
         title.setTextColor(ThemePalette.ink(a));
         textCol.addView(title);
 
         TextView desc = new TextView(a);
-        desc.setText("Evita que el sistema suspenda el WebSocket");
+        desc.setText(I18n.t("Evita que el sistema suspenda el WebSocket"));
         desc.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f);
         desc.setTextColor(ThemePalette.inkDim(a));
         desc.setPadding(0, ThemePalette.dp(a, 1), 0, 0);

@@ -187,7 +187,7 @@ class HubSheet {
         headerText.addView(title);
 
         TextView subtitle = new TextView(a);
-        subtitle.setText("Control de transporte • Red privada ZeroTier / Tailscale");
+        subtitle.setText(I18n.t("Control de transporte • Red privada ZeroTier / Tailscale"));
         subtitle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f);
         subtitle.setTextColor(ThemePalette.inkDim(a));
         subtitle.setPadding(0, ThemePalette.dp(a, 2), 0, 0);
@@ -195,7 +195,7 @@ class HubSheet {
 
         headerRow.addView(headerText);
 
-        Button btnSettings = UiKit.actionCompact(a, "Ajustes", false, () -> {
+        Button btnSettings = UiKit.actionCompact(a, I18n.t("Ajustes"), false, () -> {
             HubSheet.dismissHub(a);
             SettingsScreen.openSettingsDialog(a);
         });
@@ -204,7 +204,7 @@ class HubSheet {
 
         sheet.addView(headerRow);
 
-        sheet.addView(UiKit.sectionHeader(a, "CONEXIONES"));
+        sheet.addView(UiKit.sectionHeader(a, I18n.t("CONEXIONES")));
         List<PcEntry> pcList = PcRegistryStore.getPcList(a);
         String activeId = PcRegistryStore.getActivePcId(a, pcList);
 
@@ -212,7 +212,7 @@ class HubSheet {
             sheet.addView(PcCards.buildPcCard(a, pc, pc.id.equals(activeId)));
         }
 
-        Button addPcBtn = UiKit.actionCompact(a, "+  Agregar PC", false, () -> {
+        Button addPcBtn = UiKit.actionCompact(a, I18n.t("+  Agregar PC"), false, () -> {
             HubSheet.dismissHub(a);
             PcDialogs.openAddPcDialog(a);
         });
@@ -231,11 +231,11 @@ class HubSheet {
         connParams.bottomMargin = ThemePalette.dp(a, 4);
         connActions.setLayoutParams(connParams);
 
-        Button btnDiscover = UiKit.actionCompact(a, "Explorar red", true, () -> {
+        Button btnDiscover = UiKit.actionCompact(a, I18n.t("Explorar red"), true, () -> {
             HubSheet.dismissHub(a);
             Discovery.discover(a, false);
         });
-        Button btnConfig = UiKit.actionCompact(a, "Configurar rutas", false, () -> PcDialogs.onConfigRoutesClicked(a));
+        Button btnConfig = UiKit.actionCompact(a, I18n.t("Configurar rutas"), false, () -> PcDialogs.onConfigRoutesClicked(a));
 
         LinearLayout.LayoutParams b1Params = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
         b1Params.setMarginEnd(ThemePalette.dp(a, 6));
@@ -249,29 +249,29 @@ class HubSheet {
         connActions.addView(btnConfig);
         sheet.addView(connActions);
 
-        sheet.addView(UiKit.sectionHeader(a, "LOCAL"));
+        sheet.addView(UiKit.sectionHeader(a, I18n.t("LOCAL")));
 
         TextView notesHint = new TextView(a);
-        notesHint.setText("Notas guardadas en el teléfono. Funcionan sin la PC y sin conexión; puedes enviarlas a la computadora cuando vuelva.");
+        notesHint.setText(I18n.t("Notas guardadas en el teléfono. Funcionan sin la PC y sin conexión; puedes enviarlas a la computadora cuando vuelva."));
         notesHint.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f);
         notesHint.setTextColor(ThemePalette.inkDim(a));
         notesHint.setPadding(0, 0, 0, ThemePalette.dp(a, 8));
         sheet.addView(notesHint);
 
-        Button btnNotes = UiKit.actionCompact(a, "Notas", false, () -> {
+        Button btnNotes = UiKit.actionCompact(a, I18n.t("Notas"), false, () -> {
             HubSheet.dismissHub(a);
             a.startActivity(new Intent(a, NotesActivity.class));
         });
         sheet.addView(btnNotes);
 
         // P56: lector nativo de la copia cifrada del último chat, sin PC ni red.
-        Button btnOfflineChat = UiKit.actionCompact(a, "Último chat guardado", false, () -> {
+        Button btnOfflineChat = UiKit.actionCompact(a, I18n.t("Último chat guardado"), false, () -> {
             HubSheet.dismissHub(a);
             a.startActivity(new Intent(a, OfflineChatActivity.class));
         });
         sheet.addView(btnOfflineChat);
 
-        sheet.addView(UiKit.sectionHeader(a, "SISTEMA"));
+        sheet.addView(UiKit.sectionHeader(a, I18n.t("SISTEMA")));
         View telem = SystemCards.buildTelemetryCard(a);
         if (telem != null) sheet.addView(telem);
         sheet.addView(SystemCards.buildKeepAwakeCard(a));
@@ -307,23 +307,23 @@ class HubSheet {
             final String finalVer = updateTargetVer;
             final String finalUrl = updateTargetUrl;
             final String finalSha = updateTargetSha;
-            sheet.addView(UiKit.action(a, "Instalar actualización (v" + finalVer + ")", 3, () -> {
+            sheet.addView(UiKit.action(a, I18n.t("Instalar actualización (v") + finalVer + ")", 3, () -> {
                 HubSheet.dismissHub(a);
-                UpdateInstaller.downloadAndInstallApk(a, finalUrl.isEmpty() ? null : finalUrl, "DSH-Companion.apk", "Actualizando a v" + finalVer + "...", finalSha);
+                UpdateInstaller.downloadAndInstallApk(a, finalUrl.isEmpty() ? null : finalUrl, "DSH-Companion.apk", I18n.t("Actualizando a v") + finalVer + "...", finalSha);
             }));
         } else {
-            Button btnUpToDate = UiKit.action(a, "Sistema al día (v" + localVer + ")", 4, () -> {
-                Toast.makeText(a, "La aplicación está en la versión más reciente (v" + localVer + ")", Toast.LENGTH_SHORT).show();
+            Button btnUpToDate = UiKit.action(a, I18n.t("Sistema al día (v") + localVer + ")", 4, () -> {
+                Toast.makeText(a, I18n.t("La aplicación está en la versión más reciente (v") + localVer + ")", Toast.LENGTH_SHORT).show();
             });
             btnUpToDate.setOnLongClickListener(v -> {
                 AlertDialog dialog = new AlertDialog.Builder(a)
-                        .setTitle("Reinstalar v" + localVer)
-                        .setMessage("¿Deseas descargar y reinstalar el archivo APK actual?")
-                        .setPositiveButton("Reinstalar", (d, w) -> {
+                        .setTitle(I18n.t("Reinstalar v") + localVer)
+                        .setMessage(I18n.t("¿Deseas descargar y reinstalar el archivo APK actual?"))
+                        .setPositiveButton(I18n.t("Reinstalar"), (d, w) -> {
                             HubSheet.dismissHub(a);
                             UpdateInstaller.downloadAndInstallApkFromHub(a);
                         })
-                        .setNegativeButton("Cancelar", null)
+                        .setNegativeButton(I18n.t("Cancelar"), null)
                         .create();
                 UiKit.styleDialog(a, dialog);
                 dialog.show();
@@ -337,7 +337,7 @@ class HubSheet {
         // responde "el paquete no es válido"), así que el botón solo llevaba a un
         // callejón sin salida. Para volver atrás hay que desinstalar primero.
 
-        sheet.addView(UiKit.sectionHeader(a, "MANTENIMIENTO"));
+        sheet.addView(UiKit.sectionHeader(a, I18n.t("MANTENIMIENTO")));
 
         LinearLayout maintenanceActions = new LinearLayout(a);
         maintenanceActions.setOrientation(LinearLayout.HORIZONTAL);
@@ -346,11 +346,11 @@ class HubSheet {
         mParams.topMargin = ThemePalette.dp(a, 2);
         maintenanceActions.setLayoutParams(mParams);
 
-        Button btnReload = UiKit.actionCompact(a, "Recargar", false, () -> {
+        Button btnReload = UiKit.actionCompact(a, I18n.t("Recargar"), false, () -> {
             HubSheet.dismissHub(a);
             a.webView.reload();
         });
-        Button btnClear = UiKit.actionCompact(a, "Limpiar caché", false, () -> {
+        Button btnClear = UiKit.actionCompact(a, I18n.t("Limpiar caché"), false, () -> {
             HubSheet.dismissHub(a);
             HubSheet.confirmClearCacheAndReload(a);
         });
@@ -369,8 +369,8 @@ class HubSheet {
 
         // Ultima accion de la hoja: siempre alcanzable al final del scroll,
         // 48 dp de alto y ancho completo. Tambien cierra con Atras.
-        Button btnClose = UiKit.action(a, "Cerrar", 1, () -> HubSheet.dismissHub(a));
-        btnClose.setContentDescription("Cerrar el panel");
+        Button btnClose = UiKit.action(a, I18n.t("Cerrar"), 1, () -> HubSheet.dismissHub(a));
+        btnClose.setContentDescription(I18n.t("Cerrar el panel"));
         btnClose.setMinHeight(ThemePalette.dp(a, 48));
         LinearLayout.LayoutParams closeParams = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ThemePalette.dp(a, 48));

@@ -101,22 +101,22 @@ class IntentRouter {
             IntentGuard.sign(a, networkIntent);
 
             ShortcutInfo sc1 = new ShortcutInfo.Builder(a, "sc_new_chat")
-                    .setShortLabel("Nuevo chat")
-                    .setLongLabel("Nuevo chat en Harness")
+                    .setShortLabel(I18n.t("Nuevo chat"))
+                    .setLongLabel(I18n.t("Nuevo chat en Harness"))
                     .setIcon(Icon.createWithResource(a, R.mipmap.ic_launcher))
                     .setIntent(newChatIntent)
                     .build();
 
             ShortcutInfo sc2 = new ShortcutInfo.Builder(a, "sc_telemetry")
-                    .setShortLabel("Telemetría PC")
-                    .setLongLabel("Monitoreo de hardware")
+                    .setShortLabel(I18n.t("Telemetría PC"))
+                    .setLongLabel(I18n.t("Monitoreo de hardware"))
                     .setIcon(Icon.createWithResource(a, R.mipmap.ic_launcher))
                     .setIntent(telemetryIntent)
                     .build();
 
             ShortcutInfo sc3 = new ShortcutInfo.Builder(a, "sc_network")
-                    .setShortLabel("Estado de red")
-                    .setLongLabel("Diagnóstico y rutas")
+                    .setShortLabel(I18n.t("Estado de red"))
+                    .setLongLabel(I18n.t("Diagnóstico y rutas"))
                     .setIcon(Icon.createWithResource(a, R.mipmap.ic_launcher))
                     .setIntent(networkIntent)
                     .build();

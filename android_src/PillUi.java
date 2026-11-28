@@ -38,56 +38,9 @@ class PillUi {
         return params;
     }
 
-    /** Limites de pantalla para que la pildora no se salga por ningun borde. */
-    static float clampX(MainActivity a, float x, int width) {
-        int[] bars = systemBars(a);
-        int screen = a.getResources().getDisplayMetrics().widthPixels;
-        float margin = ThemePalette.dp(a, 8);
-        float left = Math.max(margin, bars[2] + margin);
-        float rightLimit = screen - width - bars[3] - margin;
-        return Math.max(left, Math.min(x, Math.max(left, rightLimit)));
-    }
-
-    /** Insets de las barras del sistema: el area util de arrastre es la que
-     * queda entre la barra de estado y la de navegacion, no la pantalla entera. */
-    private static int[] systemBars(MainActivity a) {
-        int top = 0;
-        int bottom = 0;
-        int left = 0;
-        int right = 0;
-        try {
-            android.view.WindowInsets insets = a.getWindow().getDecorView().getRootWindowInsets();
-            if (insets != null) {
-                if (android.os.Build.VERSION.SDK_INT >= 30) {
-                    android.graphics.Insets bars = insets.getInsets(android.view.WindowInsets.Type.systemBars());
-                    top = bars.top;
-                    bottom = bars.bottom;
-                    left = bars.left;
-                    right = bars.right;
-                } else {
-                    top = insets.getSystemWindowInsetTop();
-                    bottom = insets.getSystemWindowInsetBottom();
-                    left = insets.getSystemWindowInsetLeft();
-                    right = insets.getSystemWindowInsetRight();
-                }
-            }
-        } catch (Exception ignored) {
-        }
-        return new int[]{top, bottom, left, right};
-    }
-
-    static float clampY(MainActivity a, float y, int height) {
-        int[] bars = systemBars(a);
-        int screen = a.getResources().getDisplayMetrics().heightPixels;
-        float margin = ThemePalette.dp(a, 8);
-        float top = Math.max(margin, bars[0] + margin);
-        float bottomLimit = screen - height - bars[1] - margin;
-        return Math.max(top, Math.min(y, Math.max(top, bottomLimit)));
-    }
-
-    /** Ajustes: permite mostrar la pildora en horizontal (por defecto oculta). */
+    /** Ajustes: la pildora se ve tambien en horizontal por defecto. */
     static boolean showsInLandscape(MainActivity a) {
-        return a.prefs != null && a.prefs.getBoolean(KEY_PILL_LANDSCAPE, false);
+        return a.prefs == null || a.prefs.getBoolean(KEY_PILL_LANDSCAPE, true);
     }
 
     /** Repinta visibilidad y posicion tras cambiar el ajuste de horizontal. */
@@ -117,6 +70,12 @@ class PillUi {
         a.pillLabel.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f);
         a.pillLabel.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
         a.pillLabel.setSingleLine(true);
+        a.pillLabel.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        a.pillLabel.setMaxWidth(ThemePalette.dp(a, 160));
+        LinearLayout.LayoutParams labelParams = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        labelParams.setMarginStart(ThemePalette.dp(a, 8));
+        a.pillLabel.setLayoutParams(labelParams);
         a.pillLabel.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
 
         a.pill.addView(a.pillDot);
@@ -131,6 +90,8 @@ class PillUi {
         a.pill.setOnTouchListener(new View.OnTouchListener() {
             @Override
             public boolean onTouch(View view, MotionEvent event) {
+                // Pildora fija: no se arrastra; el toque abre el panel de conexion.
+                if (PillGeometry.isFixed(a)) return false;
                 switch (event.getActionMasked()) {
                     case MotionEvent.ACTION_DOWN:
                         a.touchStartX = event.getRawX();
@@ -147,8 +108,8 @@ class PillUi {
                         if (!a.dragging && (dx > ThemePalette.dp(a, 6) || dy > ThemePalette.dp(a, 6))) a.dragging = true;
 
                         if (a.dragging) {
-                            view.setX(clampX(a, event.getRawX() + a.dragOffsetX, view.getWidth()));
-                            view.setY(clampY(a, event.getRawY() + a.dragOffsetY, view.getHeight()));
+                            view.setX(PillGeometry.clampX(a, event.getRawX() + a.dragOffsetX, view.getWidth()));
+                            view.setY(PillGeometry.clampY(a, event.getRawY() + a.dragOffsetY, view.getHeight()));
                         }
                         return true;
                     }
@@ -178,7 +139,7 @@ class PillUi {
 
         a.pill.setOnLongClickListener(v -> {
             if (a.webView != null) a.webView.reload();
-            Toast.makeText(a, "Recargando", Toast.LENGTH_SHORT).show();
+            Toast.makeText(a, I18n.t("Recargando"), Toast.LENGTH_SHORT).show();
             return true;
         });
 
@@ -224,18 +185,19 @@ class PillUi {
         a.pillDot.setBackground(drawable);
     }
 
-    /** La pildora es solo el punto de estado: sin texto, siempre redonda. El
-     * nombre sigue disponible para TalkBack por contentDescription. */
+    /** La pildora mantiene siempre su forma con etiqueta: no se colapsa a un
+     * punto ni se desvanece. El nombre sigue disponible para TalkBack. */
     static void setPillExpanded(MainActivity a, boolean expanded, boolean animate) {
         if (a.pill == null) return;
-        a.pillLabel.setVisibility(View.GONE);
-        int pad = ThemePalette.dp(a, 12);
-        a.pill.setPadding(pad, pad, pad, pad);
+        a.pillLabel.setVisibility(View.VISIBLE);
+        refreshPillLabel(a);
+        int padH = ThemePalette.dp(a, 12);
+        int padV = ThemePalette.dp(a, 8);
+        a.pill.setPadding(padH, padV, padH, padV);
         a.pill.setBackground(ThemePalette.rounded(a,
                 ThemePalette.color(a, Color.parseColor("#161B22"), Color.parseColor("#FFFFFF")),
                 ThemePalette.outline(a), 999f));
-        a.pill.animate().cancel();
-        a.pill.animate().alpha(0.94f).setDuration(animate ? 200 : 0).start();
+        a.pill.setAlpha(0.94f);
         PillUi.updatePillDescription(a);
     }
 
@@ -248,26 +210,27 @@ class PillUi {
         String stateText;
         switch (a.state) {
             case STATE_ONLINE:
-                stateText = "conectado";
+                stateText = I18n.t("conectado");
                 break;
             case STATE_RETRYING:
-                stateText = "reconectando";
+                stateText = I18n.t("reconectando");
                 break;
             default:
-                stateText = "sin conexión";
+                stateText = I18n.t("sin conexión");
                 break;
         }
-        a.pill.setContentDescription("Conexión con " + PcRegistryStore.activeLabel(a) + ": " + stateText
-                + ". Doble toque para abrir las opciones de conexión.");
+        a.pill.setContentDescription(I18n.t("Conexión con ") + PcRegistryStore.activeLabel(a) + ": " + stateText
+                + I18n.t(". Doble toque para abrir las opciones de conexión."));
     }
 
     static void expandPill(MainActivity a) {
         PillUi.setPillExpanded(a, true, true);
     }
 
+    /** Antes colapsaba la pildora a un punto a los 3,2 s. Ahora se mantiene
+     * siempre con su forma y etiqueta: no hay auto-colapso. */
     static void collapseSoon(MainActivity a) {
-        a.ui.removeCallbacks(a.collapsePill);
-        a.ui.postDelayed(a.collapsePill, 3200);
+        if (a.pill != null) setPillExpanded(a, true, false);
     }
 
     static void refreshPillLabel(MainActivity a) {
@@ -305,8 +268,8 @@ class PillUi {
         hiddenForSystemSheet = false;
         MainActivity a = MainActivity.getInstance();
         if (a == null || a.pill == null) return;
-        a.pill.setVisibility((PillUi.isLandscape(a) && !PillUi.showsInLandscape(a)) || a.isImeVisible
-                ? View.GONE : View.VISIBLE);
+        a.pill.setVisibility(View.VISIBLE);
+        a.pill.post(() -> PillUi.reclampPill(a));
     }
 
 
@@ -318,12 +281,10 @@ class PillUi {
         if (a.isImeVisible == visible) return;
         a.isImeVisible = visible;
         if (a.pill == null) return;
-        if (visible) {
-            a.pill.setVisibility(View.GONE);
-        } else if (!PillUi.isLandscape(a) || PillUi.showsInLandscape(a)) {
-            a.pill.setVisibility(View.VISIBLE);
-            a.pill.setLayoutParams(pillParams(a));
-        }
+        // La pildora no se oculta con el teclado: se recoloca por encima de el.
+        a.pill.setVisibility(View.VISIBLE);
+        a.pill.setLayoutParams(pillParams(a));
+        a.pill.post(() -> PillUi.reclampPill(a));
     }
 
     /** El teclado puede estar abierto sin que el listener haya avisado (p. ej.
@@ -344,12 +305,7 @@ class PillUi {
 
     static void applyOrientationLayout(MainActivity a, int orientation) {
         if (a.pill == null) return;
-        boolean landscape = orientation == Configuration.ORIENTATION_LANDSCAPE;
-        boolean ime = a.isImeVisible || keyboardProbablyOpen(a);
-        if (ime || (landscape && !showsInLandscape(a))) {
-            a.pill.setVisibility(View.GONE);
-            return;
-        }
+        // Siempre visible: ni el teclado ni el apaisado la esconden.
         a.pill.setVisibility(View.VISIBLE);
         a.pill.setLayoutParams(pillParams(a));
         // La posicion se guarda por fraccion del ancho: al pasar de apaisado a
@@ -362,10 +318,20 @@ class PillUi {
     /** Mete la pildora dentro de la pantalla y guarda la fraccion ya corregida. */
     static void reclampPill(MainActivity a) {
         if (a.pill == null || a.pill.getWidth() <= 0) return;
-        int w = a.getResources().getDisplayMetrics().widthPixels;
-        int h = a.getResources().getDisplayMetrics().heightPixels;
-        float x = clampX(a, a.pill.getX(), a.pill.getWidth());
-        float y = clampY(a, a.pill.getY(), a.pill.getHeight());
+        int[] size = PillGeometry.contentSize(a);
+        int w = size[0];
+        int h = size[1];
+        float x;
+        float y;
+        if (PillGeometry.isFixed(a)) {
+            // Anclada abajo a la derecha, siempre dentro del area util.
+            int margin = ThemePalette.dp(a, 12);
+            x = PillGeometry.clampX(a, w - a.pill.getWidth() - margin, a.pill.getWidth());
+            y = PillGeometry.clampY(a, h - a.pill.getHeight() - margin, a.pill.getHeight());
+        } else {
+            x = PillGeometry.clampX(a, a.pill.getX(), a.pill.getWidth());
+            y = PillGeometry.clampY(a, a.pill.getY(), a.pill.getHeight());
+        }
         a.pill.setX(x);
         a.pill.setY(y);
         a.prefs.edit()

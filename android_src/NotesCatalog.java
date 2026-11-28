@@ -178,7 +178,7 @@ final class NotesCatalog {
 
     static String profileLabel(String profile) {
         Profile found = find(profileOr(profile));
-        return found == null ? "General" : found.label;
+        return I18n.t(found == null ? "General" : found.label);
     }
 
     /** Tipos del perfil (copia; el llamador puede mutarla sin tocar el catálogo). */
@@ -210,7 +210,7 @@ final class NotesCatalog {
     static String typeLabel(String type) {
         String value = canonical(NotesLabels.TYPES, NotesLabels.LEGACY_TYPES, type);
         String label = NotesLabels.TYPES.get(value);
-        return label == null ? "Nota" : label;
+        return I18n.t(label == null ? "Nota" : label);
     }
 
     static String[] statusesFor(String profile) {
@@ -241,7 +241,7 @@ final class NotesCatalog {
     static String statusLabel(String status) {
         String value = canonical(NotesLabels.STATUSES, NotesLabels.LEGACY_STATUSES, status);
         String label = NotesLabels.STATUSES.get(value);
-        return label == null ? "" : label;
+        return label == null ? "" : I18n.t(label);
     }
 
     static String priorityOr(String raw) {
@@ -254,9 +254,9 @@ final class NotesCatalog {
 
     static String priorityLabel(String priority) {
         switch (priorityOr(priority)) {
-            case PRIORITY_LOW: return "Baja";
-            case PRIORITY_HIGH: return "Alta";
-            default: return "Media";
+            case PRIORITY_LOW: return I18n.t("Baja");
+            case PRIORITY_HIGH: return I18n.t("Alta");
+            default: return I18n.t("Media");
         }
     }
 
@@ -273,13 +273,13 @@ final class NotesCatalog {
     /** Rótulo del campo proyecto según el perfil. */
     static String projectLabel(String profile) {
         Profile found = find(profileOr(profile));
-        return found == null ? GENERAL.projectLabel : found.projectLabel;
+        return I18n.t(found == null ? GENERAL.projectLabel : found.projectLabel);
     }
 
     /** Rótulo del campo personaje/módulo/fuente/detalle según el perfil. */
     static String subjectLabel(String profile) {
         Profile found = find(profileOr(profile));
-        return found == null ? GENERAL.subjectLabel : found.subjectLabel;
+        return I18n.t(found == null ? GENERAL.subjectLabel : found.subjectLabel);
     }
 
     // ------------------------------------------------------------------

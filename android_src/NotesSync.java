@@ -215,39 +215,40 @@ final class NotesSync {
     /** Mensaje claro para el usuario según el motivo del fallo. */
     static String messageFor(Report report) {
         if (report == null) return "";
-        String note = report.skipped == 1 ? "nota se queda" : "notas se quedan";
+        String note = report.skipped == 1 ? I18n.t("nota se queda") : I18n.t("notas se quedan");
         if (report.allSent()) {
-            String sent = report.total == 1 ? "Nota enviada a la PC" : report.sent + " notas enviadas a la PC";
+            String sent = report.total == 1
+                    ? I18n.t("Nota enviada a la PC")
+                    : report.sent + I18n.t(" notas enviadas a la PC");
             if (report.skipped > 0) {
-                return sent + "; " + report.skipped + " " + note + " solo en el teléfono";
+                return sent + "; " + report.skipped + " " + note + I18n.t(" solo en el teléfono");
             }
             return sent;
         }
         if (report.sent > 0) {
-            return report.sent + " de " + report.total
-                    + " notas enviadas. Las demás se quedan en el teléfono";
+            return report.sent + I18n.t(" de ") + report.total + I18n.t(" notas enviadas. Las demás se quedan en el teléfono");
         }
         switch (report.outcome) {
             case LOCAL_ONLY:
-                return "Solo del teléfono: estas notas no se envían a la PC";
+                return I18n.t("Solo del teléfono: estas notas no se envían a la PC");
             case BUSY:
-                return "Ya hay un envío de notas en curso; espera a que termine. La nota se queda en el teléfono";
+                return I18n.t("Ya hay un envío de notas en curso; espera a que termine. La nota se queda en el teléfono");
             case NO_PC:
-                return "No hay ninguna PC configurada; la nota se queda en el teléfono";
+                return I18n.t("No hay ninguna PC configurada; la nota se queda en el teléfono");
             case INCOMPLETE:
-                return "La nota necesita un título antes de enviarse; se queda en el teléfono";
+                return I18n.t("La nota necesita un título antes de enviarse; se queda en el teléfono");
             case AUTH:
-                return "La PC rechazó la sesión; vuelve a emparejar el teléfono. La nota se queda en el teléfono";
+                return I18n.t("La PC rechazó la sesión; vuelve a emparejar el teléfono. La nota se queda en el teléfono");
             case REJECTED:
                 return report.detail.isEmpty()
-                        ? "La PC rechazó la nota; se queda en el teléfono"
-                        : "La PC rechazó la nota (" + report.detail + "); se queda en el teléfono";
+                        ? I18n.t("La PC rechazó la nota; se queda en el teléfono")
+                        : I18n.t("La PC rechazó la nota (") + report.detail + I18n.t("); se queda en el teléfono");
             case SERVER:
                 return report.detail.isEmpty()
-                        ? "La PC respondió con un error; la nota se queda en el teléfono"
-                        : "La PC respondió con un error (" + report.detail + "); la nota se queda en el teléfono";
+                        ? I18n.t("La PC respondió con un error; la nota se queda en el teléfono")
+                        : I18n.t("La PC respondió con un error (") + report.detail + I18n.t("); la nota se queda en el teléfono");
             default:
-                return "La PC no está disponible; la nota se queda en el teléfono";
+                return I18n.t("La PC no está disponible; la nota se queda en el teléfono");
         }
     }
 
@@ -307,10 +308,10 @@ final class NotesSync {
             return new PostResult(Outcome.INCOMPLETE, "");
         }
         if (title.length() > NotesPayload.MAX_TITLE) {
-            return new PostResult(Outcome.REJECTED, "el título supera " + NotesPayload.MAX_TITLE + " caracteres");
+            return new PostResult(Outcome.REJECTED, I18n.t("el título supera ") + NotesPayload.MAX_TITLE + I18n.t(" caracteres"));
         }
         if (note.body.trim().length() > NotesPayload.MAX_BODY) {
-            return new PostResult(Outcome.REJECTED, "el cuerpo supera " + NotesPayload.MAX_BODY + " caracteres");
+            return new PostResult(Outcome.REJECTED, I18n.t("el cuerpo supera ") + NotesPayload.MAX_BODY + I18n.t(" caracteres"));
         }
 
         HttpURLConnection connection = null;
@@ -345,7 +346,7 @@ final class NotesSync {
                     NotesChatCopy.remember(files, app, note.id, response.optString("file", ""));
                     return new PostResult(Outcome.SENT, "");
                 }
-                return new PostResult(Outcome.SERVER, "respuesta sin confirmación");
+                return new PostResult(Outcome.SERVER, I18n.t("respuesta sin confirmación"));
             }
             return classify(code, errorText(connection));
         } catch (Exception failure) {

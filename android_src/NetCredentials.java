@@ -86,11 +86,11 @@ class NetCredentials {
 
         if (globalCookies) {
             Toast.makeText(a,
-                    "Eliminado. Se borraron las cookies de todos los equipos porque Android no permite borrar solo las de uno.",
+                    I18n.t("Eliminado. Se borraron las cookies de todos los equipos porque Android no permite borrar solo las de uno."),
                     Toast.LENGTH_LONG).show();
         } else if (authCleared) {
             Toast.makeText(a,
-                    "Equipo eliminado. También se borraron las credenciales HTTP guardadas (Android no permite borrarlas por equipo).",
+                    I18n.t("Equipo eliminado. También se borraron las credenciales HTTP guardadas (Android no permite borrarlas por equipo)."),
                     Toast.LENGTH_LONG).show();
         }
     }

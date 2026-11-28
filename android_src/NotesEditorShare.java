@@ -31,13 +31,13 @@ final class NotesEditorShare {
             return;
         }
         AlertDialog dialog = new AlertDialog.Builder(activity)
-                .setTitle("Nota solo del teléfono")
-                .setMessage("Esta nota está marcada como «solo en el teléfono». "
-                        + "¿Compartirla de todos modos?")
-                .setPositiveButton("Compartir", (d, w) ->
+                .setTitle(I18n.t("Nota solo del teléfono"))
+                .setMessage(I18n.t("Esta nota está marcada como «solo en el teléfono». ")
+                        + I18n.t("¿Compartirla de todos modos?"))
+                .setPositiveButton(I18n.t("Compartir"), (d, w) ->
                         openChooser(activity, NotesShare.subject(draft),
                                 NotesShare.text(draft, true)))
-                .setNegativeButton("Cancelar", null)
+                .setNegativeButton(I18n.t("Cancelar"), null)
                 .create();
         UiKit.styleDialog(activity, dialog);
         dialog.show();
@@ -46,10 +46,10 @@ final class NotesEditorShare {
     /** Confirma el borrado del teléfono antes de ejecutar `onConfirmed`. */
     static void confirmDelete(Activity activity, Runnable onConfirmed) {
         AlertDialog dialog = new AlertDialog.Builder(activity)
-                .setTitle("Borrar nota")
-                .setMessage("¿Borrar esta nota del teléfono? Esta acción no se puede deshacer.")
-                .setPositiveButton("Borrar", (d, w) -> onConfirmed.run())
-                .setNegativeButton("Cancelar", null)
+                .setTitle(I18n.t("Borrar nota"))
+                .setMessage(I18n.t("¿Borrar esta nota del teléfono? Esta acción no se puede deshacer."))
+                .setPositiveButton(I18n.t("Borrar"), (d, w) -> onConfirmed.run())
+                .setNegativeButton(I18n.t("Cancelar"), null)
                 .create();
         UiKit.styleDialog(activity, dialog);
         dialog.show();
@@ -57,7 +57,7 @@ final class NotesEditorShare {
 
     private static void openChooser(Activity activity, String subject, String text) {
         if (text == null || text.trim().isEmpty()) {
-            Toast.makeText(activity, "La nota está vacía: escribe algo antes de compartirla",
+            Toast.makeText(activity, I18n.t("La nota está vacía: escribe algo antes de compartirla"),
                     Toast.LENGTH_SHORT).show();
             return;
         }
@@ -68,6 +68,6 @@ final class NotesEditorShare {
         // Share-sheet: la píldora no debe quedar visible detrás del selector del
         // sistema; se restaura en onResume de MainActivity al volver.
         PillUi.hideForSystemSheet();
-        activity.startActivity(Intent.createChooser(send, "Compartir nota"));
+        activity.startActivity(Intent.createChooser(send, I18n.t("Compartir nota")));
     }
 }

@@ -43,13 +43,13 @@ class WakeOnLan {
 
     static void sendWakeOnLan(MainActivity a, String macAddress) {
         if (macAddress == null || macAddress.trim().isEmpty()) {
-            Toast.makeText(a, "Dirección MAC no configurada", Toast.LENGTH_SHORT).show();
+            Toast.makeText(a, I18n.t("Dirección MAC no configurada"), Toast.LENGTH_SHORT).show();
             return;
         }
 
         final String cleanMac = macAddress.replaceAll("[^0-9A-Fa-f]", "");
         if (cleanMac.length() != 12) {
-            Toast.makeText(a, "Dirección MAC inválida (debe contener 12 dígitos hexadecimales)", Toast.LENGTH_SHORT).show();
+            Toast.makeText(a, I18n.t("Dirección MAC inválida (debe contener 12 dígitos hexadecimales)"), Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -77,12 +77,12 @@ class WakeOnLan {
 
                 a.ui.post(() -> {
                     a.vibrateHaptic("confirm");
-                    Toast.makeText(a, "Paquete WOL enviado a " + macAddress, Toast.LENGTH_SHORT).show();
+                    Toast.makeText(a, I18n.t("Paquete WOL enviado a ") + macAddress, Toast.LENGTH_SHORT).show();
                 });
             } catch (Exception e) {
                 a.ui.post(() -> {
                     a.vibrateHaptic("reject");
-                    Toast.makeText(a, "Error al enviar paquete WOL: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                    Toast.makeText(a, I18n.t("Error al enviar paquete WOL: ") + e.getMessage(), Toast.LENGTH_SHORT).show();
                 });
             }
         }).start();

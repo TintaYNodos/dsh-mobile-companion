@@ -41,7 +41,7 @@ final class NotesShare {
     /** Asunto del `ACTION_SEND`: el título o "Nota". */
     static String subject(NotesStore.Draft draft) {
         String title = draft == null || draft.title == null ? "" : draft.title.trim();
-        return title.isEmpty() ? "Nota" : title;
+        return title.isEmpty() ? I18n.t("Nota") : title;
     }
 
     /**
@@ -98,10 +98,10 @@ final class NotesShare {
                     .append(subject).append('\n');
         }
         if (draft.dueDate != null && !draft.dueDate.trim().isEmpty()) {
-            out.append("Vence: ").append(draft.dueDate.trim()).append('\n');
+            out.append(I18n.t("Vence: ")).append(draft.dueDate.trim()).append('\n');
         }
         if (draft.tags != null && !draft.tags.isEmpty()) {
-            out.append("Etiquetas: ").append(NotesTags.tagsText(draft.tags)).append('\n');
+            out.append(I18n.t("Etiquetas: ")).append(NotesTags.tagsText(draft.tags)).append('\n');
         }
         String body = draft.body == null ? "" : draft.body.trim();
         if (!body.isEmpty()) out.append('\n').append(body);

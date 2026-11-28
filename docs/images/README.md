@@ -9,7 +9,7 @@
 ## social-preview.png
 
 Tarjeta social de 1280×640 px (fondo `#0D1117`): marca «DSH Mobile Companion», lema
-«DeepSeek Harness en tu teléfono, dentro de tu red privada», versión **5.4.0**, teléfono
+«DeepSeek Harness en tu teléfono, dentro de tu red privada», versión **5.4.1**, teléfono
 estilizado y la etiqueta «Red privada». Compuesta con Pillow; sin capturas ni datos reales.
 Es la imagen del Social preview del repositorio.
 

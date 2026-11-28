@@ -67,9 +67,9 @@ if (accessDisableRaw !== "" && accessDisableRaw !== "0" && accessDisableRaw !== 
 
 export const config = Object.freeze({
   root: ROOT,
-  version: "5.4.0",
-  apkVersion: "5.4.0",
-  apkVersionCode: 68,
+  version: "5.4.1",
+  apkVersion: "5.4.1",
+  apkVersionCode: 70,
 
   targetHost: "127.0.0.1",
   targetPort: positiveInt(process.env.DSH_TARGET_PORT, 52710, "DSH_TARGET_PORT"),

@@ -4,7 +4,96 @@ Notas de release de todas las versiones publicadas, en un solo documento. El det
 técnicos está en [CHANGELOG.md](CHANGELOG.md), los datos verificables (commit, SHA-256 del APK,
 certificado) en [RELEASES.json](RELEASES.json) y las notas de cada publicación en GitHub Releases.
 
-Versiones: [5.4.0](#540) · [5.2.10](#5210) · [5.2.9](#529) · [5.2.8](#528) · [5.2.1](#521) · [5.2.0](#520) · [5.1.10](#5110)
+Versiones: [5.4.1](#541) · [5.4.0](#540) · [5.2.10](#5210) · [5.2.9](#529) · [5.2.8](#528) · [5.2.1](#521) · [5.2.0](#520) · [5.1.10](#5110)
+
+---
+
+## 5.4.1
+
+**DSH Mobile Companion 5.4.1 (`versionCode` 70) — interfaz en inglés y píldora que ya no desaparece**
+
+Versión de mantenimiento de la serie 5. Corrige la píldora flotante, añade la interfaz en inglés
+de EE. UU. con selector de idioma y confirma la compatibilidad con DeepSeek Harness 0.2.3. No
+cambia el modelo de confianza ni la firma del APK.
+
+### Qué cambia
+
+#### Píldora flotante
+
+- **Siempre visible**: ya no se colapsa a un punto ni se oculta al abrir el teclado o al girar a
+  apaisado. Un vigilante la restaura si un aviso del sistema se pierde.
+- **Posición fija opcional**: en Ajustes, *Píldora fija* la ancla abajo a la derecha y desactiva el
+  arrastre; sin la opción se puede mover y la posición se guarda por fracción de pantalla.
+- **Recolocación con el teclado**: se usa el área visible real de la ventana para dejarla encima del
+  teclado, nunca sobre el campo de texto.
+- **Límites contra la barra de navegación**: los topes descuentan los insets de las barras del
+  sistema; la píldora no queda debajo de la barra de navegación.
+- **Etiqueta legible**: muestra siempre el nombre de la PC, con elipsis y ancho máximo; TalkBack
+  mantiene la descripción completa.
+
+#### Idioma
+
+- **Selector Sistema / Español / English** en Ajustes, con **en-US por defecto**. Se aplica al
+  reiniciar la app.
+- **Interfaz completa en inglés de EE. UU.**: textos, avisos, diálogos, notas y accesibilidad pasan
+  por la capa `I18n`; no quedan cadenas sueltas en español.
+- **Widget bilingüe**: `res/values-es` para español y `res/values` para inglés.
+
+#### Harness 0.2.3
+
+- **Identidad confirmada por marcadores nuevos y cookie firmada**: el puente reconoce la página de
+  autenticación de Harness 0.2.3 y valida la cookie HMAC; el emparejamiento y el panel siguen
+  funcionando tras la actualización.
+
+#### Auditoría
+
+- **Sin hallazgos** en `node tools/audit-repo.mjs`: se dividieron `PillUi`, `SettingsScreen` e `I18n`
+  (`PillGeometry`, `SettingsLanguage`, `I18nEnglish1`, `I18nEnglish2`), se compactó `NotesSync`, y se actualizaron versión,
+  documentación y pruebas.
+- **Pruebas Java** actualizadas para las cadenas nuevas y el widget.
+
+### Qué no cambia
+
+- El modelo de confianza: HTTP en claro **solo dentro de la VPN**, panel en loopback y puente nunca
+  expuesto a Internet.
+- La firma de release (mismo certificado desde 5.1.7): se instala encima sin desinstalar.
+- Los siete perfiles de nota, la privacidad local, «Solo en el teléfono», el lector offline y el
+  kill switch por PC.
+
+### Cómo se instala
+
+1. Instala el APK **5.4.1** (`versionCode` 70) encima de la 5.4.0 (`versionCode` 68): no hace falta
+   desinstalar ni volver a emparejar.
+2. Actualiza el puente y reinícialo (`stop.bat` + `start.bat`, o deja que el autoarranque lo
+   levante). Puente y APK deben hablar el mismo contrato.
+3. Comprueba la versión en Ajustes y en `http://<IP-PRIVADA>:57420/dsh-companion/status`
+   (`version`, `apkVersionCode`).
+4. Prueba lo nuevo: abre el teclado y comprueba que la píldora sigue visible; cambia el idioma en
+   Ajustes y reinicia; añade el widget y alterna español/inglés.
+
+### Verificación
+
+- **19 suites** en total (**14 en CI** + 3 omitidas con motivo; healthz y backup aparte), **429
+  comprobaciones**: 427 en CI y 2 omitidas sin el APK, más las comprobaciones Java en local.
+- `node tools/audit-repo.mjs`: sin hallazgos.
+- `node test/ci/run-suite.mjs`: 14 suites PASS, 0 FAIL, 3 SKIP; 429 comprobaciones PASS.
+- Suite aislada: `synced_chats/` y `bridge.log` del repositorio sin cambios.
+
+### APK
+
+| Dato | Valor |
+| --- | --- |
+| Versión | `versionCode 70` / `versionName 5.4.1` |
+| Tamaño | 205,920 bytes (201 KB) |
+| SHA-256 | `04223a4e1a7ed6874ae57388c9fd074f609ec22aab231a590e6ac58e5a730e97` |
+| Firma | v2+v3, certificado de release RSA 4096 (sin cambios desde 5.1.7: se instala encima de 5.4.0) |
+
+### Build
+
+- APK firmado con el keystore de release: **205,920 bytes (201 KB)**, SHA-256
+  `04223a4e1a7ed6874ae57388c9fd074f609ec22aab231a590e6ac58e5a730e97`.
+- Commit de versión: el que apunta el tag `v5.4.1`; el registro completo está en `RELEASES.json`.
+- Registro completo en `RELEASES.json`: versión, `versionCode`, fecha, `apkSha256` y `certSha256`.
 
 ---
 

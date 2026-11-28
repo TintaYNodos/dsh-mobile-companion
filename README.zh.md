@@ -2,7 +2,7 @@
 
 > **Sitio web / Website:** [tintaynodos.github.io/dsh-mobile-companion](https://tintaynodos.github.io/dsh-mobile-companion/)
 
-![version](https://img.shields.io/badge/version-5.4.0-1f6feb?style=flat-square) ![license](https://img.shields.io/badge/license-BUSL--1.1-8b5cf6?style=flat-square) ![android](https://img.shields.io/badge/Android-8.0%2B-3ddc84?style=flat-square&logo=android&logoColor=white) ![node](https://img.shields.io/badge/Node-22.15%2B-339933?style=flat-square&logo=node.js&logoColor=white) ![ci](https://github.com/TintaYNodos/dsh-mobile-companion/actions/workflows/verify.yml/badge.svg?branch=main) ![tests](https://img.shields.io/badge/tests-418-2ea043?style=flat-square) ![size](https://img.shields.io/badge/181%20KB-0ea5e9?style=flat-square) ![agent-ready](https://img.shields.io/badge/agent--ready-doctor.ps1%20--json-6f42c1?style=flat-square)
+![version](https://img.shields.io/badge/version-5.4.1-1f6feb?style=flat-square) ![license](https://img.shields.io/badge/license-BUSL--1.1-8b5cf6?style=flat-square) ![android](https://img.shields.io/badge/Android-8.0%2B-3ddc84?style=flat-square&logo=android&logoColor=white) ![node](https://img.shields.io/badge/Node-22.15%2B-339933?style=flat-square&logo=node.js&logoColor=white) ![ci](https://github.com/TintaYNodos/dsh-mobile-companion/actions/workflows/verify.yml/badge.svg?branch=main) ![tests](https://img.shields.io/badge/tests-429-2ea043?style=flat-square) ![size](https://img.shields.io/badge/201%20KB-0ea5e9?style=flat-square) ![agent-ready](https://img.shields.io/badge/agent--ready-doctor.ps1%20--json-6f42c1?style=flat-square)
 
 > 🌐 **Idiomas / Languages:** [English](README.md) · [Español (México)](README.es.md) · **[简体中文](README.zh.md)** · [日本語](README.ja.md) · [Português (Brasil)](README.pt.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
 
@@ -14,17 +14,16 @@
 
 由 Ismael Muñoz Reyes 为 Tinta y Nodos 打造的加固版本。
 
-当前版本：**5.4.0**（桥接与 APK，`versionCode` 68）。
+当前版本：**5.4.1**（桥接与 APK，`versionCode` 70）。
 
-**5.4.0 新增内容：**
+**5.4.1 新增内容：**
 
-- 可按配置档案自定义的快捷命令与代码按键，编辑器高度上限为可见高度的 35%，横屏时使用
-  44 dp 紧凑停靠栏。
-- 全屏「无连接」界面、可切换为手动输入的 QR 对话框，以及可滚动、拖动关闭的 Hub。
-- 离线聊天副本**默认关闭**（在设置中开启）；即使电脑关机，应用也能读取最近保存的聊天。
-- 笔记：面向代理的 `synced_chats/notes/INDICE.md` 索引、修正的重发、「复制到聊天」、
-  按客户端限流以及损坏编码的自动修复。
-- 多电脑：终止开关**只影响当前电脑**；APK 锚点从仓库根目录解析，`/status` 不再阻塞。
+- 悬浮胶囊始终可见：不再收缩为圆点，会重新定位到键盘上方，拖动边界也会避开系统导航栏。
+  设置中可选择固定位置，避免误拖动。
+- 界面支持美式英语和西班牙语，设置中提供 Sistema / Español / English 选择器，默认 en-US；
+  主屏幕小组件同样支持双语（`values-es`）。
+- 兼容 DeepSeek Harness 0.2.3：通过新标记和签名 Cookie 确认身份，Harness 更新后配对仍然有效。
+- 审计的小修正：文本编码、版本与文档一致性；Java 测试已适配新字符串。
 
 ---
 
@@ -115,7 +114,7 @@ companion/
 │   ├── KeyStoreVault.java     使用 Android Keystore 加密存储的密钥
 │   └── …                      发现、遥测、本地笔记、WOL、小组件
 ├── test/
-│   ├── verify_*.mjs           十八个验证套件（共 418 项；CI 中运行 416 项，无 APK 时跳过 2 项）
+│   ├── verify_*.mjs           十九个验证套件（共 429 项；CI 中运行 427 项，无 APK 时跳过 2 项）
 │   ├── _harness.mjs           共享客户端
 │   └── run-all.mjs            `npm test`
 └── synced_chats/              已持久化的会话（.md 与 .json）
@@ -277,8 +276,8 @@ git clone https://github.com/TintaYNodos/dsh-mobile-companion.git
 
 **原生应用（Android）**
 
-- `DSH-Companion.apk` — 版本 **5.4.0**、`versionCode` 68、`minSdk` 26、`targetSdk` 35。
-- 不使用 AndroidX，也不使用 Kotlin：纯 Java 字节码；5.4.0 的 APK 为 185 KB（189,536 字节）。
+- `DSH-Companion.apk` — 版本 **5.4.1**、`versionCode` 70、`minSdk` 26、`targetSdk` 35。
+- 不使用 AndroidX，也不使用 Kotlin：纯 Java 字节码；5.4.1 的 APK 为 201 KB（205,920 字节）。
 - **阻止私有网络之外的明文流量**：`CleartextPolicy` 会拒绝任何不是 HTTPS、也未指向已配置堡垒节点或私有/回环地址的请求；网络安全配置也禁止向应用通信的公共服务（GitHub、用于检查更新）使用明文。该策略在 WebView 之上强制执行，因为 Android 的网络安全配置无法表达“仅私有 IP 段”。
 - 禁用本地文件访问，阻止混合内容，禁用弹窗和远程调试。
 - 麦克风访问仅限堡垒节点的精确来源（协议、主机和端口）。
@@ -318,7 +317,7 @@ npm test
 ```
 
 
-十八个套件：**共 418 项检查**：CI 中运行 416 项，因 APK 未纳入版本管理而跳过 2 项（另有 3 个套件带原因跳过，其中 1 个仅限 Windows） 以及 **915+ 项 Java 检查**，覆盖发现、移动端注入、`?dshc=off`、跨域拒绝、请求走私防御、请求体上限、内容净化、WebSocket 握手完整性、注册表损坏安全、访问控制、本地笔记、设备注册表 TTL、面板流程以及终止开关。
+十九个套件：**共 429 项检查**：CI 中运行 427 项，因 APK 未纳入版本管理而跳过 2 项（另有 3 个套件带原因跳过，其中 1 个仅限 Windows） 以及 **915+ 项 Java 检查**，覆盖发现、移动端注入、`?dshc=off`、跨域拒绝、请求走私防御、请求体上限、内容净化、WebSocket 握手完整性、注册表损坏安全、访问控制、本地笔记、设备注册表 TTL、面板流程以及终止开关。
 
 套件与**运行中的桥接服务**通信（不是模拟）：请先启动桥接服务。真正的终止开关运行具有破坏性——它会撤销设备并轮换密钥——因此需要以 `DSH_TEST_DESTRUCTIVE=1` 主动启用。
 
@@ -397,7 +396,7 @@ PC 面板有一个 **“Notas recibidas”（已接收笔记）** 收件箱，�
 
 ## 稳定性
 
-**5.4.0 是 5 系列的当前稳定版。** `stable/5` 分支保存此版本树，仅接收安全与维护修复；5.3.x 为上一版本线。
+**5.4.1 是 5 系列的当前版本。** `stable/5` 分支冻结保存此版本树，仅接收安全与维护修复；5.3.x 为上一版本线。
 
 ## 社区项目声明
 

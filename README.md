@@ -2,7 +2,7 @@
 
 > **Sitio web / Website:** [tintaynodos.github.io/dsh-mobile-companion](https://tintaynodos.github.io/dsh-mobile-companion/)
 
-![version](https://img.shields.io/badge/version-5.4.0-1f6feb?style=flat-square) ![license](https://img.shields.io/badge/license-BUSL--1.1-8b5cf6?style=flat-square) ![android](https://img.shields.io/badge/Android-8.0%2B-3ddc84?style=flat-square&logo=android&logoColor=white) ![node](https://img.shields.io/badge/Node-22.15%2B-339933?style=flat-square&logo=node.js&logoColor=white) ![ci](https://github.com/TintaYNodos/dsh-mobile-companion/actions/workflows/verify.yml/badge.svg?branch=main) ![tests](https://img.shields.io/badge/tests-418-2ea043?style=flat-square) ![size](https://img.shields.io/badge/181%20KB-0ea5e9?style=flat-square) ![agent-ready](https://img.shields.io/badge/agent--ready-doctor.ps1%20--json-6f42c1?style=flat-square)
+![version](https://img.shields.io/badge/version-5.4.1-1f6feb?style=flat-square) ![license](https://img.shields.io/badge/license-BUSL--1.1-8b5cf6?style=flat-square) ![android](https://img.shields.io/badge/Android-8.0%2B-3ddc84?style=flat-square&logo=android&logoColor=white) ![node](https://img.shields.io/badge/Node-22.15%2B-339933?style=flat-square&logo=node.js&logoColor=white) ![ci](https://github.com/TintaYNodos/dsh-mobile-companion/actions/workflows/verify.yml/badge.svg?branch=main) ![tests](https://img.shields.io/badge/tests-429-2ea043?style=flat-square) ![size](https://img.shields.io/badge/201%20KB-0ea5e9?style=flat-square) ![agent-ready](https://img.shields.io/badge/agent--ready-doctor.ps1%20--json-6f42c1?style=flat-square)
 
 > 🌐 **Idiomas / Languages:** **[English](README.md)** · [Español (México)](README.es.md) · [简体中文](README.zh.md) · [日本語](README.ja.md) · [Português (Brasil)](README.pt.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
 
@@ -14,20 +14,19 @@ The mobile app does not reimplement the interface: it renders DeepSeek Harness's
 
 Hardened edition by Ismael Muñoz Reyes for Tinta y Nodos.
 
-Current version: **5.4.0** (bridge and APK, `versionCode` 68).
+Current version: **5.4.1** (bridge and APK, `versionCode` 70).
 
-**New in 5.4.0:**
+**New in 5.4.1:**
 
-- Configurable quick commands and code keys per profile, a composer capped at 35% of the visible
-  height and a compact 44 dp dock in landscape.
-- Full-screen "no connection" screen, a QR dialog with a selectable manual fallback, and a
-  scrollable Hub that closes by dragging.
-- The offline chat copy is **off by default** (opt-in in Settings); the app can read the last
-  saved chat with the PC off.
-- Notes: `synced_chats/notes/INDICE.md` index for agents, fixed resend, "Copy for chat",
-  per-client rate limit and automatic repair of broken text encoding.
-- Multi-PC: the kill switch affects **only the active PC**; the APK anchor is resolved from the
-  repository root and `/status` no longer blocks.
+- The floating pill is always visible: it no longer collapses to a dot, it is repositioned above the
+  keyboard and its drag bounds respect the system navigation bar. Settings adds an optional fixed
+  position so it cannot be moved by accident.
+- Interface in US English and Spanish, with a System / Español / English selector in Settings and
+  en-US as the default; the home-screen widget is bilingual too (`values-es`).
+- DeepSeek Harness 0.2.3 compatibility: identity is confirmed with the new markers and the signed
+  cookie, so pairing keeps working after the Harness update.
+- Minor audit fixes: text encoding, version and documentation consistency; Java tests updated for
+  the new strings.
 
 ---
 
@@ -110,7 +109,7 @@ companion/
 │   ├── KeyStoreVault.java    Android Keystore encryption for stored keys
 │   └── …                     discovery, telemetry, local notes, WOL, widget
 ├── test/
-│   ├── verify_*.mjs           eighteen verification suites (418 checks; 416 in CI, 2 skipped without the APK)
+│   ├── verify_*.mjs           nineteen verification suites (429 checks; 427 in CI, 2 skipped without the APK)
 │   ├── _harness.mjs           shared client
 │   └── run-all.mjs            `npm test`
 ├── tools/
@@ -323,8 +322,8 @@ The manual access key remains available as a fallback for standard browser acces
 
 **Native application (Android)**
 
-- `DSH-Companion.apk` — version **5.4.0**, `versionCode` 68, `minSdk` 26, `targetSdk` 35.
-- No AndroidX and no Kotlin: pure Java bytecode; the 5.4.0 APK is 185 KB (189,536 bytes).
+- `DSH-Companion.apk` — version **5.4.1**, `versionCode` 70, `minSdk` 26, `targetSdk` 35.
+- No AndroidX and no Kotlin: pure Java bytecode; the 5.4.1 APK is 201 KB (205,920 bytes).
 - **Cleartext blocked outside the private network**: `CleartextPolicy` rejects any request that is not HTTPS or pointed at the configured bunker or a private/loopback address, and the network security config forbids cleartext to the public services the app talks to (GitHub, for update checks). This is enforced above the WebView, because Android's network security config cannot express "private IP ranges only".
 - Local file access disabled, mixed content blocked, popups and remote debugging disabled.
 - Microphone access restricted to the bunker's exact origin (scheme, host and port).
@@ -367,7 +366,7 @@ npm test
 ```
 
 
-Eighteen suites: **418 checks in total**: 416 run in CI and 2 are skipped there because the APK is gitignored (plus 3 skipped suites, one of them Windows-only) and **915+ Java checks**, covering discovery, mobile injection, `?dshc=off`, cross-origin rejection, request smuggling defences, body limits, content sanitization, WebSocket handshake integrity, registry corruption safety, access control, local notes, device registry TTL, panel flow and the kill switch.
+Nineteen suites: **429 checks in total**: 427 run in CI and 2 are skipped there because the APK is gitignored (plus 3 skipped suites, one of them Windows-only) and **915+ Java checks**, covering discovery, mobile injection, `?dshc=off`, cross-origin rejection, request smuggling defences, body limits, content sanitization, WebSocket handshake integrity, registry corruption safety, access control, local notes, device registry TTL, panel flow and the kill switch.
 
 The suite talks to a **live bridge** (it is not a mock): start the bridge first. The real kill-switch run is destructive — it revokes devices and rotates the key — so it is opt-in with `DSH_TEST_DESTRUCTIVE=1`.
 
@@ -455,7 +454,7 @@ This design is intended for **personal use**: one operator, their trusted device
 
 ## Stability
 
-**5.4.0 is the current stable release of the 5 series.** The `stable/5` branch keeps this tree and receives only security and maintenance fixes; the 5.3.x line is the previous line.
+**5.4.1 is the current release of the 5 series.** The `stable/5` branch keeps this tree frozen and receives only security and maintenance fixes; the 5.3.x line is the previous line.
 
 ## Community project notice
 

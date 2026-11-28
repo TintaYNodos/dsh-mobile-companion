@@ -63,14 +63,14 @@ No lo genera ningún script: la entrada se añade a mano al publicar.
   "schemaVersion": 1,
   "releases": [
     {
-      "version": "5.4.0",
-      "versionCode": 68,
+      "version": "5.4.1",
+      "versionCode": 70,
       "channel": "stable",
-      "releasedAt": "2026-11-19",
-      "commit": "0abe47f78dbdec1a87bf277500689e41da616867",
-      "apkSha256": "7f0e6922033a04c4d8da55037a99c4e4821e7b5b5633d17697f5a456ac74760e",
+      "releasedAt": "2026-11-27",
+      "commit": "<SHA del commit de versión>",
+      "apkSha256": "04223a4e1a7ed6874ae57388c9fd074f609ec22aab231a590e6ac58e5a730e97",
       "certSha256": "4F:E1:AD:C0:45:71:AF:2B:89:1B:E4:6B:1B:3C:86:39:65:F6:73:A6:B7:25:87:61:47:96:91:7F:49:63:65:23",
-      "notes": "Versión 5.4.0, cierre de la serie 5 (versionCode 68). Detalle en CHANGELOG.md y RELEASES.md."
+      "notes": "Versión 5.4.1 (versionCode 70): interfaz en inglés y español, píldora siempre visible y compatibilidad con Harness 0.2.3. Detalle en CHANGELOG.md y RELEASES.md."
     }
   ]
 }
@@ -178,7 +178,7 @@ El tag debe apuntar al commit que se publica. Si algo se corrige después, o se 
 
 ## 5b. Presentación del repositorio
 
-En *Settings → Social preview* sube `docs/images/social-preview.png` (1280×640). En *About* revisa la descripción y los topics; el release de la 5.4.0 debe quedar como *latest* y las builds anteriores de la serie 5 como *pre-release*.
+En *Settings → Social preview* sube `docs/images/social-preview.png` (1280×640). En *About* revisa la descripción y los topics; el release de la 5.4.1 debe quedar como *latest* y las builds anteriores de la serie 5 como *pre-release*.
 
 ## 6. Comprobar lo publicado
 
@@ -193,7 +193,7 @@ está sano. Después descarga el APK del release y compara su SHA-256 con el que
 
 ## Rama congelada stable/5
 
-`stable/5` queda **congelada en el commit del tag `v5.4.0`** (versionCode 68). No recibe
-cambios de `main`. Un fallo de seguridad que afecte a 5.4.0 se prepara desde esa rama como **5.4.x**,
-se etiqueta y se publica con su propia verificación; `main` continúa hacia la 6.0. El tag `v5.4.0`
+`stable/5` queda **congelada en el commit del tag `v5.4.1`** (versionCode 70). No recibe
+cambios de `main`. Un fallo de seguridad que afecte a 5.4.1 se prepara desde esa rama como **5.4.x**,
+se etiqueta y se publica con su propia verificación; `main` continúa hacia la 6.0. El tag `v5.4.1`
 no se mueve: marca el commit liberado.

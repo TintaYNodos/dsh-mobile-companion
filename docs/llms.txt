@@ -21,7 +21,7 @@
 - Website (Spanish): https://tintaynodos.github.io/dsh-mobile-companion/
 - Website (English): https://tintaynodos.github.io/dsh-mobile-companion/en/
 - Repository: https://github.com/TintaYNodos/dsh-mobile-companion
-- Latest release (APK, 5.4.0, versionCode 67): https://github.com/TintaYNodos/dsh-mobile-companion/releases/tag/v5.4.0
+- Latest release (APK, 5.4.1, versionCode 70): https://github.com/TintaYNodos/dsh-mobile-companion/releases/tag/v5.4.1
 - Changelog: https://github.com/TintaYNodos/dsh-mobile-companion/blob/main/CHANGELOG.md
 - Security policy: https://github.com/TintaYNodos/dsh-mobile-companion/blob/main/SECURITY.md
 - License: BUSL-1.1 — https://github.com/TintaYNodos/dsh-mobile-companion/blob/main/LICENSE

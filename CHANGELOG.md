@@ -3,19 +3,55 @@
 All notable changes to DSH Mobile Companion. The project follows `MAJOR.MINOR.PATCH` and the
 Android `versionCode` increments once per published build.
 
-## Sin publicar (rama `main`)
+## 5.4.1 — `versionCode` 70 (versión 5.4.1, interfaz en inglés y píldora siempre visible)
 
-- **`doctor.ps1` deja de publicar un `apkSha256` vacío**: si el APK no está en la copia del repo (no se
-  versiona), el informe lo declara con `apkSha256: null` y `apkAnchorMissing: true`, y la salida
-  humana explica que el ancla es el SHA del release publicado. El recibo sigue siendo válido.
+Versión de mantenimiento centrada en dos correcciones de producto y en cerrar los hallazgos de la
+auditoría sobre la 5.4.0: la píldora flotante ya no desaparece y la interfaz se puede usar en
+inglés de EE. UU. o español. Mantiene la compatibilidad con DeepSeek Harness 0.2.3.
+
+### Añadido — idioma de la interfaz
+
+- **Selector Sistema / Español / English** en Ajustes, con **en-US por defecto**. El idioma se
+  guarda en preferencias y se aplica al reiniciar; «Sistema» sigue el idioma del teléfono.
+- **Traducción completa al inglés de EE. UU.**: textos de la app, avisos, diálogos, notas,
+  notificaciones y descripciones de accesibilidad pasan por `I18n`, sin cadenas sueltas en español.
+- **Widget bilingüe**: el widget de la pantalla de inicio usa `res/values-es` para el español y
+  `res/values` para el inglés, con los mismos datos y acciones.
+
+### Corregido — píldora flotante
+
+- **Siempre visible**: deja de colapsarse a un punto y de ocultarse con el teclado o en apaisado.
+  Una red de seguridad la vuelve a mostrar si un aviso del sistema se pierde.
+- **Posición fija opcional** en Ajustes: con la opción activa no se arrastra y se ancla abajo a la
+  derecha; sin ella se puede mover y la posición se recuerda por fracción de pantalla.
+- **Recolocación con el teclado**: al abrirse o cerrarse el teclado se recalcula el área visible y
+  la píldora se coloca por encima, sin tapar el campo de texto.
+- **Límites contra la barra de navegación**: los topes usan el área útil real de la ventana y los
+  insets del sistema, no el alto total de la pantalla; la píldora ya no queda bajo la barra.
+- **Etiqueta legible**: el nombre de la PC se muestra siempre, con elipsis y ancho máximo, en lugar
+  de reducirse a un punto; TalkBack conserva la descripción completa.
+
+### Añadido — compatibilidad con Harness 0.2.3
+
+- **Identidad por marcadores nuevos y cookie firmada**: el puente reconoce la página de
+  autenticación de Harness 0.2.3 y confirma la sesión con la cookie HMAC, de modo que el
+  emparejamiento y el panel siguen funcionando tras la actualización.
+- **Pruebas de identidad**: `verify_harness_identity.mjs` cubre la página 401 antigua, los tokens
+  `--dsw-`, la cookie aceptada y rechazada, y el caso sin proveedor.
+
+### Corregido — auditoría y repositorio
+
+- **Límite de 400 líneas**: `PillUi`, `SettingsScreen` e `I18n` se dividieron en `PillGeometry`,
+  `SettingsLanguage`, `I18nEnglish1` e `I18nEnglish2`; `NotesSync` se compactó. `node tools/audit-repo.mjs` vuelve a salir sin
+  hallazgos.
+- **`doctor.ps1` deja de publicar un `apkSha256` vacío**: si el APK no está en la copia del repo
+  (no se versiona), el informe lo declara con `apkSha256: null` y `apkAnchorMissing: true`, y la
+  salida humana explica que el ancla es el SHA del release publicado. El recibo sigue siendo válido.
 - **PowerShell 7 es opcional**: la base soportada es Windows PowerShell 5.1 (probada); `pwsh` 7 solo
   se usa si está instalado. No se instala como requisito.
-
-Cambios de repositorio que **no** forman parte del APK publicado. La versión instalable sigue siendo la
-5.4.0 / `versionCode` 68.
-
 - **Retirados los archivos Docker** (`Dockerfile`, `docker-compose.yml`, `.dockerignore`). El puente
-  necesita el loopback del host y el Harness local; la imagen nunca fue una vía soportada ni documentada.
+  necesita el loopback del host y el Harness local; la imagen nunca fue una vía soportada ni
+  documentada.
 - **Documentación de agentes unificada**: `AGENT_COMPAT.md` se fusionó en `AI_SETUP_PROMPT.md`
   (matriz de compatibilidad, skill y recibo del informe) para que solo haya un documento canónico.
 - **Consolidado el historial de versiones** en [RELEASES.md](RELEASES.md): las siete notas

@@ -4,10 +4,10 @@
 
 | Version | Supported |
 | --- | --- |
-| 5.4.0 (current, `versionCode` 68) | Yes — security fixes only |
+| 5.4.1 (current, `versionCode` 70) | Yes — security fixes only |
 | 5.3.7 and earlier | No (previous builds) |
 
-5.4.0 is the current stable version of the 5 series. The tree receives security and maintenance
+5.4.1 is the current version of the 5 series. The tree receives security and maintenance
 fixes only; new features would ship as a new line.
 
 ## Verifying a build
@@ -147,10 +147,10 @@ registro ya no puede corromper el registro real del usuario. Los cuatro puntos a
 mantienen su mitigación; el detalle punto por punto y la evidencia están en
 [AUDIT_CLOSURE.md](AUDIT_CLOSURE.md).
 
-## APK permissions (5.4.0 review)
+## APK permissions (5.4.1 review)
 
 Every permission declared in `android_src/AndroidManifest.xml` was checked against real code use in
-5.4.0. Nothing was removed that the client actually needs, and nothing is requested "just in case"
+5.4.1. Nothing was removed that the client actually needs, and nothing is requested "just in case"
 at install time.
 
 | Permission | Real use | Decision |

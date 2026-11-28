@@ -8,7 +8,7 @@ It is deliberately strict: the assistant must run a real diagnostic, stop and ex
 missing (especially the private tunnel), and tell the user their exact phone URL. A silent
 "done" is a failure.
 
-Current version: **5.4.0** (`versionCode` 68); the notes features described below (area
+Current version: **5.4.1** (`versionCode` 70); the notes features described below (area
 profiles, due date, local-only notes, encrypted `notes.json`) belong to this release.
 
 ## Official agent install path (`install-agent.ps1`)
@@ -57,7 +57,7 @@ Para que DSH la descubra, instálala en una raíz de skills del proyecto (`.dsh/
 usuario (`~/.dsh/skills/`) y abre una sesión nueva. La skill aparece como
 `mobile-companion-setup`; el prompt de abajo sigue siendo útil como guía legible.
 
-La versión actual es la **5.4.0** (`versionCode` 68). El diagnóstico también deja un
+La versión actual es la **5.4.1** (`versionCode` 70). El diagnóstico también deja un
 **recibo verificable**: `doctor.ps1 -Report` escribe
 `doctor-report.json` sin BOM con `apkSha256`, `apkVersion`, `apkVersionCode`, la huella del
 certificado de release (`certSha256Release`) y un `receipt` sha256 sobre el JSON compacto sin el
@@ -480,7 +480,7 @@ computadora y hasta dónde llega la evidencia**. Nace de una regla del proyecto:
 | **Documentado (sin ejecución)** | El agente no tiene shell ni acceso a archivos: el usuario ejecuta los comandos y le pega los resultados. |
 
 Entorno de la prueba: Windows con Windows PowerShell 5.1, Node 24.21.0 (el runtime que trae DSH),
-puente de la serie 5 (la prueba original se hizo con la 5.2.0; el árbol actual es la 5.4.0) y un
+puente de la serie 5 (la prueba original se hizo con la 5.2.0; el árbol actual es la 5.4.1) y un
 túnel ZeroTier. Lo probado se probó ahí; si tu entorno es otro, no des por
 probado lo que aquí figura como documentado.
 
@@ -587,7 +587,7 @@ node tools/verify-receipt.mjs doctor-report.json `
   --expect-cert 4F:E1:AD:C0:45:71:AF:2B:89:1B:E4:6B:1B:3C:86:39:65:F6:73:A6:B7:25:87:61:47:96:91:7F:49:63:65:23
 ```
 
-El SHA-256 de la 5.4.0 (`74d6a8c1…a701848`) se toma del campo `apkSha256` de `RELEASES.json` una
+El SHA-256 de la 5.4.1 (`04223a4e…5a730e97`) se toma del campo `apkSha256` de `RELEASES.json` una
 vez compilada la build; no se inventa ni se copia de una versión anterior. La verificación de esa
 build da 418 comprobaciones en total: 416 se ejecutan en CI y 2 se omiten allí por el APK no versionado (además, 3 suites omitidas con motivo:
 2 por el APK gitignored y 1 por ser exclusiva de Windows), más 915 comprobaciones Java ejecutadas en
@@ -611,7 +611,7 @@ ese caso se comportan como un agente con shell y aplican las advertencias de la 
 | Campo | Contenido |
 | --- | --- |
 | `apkSha256` | SHA-256 del APK que el puente sirve de verdad, calculado en vivo desde `/dsh-companion/status` |
-| `apkVersion` | Versión del APK anunciada por el puente (`5.4.0` en la release actual) |
+| `apkVersion` | Versión del APK anunciada por el puente (`5.4.1` en la release actual) |
 | `apkVersionCode` | `versionCode` de Android anunciado por el puente (`67` en la release actual) |
 | `certSha256Release` | Huella documental del certificado del keystore de release (la de README y SECURITY.md) |
 | `receipt` | `algorithm` (`sha256`), `canonical` (`json-compact-sin-receipt`) y `sha256` del informe |

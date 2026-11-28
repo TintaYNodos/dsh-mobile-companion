@@ -1,18 +1,18 @@
 # Política de soporte
 
-**Versión actual: 5.4.0** (puente y APK, versionCode 68). La línea 5 recibe
+**Versión actual: 5.4.1** (puente y APK, versionCode 70). La línea 5 recibe
 correcciones de seguridad y versiones de mantenimiento de la serie 5. **La 5.3.7 y anteriores
-quedan como versiones anteriores** y ya no reciben cambios: si sigues en ellas, actualiza a 5.4.0.
+quedan como versiones anteriores** y ya no reciben cambios: si sigues en ellas, actualiza a 5.4.1.
 
-**Ventana de soporte:** la línea 5 se mantiene hasta **30 días después de publicar la 6.0**; a partir de ahí solo se soporta la 6.x. Un fallo de seguridad que afecte a 5.4.0 se publica como 5.4.x desde la rama congelada stable/5.
+**Ventana de soporte:** la línea 5 se mantiene hasta **30 días después de publicar la 6.0**; a partir de ahí solo se soporta la 6.x. Un fallo de seguridad que afecte a 5.4.1 se publica como 5.4.x desde la rama congelada stable/5.
 
 ## Estado de las versiones
 
 | Versión | Estado | Qué recibe |
 | --- | --- | --- |
-| 5.4.0 (actual, versionCode 68) | **Soportada** | Correcciones de seguridad y mantenimiento de la serie 5 |
-| 5.3.7 y anteriores de la serie 5 (incluidas 5.2.x) | Sin soporte | Nada; actualiza a la 5.4.0 |
-| 5.1.x y anteriores | Sin soporte | Nada; actualiza a la 5.4.0 |
+| 5.4.1 (actual, versionCode 70) | **Soportada** | Correcciones de seguridad y mantenimiento de la serie 5 |
+| 5.3.7 y anteriores de la serie 5 (incluidas 5.2.x) | Sin soporte | Nada; actualiza a la 5.4.1 |
+| 5.1.x y anteriores | Sin soporte | Nada; actualiza a la 5.4.1 |
 
 La versión se comprueba en la app (Ajustes) o en `/dsh-companion/status` (`version` y
 `apkVersionCode`). La huella del certificado de release y cómo verificar un APK están en
